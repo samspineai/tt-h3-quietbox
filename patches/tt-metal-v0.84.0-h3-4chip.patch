@@ -1,0 +1,63 @@
+diff --git a/models/tt_dit/pipelines/minimax_h3/pipeline_minimax_h3.py b/models/tt_dit/pipelines/minimax_h3/pipeline_minimax_h3.py
+index c0eafdfe..7cbeafbc 100644
+--- a/models/tt_dit/pipelines/minimax_h3/pipeline_minimax_h3.py
++++ b/models/tt_dit/pipelines/minimax_h3/pipeline_minimax_h3.py
+@@ -456,6 +456,21 @@ def _check_vae_residency_mode(mode: str) -> None:
+ # axis 0 is intra-host, while SP hides its KV all-gather inside ring attention and tolerates the
+ # inter-host hop. TP=4 also fits the shapes -- 56 // 4 = 14 heads, 5376 % (32 * 4) == 0 for the norms.
+ _PRESETS_BH: dict[tuple[int, ...], dict] = {
++    # QuietBox (2x p300c = 4 Blackhole chips), local addition 12-15: TP=4 on axis 0, no SP, one link,
++    # every stage evicted before the next loads (text encoder + DiT do not fit together on 4 x 32 GB).
++    (4, 1): {
++        "tp_axis": 0,
++        "sp_axis": 1,
++        "num_links": 1,
++        "topology": ttnn.Topology.Ring,
++        "dynamic_length": False,  # static path: the encoder dynamic path needs SP > 1; matches the passing legacy block test
++        "encoder_dynamic_length": False,
++        "bucket_denoise": False,
++        "bucket_ladder": {"t2va": MINIMAX_H3_BUCKET_LADDER_4X8, "ref2va": MINIMAX_H3_REF2VA_BUCKET_LADDER_4X8},
++        "use_persistent_ccl_buffers": False,
++        "trace_audio": False,
++        "residency": MiniMaxH3Residency(coresident_tasks=()),
++    },
+     # One Blackhole Galaxy: the working point MiniMaxH3.md documents.
+     (4, 8): {
+         "tp_axis": 0,
+@@ -1119,6 +1134,12 @@ class MiniMaxH3Pipeline(PipelineAPIMixin):
+ 
+     def _resolve_explicit_canvas(self, height: int, width: int) -> tuple[int, int]:
+         """Snap an explicit canvas to its aspect ratio's resolved canvas, the set warmup decodes."""
++        # QuietBox local (12-15): QB_KEEP_CANVAS=1 keeps the requested canvas (for example 640x384 or 512x512),
++        # so runs can be compared at a fixed size instead of snapping to the 768-short-edge canvas.
++        if os.environ.get("QB_KEEP_CANVAS") == "1":
++            if height % 32 or width % 32:
++                raise ValueError(f"QB_KEEP_CANVAS needs multiples of 32, got {height}x{width}")
++            return height, width
+         resolved = resolve_canvas_size(width, height)
+         if resolved != (height, width):
+             self._log(f"canvas {height}x{width} resolved to {resolved[0]}x{resolved[1]}")
+@@ -1466,7 +1487,7 @@ class MiniMaxH3Pipeline(PipelineAPIMixin):
+                 input_ids = torch.nn.functional.pad(input_ids, (0, target - seq_len))
+                 type_ids = torch.nn.functional.pad(type_ids, (0, target - seq_len))
+                 seq_len = target
+-        elif self.sp_factor > 1 and seq_len % sp_alignment:
++        elif seq_len % sp_alignment:  # QuietBox local (12-15): pad to a tile at SP=1 too (prepare_static_sources needs it)
+             seq_len = ((seq_len + sp_alignment - 1) // sp_alignment) * sp_alignment
+             input_ids = torch.nn.functional.pad(input_ids, (0, seq_len - true_seq_len))
+             type_ids = torch.nn.functional.pad(type_ids, (0, seq_len - true_seq_len))
+diff --git a/models/tt_dit/tests/models/minimax_h3/common.py b/models/tt_dit/tests/models/minimax_h3/common.py
+index 0cadf9fb..e787bd2b 100644
+--- a/models/tt_dit/tests/models/minimax_h3/common.py
++++ b/models/tt_dit/tests/models/minimax_h3/common.py
+@@ -196,6 +196,10 @@ GALAXY_RING = pytest.mark.parametrize(
+             id="4x32sp1tp0nl2_ring_is_fsdp0",
+             marks=_BH_ONLY,
+         ),
++        # quietbox (2x p300c = 4 Blackhole chips): TP=4 on axis 0, no SP. Local addition 12-15.
++        pytest.param(
++            (4, 1), 1, 0, 1, _ring, ttnn.Topology.Ring, False, id="4x1sp1tp0nl1_ring_quietbox", marks=_BH_ONLY
++        ),
+         # Wormhole Galaxy, mirroring `MESH_4X8_RING_WH` and `_PRESETS_WH`: 4 links and the 4 KB router
+         # payload the WH meshes open with, on the 8x9 compute grid (against Blackhole's 12x10). Every
+         # blocking the model carries was swept on Blackhole, so this row is what measures the gap.

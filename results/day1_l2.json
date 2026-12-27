@@ -1,0 +1,570 @@
+{
+  "group": "prof640",
+  "about": "Day-1 profile test: normal H3 Turbo, 30.7 s, 640x384, our voice locked, 8-bit + neighbour-only attention. rep 0 cold, rep 1 warm (plain timing), rep 2 profiled per op (QB_PROF_REP=2). Run once with 1 link and once with QB_LINKS=2.",
+  "weights": "~/.cache/huggingface/hub/models--MiniMaxAI--MiniMax-H3/snapshots/12253298adb81e36757eabebb81d2ba1c0cc70cc",
+  "placement": "4x1 ring, TP=4 axis 0, SP=1, 2 link(s), stages evicted (coresident=False), VAE out uint8",
+  "rows": [
+    {
+      "case": "w640-turbo",
+      "repeat": 0,
+      "cold": true,
+      "request_seconds": 97.3766209330006,
+      "export_seconds": 1.401041871000416,
+      "stages_seconds": {
+        "encode_prompt": 1.581452280999656,
+        "_prepare_text_encoder": 0.00032723500044085085,
+        "_prepare_transformer": 3.317442002000462,
+        "_denoise": 80.7943574309993,
+        "_decode_video": 10.91804172800039,
+        "_prepare_audio_decoder": 0.13025364500026626,
+        "_decode_audio": 0.6150796149995585,
+        "other": 0.019666996000523795
+      },
+      "num_frames": 736,
+      "video_seconds": 30.666666666666668,
+      "width": 640,
+      "height": 384,
+      "scheduler_points": 9,
+      "forwards": 8,
+      "seed": 71004,
+      "prompt": "A small fluffy teddy bear sits on a wooden shelf in a cozy sunlit bedroom. The teddy bear comes alive, looks directly into the camera, smiles and now and then waves one paw. The speech audio is provided: the teddy bear SPEAKS the provided audio to camera in a friendly voice, lips matching every word and breath exactly; nobody else speaks. The words being spoken: \"Hi, I am Teddy! I live up here on this shelf, right by the window. Every morning the sun comes in and warms my fur, and I watch the whole room wake up. Sometimes a little bird lands on the window sill, and we have a nice long chat about the weather. At night I keep an eye on things, so nothing scary sneaks in. My favorite thing in the whole world is a really big hug. Do you have a teddy at home too? I bet they love you very much. So if you ever feel a little sad, come and find me. I will be right here, waiting for you, every single day. Okay? Bye for now!\" Natural synchronized mouth movement, soft realistic fur, gentle room ambience, no music, no subtitles, no on-screen text.",
+      "image": null,
+      "mp4": "w640-turbo-0.mp4",
+      "started": 1797617986.0306158,
+      "finished": 1797618084.808344,
+      "links": 2,
+      "local": {
+        "chunk": 31,
+        "ctx": 31,
+        "frames": 217,
+        "rows_per_frame": 240,
+        "video_start": 2702,
+        "pieces": 8,
+        "attention_work_vs_dense": 0.448
+      },
+      "audio_lock": {
+        "track": "${QB_H3_HOME}/lock/teddy30_rows.pt",
+        "rows": [
+          2454,
+          32
+        ]
+      },
+      "quant": {
+        "mode": "w8",
+        "linears": 150,
+        "layers": [
+          "to_qkv",
+          "ff1",
+          "ff2"
+        ],
+        "typecast_weights": 150
+      }
+    },
+    {
+      "case": "w640-turbo",
+      "repeat": 1,
+      "cold": false,
+      "request_seconds": 91.83730969599856,
+      "export_seconds": 1.423068197000248,
+      "stages_seconds": {
+        "encode_prompt": 0.09790399200028332,
+        "_prepare_text_encoder": 2.440722167999411,
+        "_prepare_transformer": 3.303182473000561,
+        "_denoise": 74.22760598599962,
+        "_decode_video": 11.157629736999297,
+        "_prepare_audio_decoder": 0.1300798800002667,
+        "_decode_audio": 0.4021030090007116,
+        "other": 0.0780824509984086
+      },
+      "num_frames": 736,
+      "video_seconds": 30.666666666666668,
+      "width": 640,
+      "height": 384,
+      "scheduler_points": 9,
+      "forwards": 8,
+      "seed": 71004,
+      "prompt": "A small fluffy teddy bear sits on a wooden shelf in a cozy sunlit bedroom. The teddy bear comes alive, looks directly into the camera, smiles and now and then waves one paw. The speech audio is provided: the teddy bear SPEAKS the provided audio to camera in a friendly voice, lips matching every word and breath exactly; nobody else speaks. The words being spoken: \"Hi, I am Teddy! I live up here on this shelf, right by the window. Every morning the sun comes in and warms my fur, and I watch the whole room wake up. Sometimes a little bird lands on the window sill, and we have a nice long chat about the weather. At night I keep an eye on things, so nothing scary sneaks in. My favorite thing in the whole world is a really big hug. Do you have a teddy at home too? I bet they love you very much. So if you ever feel a little sad, come and find me. I will be right here, waiting for you, every single day. Okay? Bye for now!\" Natural synchronized mouth movement, soft realistic fur, gentle room ambience, no music, no subtitles, no on-screen text.",
+      "image": null,
+      "mp4": "w640-turbo-1.mp4",
+      "started": 1797618084.8088486,
+      "finished": 1797618178.0692916,
+      "links": 2,
+      "local": {
+        "chunk": 31,
+        "ctx": 31,
+        "frames": 217,
+        "rows_per_frame": 240,
+        "video_start": 2702,
+        "pieces": 8,
+        "attention_work_vs_dense": 0.448
+      },
+      "audio_lock": {
+        "track": "${QB_H3_HOME}/lock/teddy30_rows.pt",
+        "rows": [
+          2454,
+          32
+        ]
+      },
+      "quant": {
+        "mode": "w8",
+        "linears": 150,
+        "layers": [
+          "to_qkv",
+          "ff1",
+          "ff2"
+        ],
+        "typecast_weights": 150
+      }
+    },
+    {
+      "case": "w640-turbo",
+      "repeat": 2,
+      "cold": false,
+      "request_seconds": 95.83112797800095,
+      "export_seconds": 1.4221780199986824,
+      "stages_seconds": {
+        "encode_prompt": 0.19071208399873285,
+        "_prepare_text_encoder": 2.4549560520008527,
+        "_prepare_transformer": 3.3366802550008288,
+        "_denoise": 76.95093318199906,
+        "_decode_video": 12.124663935999706,
+        "_prepare_audio_decoder": 0.14188560199909261,
+        "_decode_audio": 0.5554345090004063,
+        "other": 0.07586235800226859
+      },
+      "num_frames": 736,
+      "video_seconds": 30.666666666666668,
+      "width": 640,
+      "height": 384,
+      "scheduler_points": 9,
+      "forwards": 8,
+      "seed": 71004,
+      "prompt": "A small fluffy teddy bear sits on a wooden shelf in a cozy sunlit bedroom. The teddy bear comes alive, looks directly into the camera, smiles and now and then waves one paw. The speech audio is provided: the teddy bear SPEAKS the provided audio to camera in a friendly voice, lips matching every word and breath exactly; nobody else speaks. The words being spoken: \"Hi, I am Teddy! I live up here on this shelf, right by the window. Every morning the sun comes in and warms my fur, and I watch the whole room wake up. Sometimes a little bird lands on the window sill, and we have a nice long chat about the weather. At night I keep an eye on things, so nothing scary sneaks in. My favorite thing in the whole world is a really big hug. Do you have a teddy at home too? I bet they love you very much. So if you ever feel a little sad, come and find me. I will be right here, waiting for you, every single day. Okay? Bye for now!\" Natural synchronized mouth movement, soft realistic fur, gentle room ambience, no music, no subtitles, no on-screen text.",
+      "image": null,
+      "mp4": "w640-turbo-2.mp4",
+      "started": 1797618178.0698476,
+      "finished": 1797618275.3233004,
+      "links": 2,
+      "local": {
+        "chunk": 31,
+        "ctx": 31,
+        "frames": 217,
+        "rows_per_frame": 240,
+        "video_start": 2702,
+        "pieces": 8,
+        "attention_work_vs_dense": 0.448
+      },
+      "audio_lock": {
+        "track": "${QB_H3_HOME}/lock/teddy30_rows.pt",
+        "rows": [
+          2454,
+          32
+        ]
+      },
+      "prof": {
+        "prompt": {
+          "deallocate": [
+            0.0052,
+            369
+          ],
+          "load_tensor": [
+            2.4339,
+            452
+          ],
+          "from_torch": [
+            0.0003,
+            3
+          ],
+          "embedding": [
+            0.0001,
+            1
+          ],
+          "reshape": [
+            0.0052,
+            402
+          ],
+          "experimental.all_gather_async": [
+            0.0136,
+            151
+          ],
+          "clone": [
+            0.0001,
+            1
+          ],
+          "experimental.dit_rms_norm_unary_fused": [
+            0.0142,
+            200
+          ],
+          "experimental.minimal_matmul": [
+            0.0638,
+            250
+          ],
+          "unsqueeze": [
+            0.0007,
+            50
+          ],
+          "experimental.nlp_create_qkv_heads": [
+            0.002,
+            50
+          ],
+          "multiply": [
+            0.0108,
+            250
+          ],
+          "slice": [
+            0.0061,
+            200
+          ],
+          "neg": [
+            0.0039,
+            100
+          ],
+          "concat": [
+            0.0034,
+            100
+          ],
+          "add": [
+            0.0094,
+            200
+          ],
+          "attn/transformer.scaled_dot_product_attention": [
+            0.0084,
+            50
+          ],
+          "transformer.concatenate_heads": [
+            0.0014,
+            50
+          ],
+          "silu": [
+            0.0035,
+            50
+          ],
+          "experimental.reduce_scatter_minimal_async": [
+            0.0052,
+            50
+          ]
+        },
+        "other": {
+          "deallocate": [
+            0.0156,
+            1152
+          ],
+          "load_tensor": [
+            3.391,
+            1068
+          ],
+          "typecast": [
+            0.0347,
+            150
+          ]
+        },
+        "denoise": {
+          "from_torch": [
+            0.0582,
+            39
+          ],
+          "reshape": [
+            0.0503,
+            2955
+          ],
+          "pad": [
+            0.0003,
+            1
+          ],
+          "experimental.minimal_matmul": [
+            5.634,
+            486
+          ],
+          "experimental.dit_fused_distributed_rmsnorm": [
+            2.621,
+            1617
+          ],
+          "allocate_tensor_on_device": [
+            0.0002,
+            12
+          ],
+          "experimental.all_gather_minimal_matmul_async": [
+            22.8032,
+            1206
+          ],
+          "experimental.nlp_create_qkv_heads": [
+            0.4187,
+            402
+          ],
+          "attn/transformer.scaled_dot_product_attention": [
+            29.9695,
+            3202
+          ],
+          "transformer.concatenate_heads": [
+            0.3987,
+            402
+          ],
+          "unsqueeze": [
+            0.0066,
+            458
+          ],
+          "add": [
+            0.0496,
+            820
+          ],
+          "experimental.reduce_scatter_minimal_async": [
+            5.3867,
+            402
+          ],
+          "to_layout": [
+            0.1739,
+            5300
+          ],
+          "deallocate": [
+            0.0015,
+            99
+          ],
+          "slice": [
+            0.0792,
+            2424
+          ],
+          "multiply": [
+            0.0321,
+            832
+          ],
+          "cos": [
+            0.0008,
+            16
+          ],
+          "sin": [
+            0.0005,
+            16
+          ],
+          "concat": [
+            0.0008,
+            17
+          ],
+          "linear": [
+            0.0055,
+            40
+          ],
+          "silu": [
+            0.005,
+            74
+          ],
+          "typecast": [
+            0.0024,
+            58
+          ],
+          "experimental.slice_write": [
+            0.013,
+            18
+          ],
+          "embedding": [
+            0.0467,
+            456
+          ],
+          "mesh_partition": [
+            0.0001,
+            8
+          ],
+          "matmul": [
+            0.9869,
+            2400
+          ],
+          "attn/slice": [
+            3.6666,
+            12800
+          ],
+          "attn/deallocate": [
+            0.2893,
+            20000
+          ],
+          "attn/concat": [
+            2.5349,
+            4400
+          ],
+          "addcmul": [
+            0.6225,
+            400
+          ],
+          "mul": [
+            0.0083,
+            8
+          ],
+          "experimental.all_gather_async": [
+            0.0475,
+            8
+          ],
+          "multiply_": [
+            0.0017,
+            16
+          ],
+          "add_": [
+            0.0017,
+            16
+          ],
+          "to_torch": [
+            0.0085,
+            2
+          ]
+        },
+        "video_decode": {
+          "deallocate": [
+            0.0079,
+            534
+          ],
+          "load_tensor": [
+            0.9174,
+            369
+          ],
+          "from_torch": [
+            0.0153,
+            33
+          ],
+          "experimental.minimal_matmul": [
+            3.4378,
+            2442
+          ],
+          "repeat": [
+            0.0027,
+            33
+          ],
+          "concat": [
+            0.0066,
+            33
+          ],
+          "experimental.dit_rms_norm_unary_fused": [
+            0.3775,
+            2376
+          ],
+          "reshape": [
+            0.1653,
+            11880
+          ],
+          "experimental.nlp_create_qkv_heads": [
+            0.315,
+            1188
+          ],
+          "experimental.dit_fused_distributed_rmsnorm": [
+            0.4671,
+            2376
+          ],
+          "attn/transformer.scaled_dot_product_attention": [
+            1.1092,
+            1188
+          ],
+          "experimental.dit_minimal_matmul_addcmul_fused": [
+            1.659,
+            2376
+          ],
+          "layer_norm": [
+            0.0077,
+            33
+          ],
+          "to_layout": [
+            0.0066,
+            66
+          ],
+          "add": [
+            0.0066,
+            33
+          ],
+          "multiply": [
+            0.0064,
+            33
+          ],
+          "clamp": [
+            0.0081,
+            33
+          ],
+          "typecast": [
+            0.0041,
+            33
+          ]
+        },
+        "audio_decode": {
+          "from_torch": [
+            0.0015,
+            17
+          ],
+          "reshape": [
+            0.0135,
+            288
+          ],
+          "experimental.conv3d": [
+            0.2013,
+            136
+          ],
+          "multiply": [
+            0.0182,
+            368
+          ],
+          "mesh_partition": [
+            0.0008,
+            17
+          ],
+          "slice": [
+            0.0127,
+            362
+          ],
+          "deallocate": [
+            0.0148,
+            1254
+          ],
+          "experimental.slice_write": [
+            0.0117,
+            247
+          ],
+          "allocate_tensor_on_device": [
+            0.0031,
+            205
+          ],
+          "fill": [
+            0.0191,
+            78
+          ],
+          "experimental.neighbor_pad_async": [
+            0.0785,
+            261
+          ],
+          "add": [
+            0.0293,
+            190
+          ],
+          "generic_op": [
+            0.0919,
+            127
+          ],
+          "pad": [
+            0.0025,
+            2
+          ],
+          "clamp": [
+            0.0001,
+            1
+          ],
+          "to_layout": [
+            0.0003,
+            2
+          ],
+          "experimental.all_gather_async": [
+            0.0007,
+            1
+          ],
+          "to_torch": [
+            0.0019,
+            1
+          ]
+        }
+      },
+      "quant": {
+        "mode": "w8",
+        "linears": 150,
+        "layers": [
+          "to_qkv",
+          "ff1",
+          "ff2"
+        ],
+        "typecast_weights": 150
+      }
+    }
+  ],
+  "errors": [],
+  "construct_seconds": 3.385499935000553
+}

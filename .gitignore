@@ -1,0 +1,10 @@
+# never commit run outputs, compiled files, model files or local settings
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.env.*
+*.safetensors
+*.gguf
+kit/runs/*
+!kit/runs/.gitkeep

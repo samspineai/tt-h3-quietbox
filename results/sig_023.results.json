@@ -1,0 +1,223 @@
+{
+  "group": "fixed6",
+  "about": "12-19: the 6 FIXED test scenes (teddy, 4 fun30 scenes, rooftop fight), same prompts/seeds/voice tracks as their 58 s default runs; scored by tools/score30.py.",
+  "weights": "~/.cache/huggingface/hub/models--MiniMaxAI--MiniMax-H3/snapshots/12253298adb81e36757eabebb81d2ba1c0cc70cc",
+  "placement": "4x1 ring, TP=4 axis 0, SP=1, 2 link(s), stages evicted (coresident=False), VAE out yuv420",
+  "rows": [
+    {
+      "case": "fx-teddy",
+      "repeat": 0,
+      "cold": true,
+      "request_seconds": 47.57389656800024,
+      "export_seconds": 0.38624929599973257,
+      "stages_seconds": {
+        "encode_prompt": 1.6487622309996368,
+        "_prepare_text_encoder": 0.00032691900014469866,
+        "_prepare_transformer": 3.2723651169999357,
+        "_denoise": 33.10357659500005,
+        "_decode_video": 8.786913275000188,
+        "_prepare_audio_decoder": 0.12786804099960136,
+        "_decode_audio": 0.6139423840004383,
+        "other": 0.020142006000241963
+      },
+      "num_frames": 736,
+      "video_seconds": 30.666666666666668,
+      "width": 640,
+      "height": 384,
+      "scheduler_points": 5,
+      "forwards": 3,
+      "sigma_idx": [
+        0,
+        2,
+        3
+      ],
+      "seed": 71004,
+      "prompt": "A small fluffy teddy bear sits on a wooden shelf in a cozy sunlit bedroom. The teddy bear comes alive, looks directly into the camera, smiles and now and then waves one paw. The speech audio is provided: the teddy bear SPEAKS the provided audio to camera in a friendly voice, lips matching every word and breath exactly; nobody else speaks. The words being spoken: \"Hi, I am Teddy! I live up here on this shelf, right by the window. Every morning the sun comes in and warms my fur, and I watch the whole room wake up. Sometimes a little bird lands on the window sill, and we have a nice long chat about the weather. At night I keep an eye on things, so nothing scary sneaks in. My favorite thing in the whole world is a really big hug. Do you have a teddy at home too? I bet they love you very much. So if you ever feel a little sad, come and find me. I will be right here, waiting for you, every single day. Okay? Bye for now!\" Natural synchronized mouth movement, soft realistic fur, gentle room ambience, no music, no subtitles, no on-screen text.",
+      "image": null,
+      "mp4": "fx-teddy-0.mp4",
+      "started": 1797786857.8567874,
+      "finished": 1797786905.8169823,
+      "links": 2,
+      "local": {
+        "chunk": 31,
+        "ctx": 31,
+        "anchor": 0,
+        "causal": false,
+        "dense_steps": 1,
+        "frames": 217,
+        "rows_per_frame": 240,
+        "video_start": 2702,
+        "pieces": 8,
+        "attention_work_vs_dense": 0.448,
+        "attention_calls": 150
+      },
+      "audio_lock": {
+        "track": "${QB_H3_HOME}/lock/teddy30_rows.pt",
+        "rows": [
+          2454,
+          32
+        ]
+      },
+      "vae": {
+        "local_stitch": true,
+        "chunks": 43,
+        "tiles_per_chunk": 6,
+        "waves": 11
+      },
+      "quant": {
+        "mode": "w8",
+        "linears": 150,
+        "layers": [
+          "to_qkv",
+          "ff1",
+          "ff2"
+        ],
+        "typecast_weights": 150
+      }
+    },
+    {
+      "case": "fx-pirates",
+      "repeat": 0,
+      "cold": true,
+      "request_seconds": 48.26953274399966,
+      "export_seconds": 0.5162509980000323,
+      "stages_seconds": {
+        "encode_prompt": 0.15734479699949588,
+        "_prepare_text_encoder": 2.4382382490002783,
+        "_prepare_transformer": 3.264928096999938,
+        "_denoise": 33.0930720209999,
+        "_decode_video": 8.770848011999988,
+        "_prepare_audio_decoder": 0.12735802699990018,
+        "_decode_audio": 0.4026526219995503,
+        "other": 0.015090919000613212
+      },
+      "num_frames": 736,
+      "video_seconds": 30.666666666666668,
+      "width": 640,
+      "height": 384,
+      "scheduler_points": 5,
+      "forwards": 3,
+      "sigma_idx": [
+        0,
+        2,
+        3
+      ],
+      "seed": 81001,
+      "prompt": "A fun swashbuckling sword fight on the sunny wooden deck of a pirate ship at golden hour, billowing white sails, ropes and barrels, sparkling blue ocean behind. Two pirate captains, both faces clearly visible in a medium-wide shot that follows the action: REDBEARD, a big jolly man with a huge bushy red beard, a black tricorn hat with a feather and a red coat, swinging a cutlass; and FLINT, a quick young woman with braided dark hair, a blue bandana and a white shirt, with a slim rapier and a rolled-up treasure map tucked in her belt. Between lines they duel playfully: clanging blades, parries, ducking under swings, jumping onto a barrel, swinging on a rope. The dialogue audio is provided, two voices: the deep male voice is Redbeard and the female voice is Flint. Each line is spoken by that character with lips matching every word exactly; the other one's mouth stays closed while listening. In order: Redbeard says: \"Ahoy, Flint! That treasure map belongs to me!\" Flint says: \"Finders keepers, Redbeard. Come and take it!\" Redbeard says: \"En garde, you scurvy sea cucumber!\" Flint says: \"Sea cucumber? That's the best you've got?\" Redbeard says: \"I practiced my insults all week!\" Flint says: \"Should have practiced your sword work!\" Redbeard says: \"Ha! Missed me!\" Flint says: \"Did I? Check your hat.\" Redbeard says: \"My hat! You'll pay for that!\" Flint says: \"Put it on my tab, Captain!\" Bright cinematic adventure, sound of waves and clashing swords, no music, no subtitles, no on-screen text.",
+      "image": null,
+      "mp4": "fx-pirates-0.mp4",
+      "started": 1797786905.817801,
+      "finished": 1797786954.6036265,
+      "links": 2,
+      "local": {
+        "chunk": 31,
+        "ctx": 31,
+        "anchor": 0,
+        "causal": false,
+        "dense_steps": 1,
+        "frames": 217,
+        "rows_per_frame": 240,
+        "video_start": 2827,
+        "pieces": 8,
+        "attention_work_vs_dense": 0.45,
+        "attention_calls": 150
+      },
+      "audio_lock": {
+        "track": "${QB_H3_HOME}/lock/fun30/pirates_rows.pt",
+        "rows": [
+          2454,
+          32
+        ]
+      },
+      "vae": {
+        "local_stitch": true,
+        "chunks": 43,
+        "tiles_per_chunk": 6,
+        "waves": 11
+      },
+      "quant": {
+        "mode": "w8",
+        "linears": 150,
+        "layers": [
+          "to_qkv",
+          "ff1",
+          "ff2"
+        ],
+        "typecast_weights": 150
+      }
+    },
+    {
+      "case": "fx-rooftop",
+      "repeat": 0,
+      "cold": true,
+      "request_seconds": 48.194734812000206,
+      "export_seconds": 0.5254051910005728,
+      "stages_seconds": {
+        "encode_prompt": 0.14107182299903798,
+        "_prepare_text_encoder": 2.4327944180004124,
+        "_prepare_transformer": 3.2746072840000124,
+        "_denoise": 33.04280760900019,
+        "_decode_video": 8.756569262000085,
+        "_prepare_audio_decoder": 0.12886363599955075,
+        "_decode_audio": 0.4009885369996482,
+        "other": 0.01703224300126749
+      },
+      "num_frames": 736,
+      "video_seconds": 30.666666666666668,
+      "width": 640,
+      "height": 384,
+      "scheduler_points": 5,
+      "forwards": 3,
+      "sigma_idx": [
+        0,
+        2,
+        3
+      ],
+      "seed": 81005,
+      "prompt": "A gritty cinematic fight on a rain-soaked city rooftop at night, pink and blue neon signs glowing through heavy rain, puddles reflecting the light, steam rising from vents. Two fighters, both faces clearly visible in a medium-wide handheld shot that tracks the action: MARA, a lean woman in her thirties with short black hair, a thin scar on her left cheek and a worn brown leather jacket, gripping a short steel baton; and VEX, a tall broad man in his fifties with a short gray beard and a long black coat, holding a wooden fighting staff. Between lines they fight hard: fast swings, hard blocks, ducks and dodges, shoves, a spinning kick, staff and baton cracking together, rain spraying off them. The dialogue audio is provided, two voices: the deep male voice is Vex and the female voice is Mara. Each line is spoken by that character with lips matching every word exactly, breathing hard; the listener's mouth stays closed. In order: Vex says: \"You came alone. That was your first mistake.\" Mara says: \"I didn't come here to talk, Vex.\" Vex says: \"Still angry about the bridge?\" Mara says: \"You left eight of us on that bridge. Eight!\" Vex says: \"I left the ones who were already dead.\" Mara says: \"Then you won't mind joining them.\" They clash again and again; after the last line Mara charges and the fight goes on. Realistic faces and hands, heavy rain, no music, no subtitles, no on-screen text.",
+      "image": null,
+      "mp4": "fx-rooftop-0.mp4",
+      "started": 1797786954.6045034,
+      "finished": 1797787003.32468,
+      "links": 2,
+      "local": {
+        "chunk": 31,
+        "ctx": 31,
+        "anchor": 0,
+        "causal": false,
+        "dense_steps": 1,
+        "frames": 217,
+        "rows_per_frame": 240,
+        "video_start": 2780,
+        "pieces": 8,
+        "attention_work_vs_dense": 0.449,
+        "attention_calls": 150
+      },
+      "audio_lock": {
+        "track": "${QB_H3_HOME}/lock/fixed6/rooftop_rows.pt",
+        "rows": [
+          2454,
+          32
+        ]
+      },
+      "vae": {
+        "local_stitch": true,
+        "chunks": 43,
+        "tiles_per_chunk": 6,
+        "waves": 11
+      },
+      "quant": {
+        "mode": "w8",
+        "linears": 150,
+        "layers": [
+          "to_qkv",
+          "ff1",
+          "ff2"
+        ],
+        "typecast_weights": 150
+      }
+    }
+  ],
+  "errors": [],
+  "construct_seconds": 3.364558252000279
+}

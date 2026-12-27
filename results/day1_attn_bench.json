@@ -1,0 +1,122 @@
+{
+ "N": 54784,
+ "heads": 14,
+ "head_dim": 128,
+ "pieces": 8,
+ "work_vs_dense": 0.4475735462704166,
+ "variants": {
+  "patch (today)": {
+   "ms_per_call": 79.31,
+   "s_per_clip": 31.7,
+   "tflops_chip": 121.4,
+   "pcc_vs_patch": 1.0,
+   "note": "slice + concat K/V per piece, 8 SDPA calls, concat outputs"
+  },
+  "precut q256 k512": {
+   "ms_per_call": 69.38,
+   "s_per_clip": 27.8,
+   "tflops_chip": 138.8,
+   "pcc_vs_patch": 1.0,
+   "note": "same 8 calls, copies done beforehand (incl. output concat)"
+  },
+  "precut q128 k512": {
+   "ms_per_call": 109.56,
+   "s_per_clip": 43.8,
+   "tflops_chip": 87.9,
+   "pcc_vs_patch": 0.99997,
+   "note": ""
+  },
+  "precut q256 k256": {
+   "ms_per_call": 70.22,
+   "s_per_clip": 28.1,
+   "tflops_chip": 137.1,
+   "pcc_vs_patch": 0.99988,
+   "note": ""
+  },
+  "precut q320 k384": {
+   "ms_per_call": 75.62,
+   "s_per_clip": 30.2,
+   "tflops_chip": 127.3,
+   "pcc_vs_patch": 0.99983,
+   "note": ""
+  },
+  "precut q512 k256": {
+   "ms_per_call": 67.81,
+   "s_per_clip": 27.1,
+   "tflops_chip": 142.0,
+   "pcc_vs_patch": 0.99991,
+   "note": ""
+  },
+  "mask q256 k512": {
+   "ms_per_call": 159.6,
+   "s_per_clip": 63.8,
+   "tflops_chip": 60.3,
+   "pcc_vs_patch": 0.99984,
+   "note": "one call, blocks outside the window skipped"
+  },
+  "mask q256 k256": {
+   "ms_per_call": 158.41,
+   "s_per_clip": 63.4,
+   "tflops_chip": 60.8,
+   "pcc_vs_patch": 0.99988,
+   "note": "one call, blocks outside the window skipped"
+  },
+  "mask q128 k512": {
+   "ms_per_call": 259.78,
+   "s_per_clip": 103.9,
+   "tflops_chip": 37.1,
+   "pcc_vs_patch": 0.9999,
+   "note": "one call, blocks outside the window skipped"
+  },
+  "mask q320 k384": {
+   "ms_per_call": 142.82,
+   "s_per_clip": 57.1,
+   "tflops_chip": 67.4,
+   "pcc_vs_patch": 0.99981,
+   "note": "one call, blocks outside the window skipped"
+  },
+  "mask q512 k256": {
+   "ms_per_call": 116.53,
+   "s_per_clip": 46.6,
+   "tflops_chip": 82.6,
+   "pcc_vs_patch": 0.99987,
+   "note": "one call, blocks outside the window skipped"
+  },
+  "slide video-only +-31f": {
+   "ms_per_call": 56.75,
+   "s_per_clip": 22.7,
+   "tflops_chip": 99.3,
+   "pcc_vs_patch": null,
+   "note": "native sliding window; no global prompt/soundtrack rows, so not a drop-in"
+  },
+  "dense (no window)": {
+   "ms_per_call": 157.8,
+   "s_per_clip": 63.1,
+   "tflops_chip": 136.3,
+   "pcc_vs_patch": null,
+   "note": "full attention reference"
+  },
+  "precut q512 k256 + bfp8 K/V": {
+   "ms_per_call": 66.26,
+   "s_per_clip": 26.5,
+   "tflops_chip": 145.3,
+   "pcc_vs_patch": 0.9996,
+   "note": ""
+  }
+ },
+ "errors": {
+  "precut q128 k1024": "RuntimeError: TT_THROW @ ${TT_METAL_HOME}/tt_metal/impl/program/program.cpp:2712: tt::exception\ninfo:\nStatically allocated circular buffers on core range [0-0 - 10-9] grow to 1636288 B which is beyond max L1 size of 1572864 B\nbacktrace:\n --- ${TT_METAL_HOME}/ttnn/ttnn/../../build/lib/_ttnncpp.so(+0x311843a) [0x7843b711843a]\n --- tt::tt_metal::detail::ProgramImpl::validate_circular_buffer_region(tt::tt",
+  "precut q512 k256 + LoFi": "RuntimeError: TT_THROW @ ${TT_METAL_HOME}/tt_metal/impl/dispatch/cq_backing.cpp:299: tt::exception\ninfo:\nTIMEOUT: device timeout, potential hang detected, the device is unrecoverable\nbacktrace:\n --- void tt::assert::detail::tt_throw_impl<fmt::v11::fstring<> >(char const*, int, char const*, char const*, fmt::v11::fstring<> const&)\n --- ${TT_METAL_HOME}/ttnn/ttnn/../../build/lib/libtt_metal.so(+0x9d428d"
+ },
+ "mask_build_s": 1.5,
+ "block_kept": {
+  "q256k512": 0.462,
+  "q256k256": 0.455,
+  "q128k512": 0.461,
+  "q320k384": 0.461,
+  "q512k256": 0.462
+ },
+ "best_exact": "precut q512 k256",
+ "speedup_best_exact_vs_patch": 1.17,
+ "verdict": "KILL (< 1.5x)"
+}

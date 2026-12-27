@@ -1,0 +1,1708 @@
+{
+ "groups": [
+  {
+   "id": "official",
+   "about": "September official setting: t2va 512x512 243 frames, 49 forwards, no Turbo. Sept: TT 2x p150a 371 s, RTX PRO 6000 341 s (18 warm each).",
+   "turbo": null,
+   "cases": [
+    {
+     "id": "official-teddy-square",
+     "prompt": "A small fluffy teddy bear sits on a wooden shelf in a cozy sunlit bedroom. The teddy bear comes alive, looks directly into the camera, smiles, waves one paw and says clearly in a friendly voice, \"Hi, I am Teddy!\" Natural synchronized mouth movement, soft realistic fur, gentle room ambience, no music, no subtitles, no on-screen text.",
+     "width": 512,
+     "height": 512,
+     "num_frames": 243,
+     "steps": 50,
+     "seed": 71004,
+     "repeats": 2
+    },
+    {
+     "id": "official-barista-square",
+     "prompt": "A realistic medium shot inside a quiet sunlit coffee shop. A young adult woman barista wearing a green apron places a ceramic coffee cup on the counter, looks at the customer just beside the camera and says warmly, \"Here you go. Have a wonderful morning!\" Her mouth moves naturally in sync with her voice. Gentle steam rises from the cup. Subtle cafe ambience, natural skin texture, soft daylight, one continuous shot, no music, no subtitles, no text.",
+     "width": 512,
+     "height": 512,
+     "num_frames": 243,
+     "steps": 50,
+     "seed": 71005,
+     "repeats": 2
+    },
+    {
+     "id": "official-dramatic-man-square",
+     "prompt": "A cinematic close-up of a middle-aged man in a dark wool coat standing beside a rain-streaked window at dusk. He takes a slow breath, looks toward someone off camera and says quietly, \"I should have told you the truth.\" His expression changes from worry to relief. Realistic skin, subtle facial motion and synchronized speech. Rain sounds outside, restrained natural lighting, one continuous shot, no music, no subtitles, no text.",
+     "width": 512,
+     "height": 512,
+     "num_frames": 243,
+     "steps": 50,
+     "seed": 71006,
+     "repeats": 2
+    },
+    {
+     "id": "official-clown-square",
+     "prompt": "A friendly colorful clown in a bright garden slowly twists a long red balloon into a small dog, smiles at the camera and says cheerfully, \"This little friend is for you!\" Child-friendly playful scene, clear synchronized speech, believable hands holding the balloon, gentle outdoor ambience. Rich detailed fabric and realistic balloon reflections. One continuous medium shot, no music, no subtitles, no text.",
+     "width": 512,
+     "height": 512,
+     "num_frames": 243,
+     "steps": 50,
+     "seed": 71007,
+     "repeats": 2
+    },
+    {
+     "id": "official-hero-square",
+     "prompt": "An original female superhero wearing a simple blue suit and a golden cape stands on a rooftop at sunrise. In a realistic cinematic medium shot, a light breeze moves her cape. She turns toward the camera, smiles confidently and says, \"Together, we can make a difference.\" Natural synchronized mouth movement, realistic skin and fabric, quiet distant city ambience, one continuous shot, no logos, no music, no subtitles, no text.",
+     "width": 512,
+     "height": 512,
+     "num_frames": 243,
+     "steps": 50,
+     "seed": 71008,
+     "repeats": 2
+    },
+    {
+     "id": "official-fox-square",
+     "prompt": "A realistic red fox trots from left to right through a snowy pine forest in soft morning light. Its paws compress fresh powder and leave a continuous trail of footprints. It pauses beside a fallen branch, raises its ears, then looks back toward the camera. Detailed fur and breath visible in cold air. Smooth gentle tracking shot, soft crunching snow and light wind, no speech, no music, no subtitles, no text.",
+     "width": 512,
+     "height": 512,
+     "num_frames": 243,
+     "steps": 50,
+     "seed": 71009,
+     "repeats": 2
+    }
+   ]
+  },
+  {
+   "id": "h768",
+   "about": "TT's documented Turbo working point 1344x768, 124 frames, 8 forwards, t2va teddy prompt. No GPU baseline yet.",
+   "turbo": {
+    "lora": "${QB_H3_ASSETS}/minimax_h3_fl2v_turbo_8step_v1.0_768p_bf16.safetensors",
+    "video_shift": 6.0,
+    "audio_shift": 3.0
+   },
+   "cases": [
+    {
+     "id": "h768-teddy",
+     "prompt": "A small fluffy teddy bear sits on a wooden shelf in a cozy sunlit bedroom. The teddy bear comes alive, looks directly into the camera, smiles, waves one paw and says clearly in a friendly voice, \"Hi, I am Teddy!\" Natural synchronized mouth movement, soft realistic fur, gentle room ambience, no music, no subtitles, no on-screen text.",
+     "width": 1344,
+     "height": 768,
+     "num_frames": 124,
+     "steps": 9,
+     "seed": 71004,
+     "repeats": 2
+    }
+   ]
+  },
+  {
+   "id": "long",
+   "about": "14.4 s clips (345 frames, the longest both diffusers and TT accept), official settings otherwise: t2va 512x512, 49 forwards, no Turbo. GPU: one RTX PRO 5000 full precision at 300 W.",
+   "turbo": null,
+   "cases": [
+    {
+     "id": "long-teddy-square",
+     "prompt": "A small fluffy teddy bear sits on a wooden shelf in a cozy sunlit bedroom. The teddy bear comes alive, looks directly into the camera, smiles, waves one paw and says clearly in a friendly voice, \"Hi, I am Teddy!\" Natural synchronized mouth movement, soft realistic fur, gentle room ambience, no music, no subtitles, no on-screen text.",
+     "width": 512,
+     "height": 512,
+     "num_frames": 345,
+     "steps": 50,
+     "seed": 71004,
+     "repeats": 1
+    },
+    {
+     "id": "long-fox-square",
+     "prompt": "A realistic red fox trots from left to right through a snowy pine forest in soft morning light. Its paws compress fresh powder and leave a continuous trail of footprints. It pauses beside a fallen branch, raises its ears, then looks back toward the camera. Detailed fur and breath visible in cold air. Smooth gentle tracking shot, soft crunching snow and light wind, no speech, no music, no subtitles, no text.",
+     "width": 512,
+     "height": 512,
+     "num_frames": 345,
+     "steps": 50,
+     "seed": 71009,
+     "repeats": 1
+    }
+   ]
+  },
+  {
+   "id": "long30",
+   "about": "30.7 s clip (736 frames = 17*43+5), past H3's 15 s limit. Same teddy prompt/seed, 512x512, 49 forwards, one run. GPU: queued on one RTX PRO 5000 (same 736 frames).",
+   "turbo": null,
+   "cases": [
+    {
+     "id": "long30-teddy-square",
+     "prompt": "A small fluffy teddy bear sits on a wooden shelf in a cozy sunlit bedroom. The teddy bear comes alive, looks directly into the camera, smiles, waves one paw and says clearly in a friendly voice, \"Hi, I am Teddy!\" Natural synchronized mouth movement, soft realistic fur, gentle room ambience, no music, no subtitles, no on-screen text.",
+     "width": 512,
+     "height": 512,
+     "num_frames": 736,
+     "steps": 50,
+     "seed": 71004,
+     "repeats": 0
+    }
+   ]
+  },
+  {
+   "id": "turbo_long",
+   "about": "Speed test: Turbo v1.0 8-forward adapter (768p-tuned) on the long clips, 512x512, same prompts/seeds as 'long' and 'long30'. Cold + 1 warm each.",
+   "turbo": {
+    "lora": "${QB_H3_ASSETS}/minimax_h3_fl2v_turbo_8step_v1.0_768p_bf16.safetensors",
+    "video_shift": 6.0,
+    "audio_shift": 3.0
+   },
+   "cases": [
+    {
+     "id": "turbo14-teddy-square",
+     "prompt": "A small fluffy teddy bear sits on a wooden shelf in a cozy sunlit bedroom. The teddy bear comes alive, looks directly into the camera, smiles, waves one paw and says clearly in a friendly voice, \"Hi, I am Teddy!\" Natural synchronized mouth movement, soft realistic fur, gentle room ambience, no music, no subtitles, no on-screen text.",
+     "width": 512,
+     "height": 512,
+     "num_frames": 345,
+     "steps": 9,
+     "seed": 71004,
+     "repeats": 1
+    },
+    {
+     "id": "turbo14-fox-square",
+     "prompt": "A realistic red fox trots from left to right through a snowy pine forest in soft morning light. Its paws compress fresh powder and leave a continuous trail of footprints. It pauses beside a fallen branch, raises its ears, then looks back toward the camera. Detailed fur and breath visible in cold air. Smooth gentle tracking shot, soft crunching snow and light wind, no speech, no music, no subtitles, no text.",
+     "width": 512,
+     "height": 512,
+     "num_frames": 345,
+     "steps": 9,
+     "seed": 71009,
+     "repeats": 1
+    },
+    {
+     "id": "turbo30-teddy-square",
+     "prompt": "A small fluffy teddy bear sits on a wooden shelf in a cozy sunlit bedroom. The teddy bear comes alive, looks directly into the camera, smiles, waves one paw and says clearly in a friendly voice, \"Hi, I am Teddy!\" Natural synchronized mouth movement, soft realistic fur, gentle room ambience, no music, no subtitles, no on-screen text.",
+     "width": 512,
+     "height": 512,
+     "num_frames": 736,
+     "steps": 9,
+     "seed": 71004,
+     "repeats": 1
+    }
+   ]
+  },
+  {
+   "id": "attn",
+   "about": "Attention experiments: a* = 5-forward timing runs (attention op time vs denoise time), q* = full 49-forward clips for quality. Run per config: dense, VSA top-k (training-free), fixed local window. Teddy prompt/seed, 512x512.",
+   "turbo": null,
+   "cases": [
+    {
+     "id": "a14-teddy",
+     "prompt": "A small fluffy teddy bear sits on a wooden shelf in a cozy sunlit bedroom. The teddy bear comes alive, looks directly into the camera, smiles, waves one paw and says clearly in a friendly voice, \"Hi, I am Teddy!\" Natural synchronized mouth movement, soft realistic fur, gentle room ambience, no music, no subtitles, no on-screen text.",
+     "width": 512,
+     "height": 512,
+     "num_frames": 345,
+     "steps": 6,
+     "seed": 71004,
+     "repeats": 1
+    },
+    {
+     "id": "a30-teddy",
+     "prompt": "A small fluffy teddy bear sits on a wooden shelf in a cozy sunlit bedroom. The teddy bear comes alive, looks directly into the camera, smiles, waves one paw and says clearly in a friendly voice, \"Hi, I am Teddy!\" Natural synchronized mouth movement, soft realistic fur, gentle room ambience, no music, no subtitles, no on-screen text.",
+     "width": 512,
+     "height": 512,
+     "num_frames": 736,
+     "steps": 6,
+     "seed": 71004,
+     "repeats": 1
+    },
+    {
+     "id": "q14-teddy",
+     "prompt": "A small fluffy teddy bear sits on a wooden shelf in a cozy sunlit bedroom. The teddy bear comes alive, looks directly into the camera, smiles, waves one paw and says clearly in a friendly voice, \"Hi, I am Teddy!\" Natural synchronized mouth movement, soft realistic fur, gentle room ambience, no music, no subtitles, no on-screen text.",
+     "width": 512,
+     "height": 512,
+     "num_frames": 345,
+     "steps": 50,
+     "seed": 71004,
+     "repeats": 1
+    },
+    {
+     "id": "q30-teddy",
+     "prompt": "A small fluffy teddy bear sits on a wooden shelf in a cozy sunlit bedroom. The teddy bear comes alive, looks directly into the camera, smiles, waves one paw and says clearly in a friendly voice, \"Hi, I am Teddy!\" Natural synchronized mouth movement, soft realistic fur, gentle room ambience, no music, no subtitles, no on-screen text.",
+     "width": 512,
+     "height": 512,
+     "num_frames": 736,
+     "steps": 50,
+     "seed": 71004,
+     "repeats": 0
+    }
+   ]
+  },
+  {
+   "id": "q8",
+   "about": "8-bit H3 test: a14-teddy = 5-pass speed check at 14.4 s; official teddy/fox = full 10 s clips, same seeds as the bf16 runs, for quality and the GPU race. Run per QB_QUANT mode.",
+   "turbo": null,
+   "cases": [
+    {
+     "id": "a14-teddy",
+     "prompt": "A small fluffy teddy bear sits on a wooden shelf in a cozy sunlit bedroom. The teddy bear comes alive, looks directly into the camera, smiles, waves one paw and says clearly in a friendly voice, \"Hi, I am Teddy!\" Natural synchronized mouth movement, soft realistic fur, gentle room ambience, no music, no subtitles, no on-screen text.",
+     "width": 512,
+     "height": 512,
+     "num_frames": 345,
+     "steps": 6,
+     "seed": 71004,
+     "repeats": 1
+    },
+    {
+     "id": "official-teddy-square",
+     "prompt": "A small fluffy teddy bear sits on a wooden shelf in a cozy sunlit bedroom. The teddy bear comes alive, looks directly into the camera, smiles, waves one paw and says clearly in a friendly voice, \"Hi, I am Teddy!\" Natural synchronized mouth movement, soft realistic fur, gentle room ambience, no music, no subtitles, no on-screen text.",
+     "width": 512,
+     "height": 512,
+     "num_frames": 243,
+     "steps": 50,
+     "seed": 71004,
+     "repeats": 0
+    },
+    {
+     "id": "official-fox-square",
+     "prompt": "A realistic red fox trots from left to right through a snowy pine forest in soft morning light. Its paws compress fresh powder and leave a continuous trail of footprints. It pauses beside a fallen branch, raises its ears, then looks back toward the camera. Detailed fur and breath visible in cold air. Smooth gentle tracking shot, soft crunching snow and light wind, no speech, no music, no subtitles, no text.",
+     "width": 512,
+     "height": 512,
+     "num_frames": 243,
+     "steps": 50,
+     "seed": 71009,
+     "repeats": 0
+    }
+   ]
+  },
+  {
+   "id": "lock_turbo",
+   "about": "Audio lock: our own Kokoro voice track (af_heart) held fixed as H3's soundtrack; H3 draws the picture to match. qb_lock.py + rows from qb_lock_encode.py. Teddy seed 71004, 512x512. Turbo 8 steps.",
+   "turbo": {
+    "lora": "${QB_H3_ASSETS}/minimax_h3_fl2v_turbo_8step_v1.0_768p_bf16.safetensors",
+    "video_shift": 6.0,
+    "audio_shift": 3.0
+   },
+   "cases": [
+    {
+     "id": "lock15-turbo-teddy",
+     "prompt": "A small fluffy teddy bear sits on a wooden shelf in a cozy sunlit bedroom. The teddy bear comes alive, looks directly into the camera, smiles and now and then waves one paw. The speech audio is provided: the teddy bear SPEAKS the provided audio to camera in a friendly voice, lips matching every word and breath exactly; nobody else speaks. The words being spoken: \"Hi, I am Teddy! I live up here on this shelf, right by the window. Every morning the sun comes in and warms my fur, and I watch the whole room wake up. Sometimes a little bird lands on the window sill, and we have a nice long chat about the weather.\" Natural synchronized mouth movement, soft realistic fur, gentle room ambience, no music, no subtitles, no on-screen text.",
+     "width": 512,
+     "height": 512,
+     "num_frames": 362,
+     "steps": 9,
+     "seed": 71004,
+     "repeats": 0
+    },
+    {
+     "id": "lock30-turbo-teddy",
+     "prompt": "A small fluffy teddy bear sits on a wooden shelf in a cozy sunlit bedroom. The teddy bear comes alive, looks directly into the camera, smiles and now and then waves one paw. The speech audio is provided: the teddy bear SPEAKS the provided audio to camera in a friendly voice, lips matching every word and breath exactly; nobody else speaks. The words being spoken: \"Hi, I am Teddy! I live up here on this shelf, right by the window. Every morning the sun comes in and warms my fur, and I watch the whole room wake up. Sometimes a little bird lands on the window sill, and we have a nice long chat about the weather. At night I keep an eye on things, so nothing scary sneaks in. My favorite thing in the whole world is a really big hug. Do you have a teddy at home too? I bet they love you very much. So if you ever feel a little sad, come and find me. I will be right here, waiting for you, every single day. Okay? Bye for now!\" Natural synchronized mouth movement, soft realistic fur, gentle room ambience, no music, no subtitles, no on-screen text.",
+     "width": 512,
+     "height": 512,
+     "num_frames": 736,
+     "steps": 9,
+     "seed": 71004,
+     "repeats": 0
+    }
+   ]
+  },
+  {
+   "id": "lock_full",
+   "about": "Audio lock: our own Kokoro voice track (af_heart) held fixed as H3's soundtrack; H3 draws the picture to match. qb_lock.py + rows from qb_lock_encode.py. Teddy seed 71004, 512x512. Full 49 steps.",
+   "turbo": null,
+   "cases": [
+    {
+     "id": "lock30-full-teddy",
+     "prompt": "A small fluffy teddy bear sits on a wooden shelf in a cozy sunlit bedroom. The teddy bear comes alive, looks directly into the camera, smiles and now and then waves one paw. The speech audio is provided: the teddy bear SPEAKS the provided audio to camera in a friendly voice, lips matching every word and breath exactly; nobody else speaks. The words being spoken: \"Hi, I am Teddy! I live up here on this shelf, right by the window. Every morning the sun comes in and warms my fur, and I watch the whole room wake up. Sometimes a little bird lands on the window sill, and we have a nice long chat about the weather. At night I keep an eye on things, so nothing scary sneaks in. My favorite thing in the whole world is a really big hug. Do you have a teddy at home too? I bet they love you very much. So if you ever feel a little sad, come and find me. I will be right here, waiting for you, every single day. Okay? Bye for now!\" Natural synchronized mouth movement, soft realistic fur, gentle room ambience, no music, no subtitles, no on-screen text.",
+     "width": 512,
+     "height": 512,
+     "num_frames": 736,
+     "steps": 50,
+     "seed": 71004,
+     "repeats": 0
+    }
+   ]
+  },
+  {
+   "id": "sketch_turbo",
+   "about": "Sketch small, finish big: all 8 Turbo steps at 256x256, latents enlarged 2x, re-noised, last k Turbo steps at 512x512. Same teddy, seed, own-voice lock, 8-bit and neighbour-only attention as the 107 s run. qb_sketch.py.",
+   "turbo": {
+    "lora": "${QB_H3_ASSETS}/minimax_h3_fl2v_turbo_8step_v1.0_768p_bf16.safetensors",
+    "video_shift": 6.0,
+    "audio_shift": 3.0
+   },
+   "cases": [
+    {
+     "id": "lock30-turbo-teddy",
+     "prompt": "A small fluffy teddy bear sits on a wooden shelf in a cozy sunlit bedroom. The teddy bear comes alive, looks directly into the camera, smiles and now and then waves one paw. The speech audio is provided: the teddy bear SPEAKS the provided audio to camera in a friendly voice, lips matching every word and breath exactly; nobody else speaks. The words being spoken: \"Hi, I am Teddy! I live up here on this shelf, right by the window. Every morning the sun comes in and warms my fur, and I watch the whole room wake up. Sometimes a little bird lands on the window sill, and we have a nice long chat about the weather. At night I keep an eye on things, so nothing scary sneaks in. My favorite thing in the whole world is a really big hug. Do you have a teddy at home too? I bet they love you very much. So if you ever feel a little sad, come and find me. I will be right here, waiting for you, every single day. Okay? Bye for now!\" Natural synchronized mouth movement, soft realistic fur, gentle room ambience, no music, no subtitles, no on-screen text.",
+     "width": 512,
+     "height": 512,
+     "num_frames": 736,
+     "steps": 9,
+     "seed": 71004,
+     "repeats": 1
+    },
+    {
+     "id": "lock30-sketch3",
+     "prompt": "A small fluffy teddy bear sits on a wooden shelf in a cozy sunlit bedroom. The teddy bear comes alive, looks directly into the camera, smiles and now and then waves one paw. The speech audio is provided: the teddy bear SPEAKS the provided audio to camera in a friendly voice, lips matching every word and breath exactly; nobody else speaks. The words being spoken: \"Hi, I am Teddy! I live up here on this shelf, right by the window. Every morning the sun comes in and warms my fur, and I watch the whole room wake up. Sometimes a little bird lands on the window sill, and we have a nice long chat about the weather. At night I keep an eye on things, so nothing scary sneaks in. My favorite thing in the whole world is a really big hug. Do you have a teddy at home too? I bet they love you very much. So if you ever feel a little sad, come and find me. I will be right here, waiting for you, every single day. Okay? Bye for now!\" Natural synchronized mouth movement, soft realistic fur, gentle room ambience, no music, no subtitles, no on-screen text.",
+     "width": 512,
+     "height": 512,
+     "num_frames": 736,
+     "steps": 9,
+     "seed": 71004,
+     "repeats": 1,
+     "sketch": 3
+    },
+    {
+     "id": "lock30-sketch2",
+     "prompt": "A small fluffy teddy bear sits on a wooden shelf in a cozy sunlit bedroom. The teddy bear comes alive, looks directly into the camera, smiles and now and then waves one paw. The speech audio is provided: the teddy bear SPEAKS the provided audio to camera in a friendly voice, lips matching every word and breath exactly; nobody else speaks. The words being spoken: \"Hi, I am Teddy! I live up here on this shelf, right by the window. Every morning the sun comes in and warms my fur, and I watch the whole room wake up. Sometimes a little bird lands on the window sill, and we have a nice long chat about the weather. At night I keep an eye on things, so nothing scary sneaks in. My favorite thing in the whole world is a really big hug. Do you have a teddy at home too? I bet they love you very much. So if you ever feel a little sad, come and find me. I will be right here, waiting for you, every single day. Okay? Bye for now!\" Natural synchronized mouth movement, soft realistic fur, gentle room ambience, no music, no subtitles, no on-screen text.",
+     "width": 512,
+     "height": 512,
+     "num_frames": 736,
+     "steps": 9,
+     "seed": 71004,
+     "repeats": 1,
+     "sketch": 2
+    }
+   ]
+  },
+  {
+   "id": "sketch_wide",
+   "about": "Sketch small, finish big in landscape: 640x384 (same pixels as 512x512) then 896x512. Plain Turbo vs sketch at half size + last 3 or 2 Turbo steps at full size. Same teddy, seed, own-voice lock, 8-bit, neighbour-only attention. qb_sketch.py.",
+   "turbo": {
+    "lora": "${QB_H3_ASSETS}/minimax_h3_fl2v_turbo_8step_v1.0_768p_bf16.safetensors",
+    "video_shift": 6.0,
+    "audio_shift": 3.0
+   },
+   "cases": [
+    {
+     "id": "w640-turbo",
+     "prompt": "A small fluffy teddy bear sits on a wooden shelf in a cozy sunlit bedroom. The teddy bear comes alive, looks directly into the camera, smiles and now and then waves one paw. The speech audio is provided: the teddy bear SPEAKS the provided audio to camera in a friendly voice, lips matching every word and breath exactly; nobody else speaks. The words being spoken: \"Hi, I am Teddy! I live up here on this shelf, right by the window. Every morning the sun comes in and warms my fur, and I watch the whole room wake up. Sometimes a little bird lands on the window sill, and we have a nice long chat about the weather. At night I keep an eye on things, so nothing scary sneaks in. My favorite thing in the whole world is a really big hug. Do you have a teddy at home too? I bet they love you very much. So if you ever feel a little sad, come and find me. I will be right here, waiting for you, every single day. Okay? Bye for now!\" Natural synchronized mouth movement, soft realistic fur, gentle room ambience, no music, no subtitles, no on-screen text.",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 9,
+     "seed": 71004,
+     "repeats": 1
+    },
+    {
+     "id": "w640-sketch3",
+     "prompt": "A small fluffy teddy bear sits on a wooden shelf in a cozy sunlit bedroom. The teddy bear comes alive, looks directly into the camera, smiles and now and then waves one paw. The speech audio is provided: the teddy bear SPEAKS the provided audio to camera in a friendly voice, lips matching every word and breath exactly; nobody else speaks. The words being spoken: \"Hi, I am Teddy! I live up here on this shelf, right by the window. Every morning the sun comes in and warms my fur, and I watch the whole room wake up. Sometimes a little bird lands on the window sill, and we have a nice long chat about the weather. At night I keep an eye on things, so nothing scary sneaks in. My favorite thing in the whole world is a really big hug. Do you have a teddy at home too? I bet they love you very much. So if you ever feel a little sad, come and find me. I will be right here, waiting for you, every single day. Okay? Bye for now!\" Natural synchronized mouth movement, soft realistic fur, gentle room ambience, no music, no subtitles, no on-screen text.",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 9,
+     "seed": 71004,
+     "repeats": 1,
+     "sketch": 3
+    },
+    {
+     "id": "w640-sketch2",
+     "prompt": "A small fluffy teddy bear sits on a wooden shelf in a cozy sunlit bedroom. The teddy bear comes alive, looks directly into the camera, smiles and now and then waves one paw. The speech audio is provided: the teddy bear SPEAKS the provided audio to camera in a friendly voice, lips matching every word and breath exactly; nobody else speaks. The words being spoken: \"Hi, I am Teddy! I live up here on this shelf, right by the window. Every morning the sun comes in and warms my fur, and I watch the whole room wake up. Sometimes a little bird lands on the window sill, and we have a nice long chat about the weather. At night I keep an eye on things, so nothing scary sneaks in. My favorite thing in the whole world is a really big hug. Do you have a teddy at home too? I bet they love you very much. So if you ever feel a little sad, come and find me. I will be right here, waiting for you, every single day. Okay? Bye for now!\" Natural synchronized mouth movement, soft realistic fur, gentle room ambience, no music, no subtitles, no on-screen text.",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 9,
+     "seed": 71004,
+     "repeats": 0,
+     "sketch": 2
+    },
+    {
+     "id": "w896-turbo",
+     "prompt": "A small fluffy teddy bear sits on a wooden shelf in a cozy sunlit bedroom. The teddy bear comes alive, looks directly into the camera, smiles and now and then waves one paw. The speech audio is provided: the teddy bear SPEAKS the provided audio to camera in a friendly voice, lips matching every word and breath exactly; nobody else speaks. The words being spoken: \"Hi, I am Teddy! I live up here on this shelf, right by the window. Every morning the sun comes in and warms my fur, and I watch the whole room wake up. Sometimes a little bird lands on the window sill, and we have a nice long chat about the weather. At night I keep an eye on things, so nothing scary sneaks in. My favorite thing in the whole world is a really big hug. Do you have a teddy at home too? I bet they love you very much. So if you ever feel a little sad, come and find me. I will be right here, waiting for you, every single day. Okay? Bye for now!\" Natural synchronized mouth movement, soft realistic fur, gentle room ambience, no music, no subtitles, no on-screen text.",
+     "width": 896,
+     "height": 512,
+     "num_frames": 736,
+     "steps": 9,
+     "seed": 71004,
+     "repeats": 1
+    },
+    {
+     "id": "w896-sketch3",
+     "prompt": "A small fluffy teddy bear sits on a wooden shelf in a cozy sunlit bedroom. The teddy bear comes alive, looks directly into the camera, smiles and now and then waves one paw. The speech audio is provided: the teddy bear SPEAKS the provided audio to camera in a friendly voice, lips matching every word and breath exactly; nobody else speaks. The words being spoken: \"Hi, I am Teddy! I live up here on this shelf, right by the window. Every morning the sun comes in and warms my fur, and I watch the whole room wake up. Sometimes a little bird lands on the window sill, and we have a nice long chat about the weather. At night I keep an eye on things, so nothing scary sneaks in. My favorite thing in the whole world is a really big hug. Do you have a teddy at home too? I bet they love you very much. So if you ever feel a little sad, come and find me. I will be right here, waiting for you, every single day. Okay? Bye for now!\" Natural synchronized mouth movement, soft realistic fur, gentle room ambience, no music, no subtitles, no on-screen text.",
+     "width": 896,
+     "height": 512,
+     "num_frames": 736,
+     "steps": 9,
+     "seed": 71004,
+     "repeats": 1,
+     "sketch": 3
+    },
+    {
+     "id": "w896-sketch2",
+     "prompt": "A small fluffy teddy bear sits on a wooden shelf in a cozy sunlit bedroom. The teddy bear comes alive, looks directly into the camera, smiles and now and then waves one paw. The speech audio is provided: the teddy bear SPEAKS the provided audio to camera in a friendly voice, lips matching every word and breath exactly; nobody else speaks. The words being spoken: \"Hi, I am Teddy! I live up here on this shelf, right by the window. Every morning the sun comes in and warms my fur, and I watch the whole room wake up. Sometimes a little bird lands on the window sill, and we have a nice long chat about the weather. At night I keep an eye on things, so nothing scary sneaks in. My favorite thing in the whole world is a really big hug. Do you have a teddy at home too? I bet they love you very much. So if you ever feel a little sad, come and find me. I will be right here, waiting for you, every single day. Okay? Bye for now!\" Natural synchronized mouth movement, soft realistic fur, gentle room ambience, no music, no subtitles, no on-screen text.",
+     "width": 896,
+     "height": 512,
+     "num_frames": 736,
+     "steps": 9,
+     "seed": 71004,
+     "repeats": 0,
+     "sketch": 2
+    }
+   ]
+  },
+  {
+   "id": "sketch_px",
+   "about": "Sketch small, finish big with the enlarge done on frames (12-18): the latent enlarge left a scale pattern, so the half-size clip is decoded, enlarged bicubic, re-encoded with H3's video encoder (QB_SKETCH_PIXEL=1 builds it), re-noised, and the last 3 or 2 Turbo steps run at full size. 640x384 then 896x512; plain Turbo times are in sketch_wide.",
+   "turbo": {
+    "lora": "${QB_H3_ASSETS}/minimax_h3_fl2v_turbo_8step_v1.0_768p_bf16.safetensors",
+    "video_shift": 6.0,
+    "audio_shift": 3.0
+   },
+   "cases": [
+    {
+     "id": "w640-px3",
+     "prompt": "A small fluffy teddy bear sits on a wooden shelf in a cozy sunlit bedroom. The teddy bear comes alive, looks directly into the camera, smiles and now and then waves one paw. The speech audio is provided: the teddy bear SPEAKS the provided audio to camera in a friendly voice, lips matching every word and breath exactly; nobody else speaks. The words being spoken: \"Hi, I am Teddy! I live up here on this shelf, right by the window. Every morning the sun comes in and warms my fur, and I watch the whole room wake up. Sometimes a little bird lands on the window sill, and we have a nice long chat about the weather. At night I keep an eye on things, so nothing scary sneaks in. My favorite thing in the whole world is a really big hug. Do you have a teddy at home too? I bet they love you very much. So if you ever feel a little sad, come and find me. I will be right here, waiting for you, every single day. Okay? Bye for now!\" Natural synchronized mouth movement, soft realistic fur, gentle room ambience, no music, no subtitles, no on-screen text.",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 9,
+     "seed": 71004,
+     "repeats": 1,
+     "sketch": 3,
+     "sketch_up": "pixel"
+    },
+    {
+     "id": "w640-px2",
+     "prompt": "A small fluffy teddy bear sits on a wooden shelf in a cozy sunlit bedroom. The teddy bear comes alive, looks directly into the camera, smiles and now and then waves one paw. The speech audio is provided: the teddy bear SPEAKS the provided audio to camera in a friendly voice, lips matching every word and breath exactly; nobody else speaks. The words being spoken: \"Hi, I am Teddy! I live up here on this shelf, right by the window. Every morning the sun comes in and warms my fur, and I watch the whole room wake up. Sometimes a little bird lands on the window sill, and we have a nice long chat about the weather. At night I keep an eye on things, so nothing scary sneaks in. My favorite thing in the whole world is a really big hug. Do you have a teddy at home too? I bet they love you very much. So if you ever feel a little sad, come and find me. I will be right here, waiting for you, every single day. Okay? Bye for now!\" Natural synchronized mouth movement, soft realistic fur, gentle room ambience, no music, no subtitles, no on-screen text.",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 9,
+     "seed": 71004,
+     "repeats": 0,
+     "sketch": 2,
+     "sketch_up": "pixel"
+    },
+    {
+     "id": "w896-px3",
+     "prompt": "A small fluffy teddy bear sits on a wooden shelf in a cozy sunlit bedroom. The teddy bear comes alive, looks directly into the camera, smiles and now and then waves one paw. The speech audio is provided: the teddy bear SPEAKS the provided audio to camera in a friendly voice, lips matching every word and breath exactly; nobody else speaks. The words being spoken: \"Hi, I am Teddy! I live up here on this shelf, right by the window. Every morning the sun comes in and warms my fur, and I watch the whole room wake up. Sometimes a little bird lands on the window sill, and we have a nice long chat about the weather. At night I keep an eye on things, so nothing scary sneaks in. My favorite thing in the whole world is a really big hug. Do you have a teddy at home too? I bet they love you very much. So if you ever feel a little sad, come and find me. I will be right here, waiting for you, every single day. Okay? Bye for now!\" Natural synchronized mouth movement, soft realistic fur, gentle room ambience, no music, no subtitles, no on-screen text.",
+     "width": 896,
+     "height": 512,
+     "num_frames": 736,
+     "steps": 9,
+     "seed": 71004,
+     "repeats": 1,
+     "sketch": 3,
+     "sketch_up": "pixel"
+    },
+    {
+     "id": "w896-px2",
+     "prompt": "A small fluffy teddy bear sits on a wooden shelf in a cozy sunlit bedroom. The teddy bear comes alive, looks directly into the camera, smiles and now and then waves one paw. The speech audio is provided: the teddy bear SPEAKS the provided audio to camera in a friendly voice, lips matching every word and breath exactly; nobody else speaks. The words being spoken: \"Hi, I am Teddy! I live up here on this shelf, right by the window. Every morning the sun comes in and warms my fur, and I watch the whole room wake up. Sometimes a little bird lands on the window sill, and we have a nice long chat about the weather. At night I keep an eye on things, so nothing scary sneaks in. My favorite thing in the whole world is a really big hug. Do you have a teddy at home too? I bet they love you very much. So if you ever feel a little sad, come and find me. I will be right here, waiting for you, every single day. Okay? Bye for now!\" Natural synchronized mouth movement, soft realistic fur, gentle room ambience, no music, no subtitles, no on-screen text.",
+     "width": 896,
+     "height": 512,
+     "num_frames": 736,
+     "steps": 9,
+     "seed": 71004,
+     "repeats": 0,
+     "sketch": 2,
+     "sketch_up": "pixel"
+    }
+   ]
+  },
+  {
+   "id": "sketch_px640",
+   "about": "Rerun of sketch_px's 640x384 cases: their 320x192 sketch is smaller than one VAE decoder tile, so it is now padded to a tile, decoded and cropped.",
+   "turbo": {
+    "lora": "${QB_H3_ASSETS}/minimax_h3_fl2v_turbo_8step_v1.0_768p_bf16.safetensors",
+    "video_shift": 6.0,
+    "audio_shift": 3.0
+   },
+   "cases": [
+    {
+     "id": "w640-px3",
+     "prompt": "A small fluffy teddy bear sits on a wooden shelf in a cozy sunlit bedroom. The teddy bear comes alive, looks directly into the camera, smiles and now and then waves one paw. The speech audio is provided: the teddy bear SPEAKS the provided audio to camera in a friendly voice, lips matching every word and breath exactly; nobody else speaks. The words being spoken: \"Hi, I am Teddy! I live up here on this shelf, right by the window. Every morning the sun comes in and warms my fur, and I watch the whole room wake up. Sometimes a little bird lands on the window sill, and we have a nice long chat about the weather. At night I keep an eye on things, so nothing scary sneaks in. My favorite thing in the whole world is a really big hug. Do you have a teddy at home too? I bet they love you very much. So if you ever feel a little sad, come and find me. I will be right here, waiting for you, every single day. Okay? Bye for now!\" Natural synchronized mouth movement, soft realistic fur, gentle room ambience, no music, no subtitles, no on-screen text.",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 9,
+     "seed": 71004,
+     "repeats": 1,
+     "sketch": 3,
+     "sketch_up": "pixel"
+    },
+    {
+     "id": "w640-px2",
+     "prompt": "A small fluffy teddy bear sits on a wooden shelf in a cozy sunlit bedroom. The teddy bear comes alive, looks directly into the camera, smiles and now and then waves one paw. The speech audio is provided: the teddy bear SPEAKS the provided audio to camera in a friendly voice, lips matching every word and breath exactly; nobody else speaks. The words being spoken: \"Hi, I am Teddy! I live up here on this shelf, right by the window. Every morning the sun comes in and warms my fur, and I watch the whole room wake up. Sometimes a little bird lands on the window sill, and we have a nice long chat about the weather. At night I keep an eye on things, so nothing scary sneaks in. My favorite thing in the whole world is a really big hug. Do you have a teddy at home too? I bet they love you very much. So if you ever feel a little sad, come and find me. I will be right here, waiting for you, every single day. Okay? Bye for now!\" Natural synchronized mouth movement, soft realistic fur, gentle room ambience, no music, no subtitles, no on-screen text.",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 9,
+     "seed": 71004,
+     "repeats": 0,
+     "sketch": 2,
+     "sketch_up": "pixel"
+    }
+   ]
+  },
+  {
+   "id": "prof640",
+   "about": "Day-1 profile test: normal H3 Turbo, 30.7 s, 640x384, our voice locked, 8-bit + neighbour-only attention. rep 0 cold, rep 1 warm (plain timing), rep 2 profiled per op (QB_PROF_REP=2). Run once with 1 link and once with QB_LINKS=2.",
+   "turbo": {
+    "lora": "${QB_H3_ASSETS}/minimax_h3_fl2v_turbo_8step_v1.0_768p_bf16.safetensors",
+    "video_shift": 6.0,
+    "audio_shift": 3.0
+   },
+   "cases": [
+    {
+     "id": "w640-turbo",
+     "prompt": "A small fluffy teddy bear sits on a wooden shelf in a cozy sunlit bedroom. The teddy bear comes alive, looks directly into the camera, smiles and now and then waves one paw. The speech audio is provided: the teddy bear SPEAKS the provided audio to camera in a friendly voice, lips matching every word and breath exactly; nobody else speaks. The words being spoken: \"Hi, I am Teddy! I live up here on this shelf, right by the window. Every morning the sun comes in and warms my fur, and I watch the whole room wake up. Sometimes a little bird lands on the window sill, and we have a nice long chat about the weather. At night I keep an eye on things, so nothing scary sneaks in. My favorite thing in the whole world is a really big hug. Do you have a teddy at home too? I bet they love you very much. So if you ever feel a little sad, come and find me. I will be right here, waiting for you, every single day. Okay? Bye for now!\" Natural synchronized mouth movement, soft realistic fur, gentle room ambience, no music, no subtitles, no on-screen text.",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 9,
+     "seed": 71004,
+     "repeats": 2
+    }
+   ]
+  },
+  {
+   "id": "fourstep",
+   "about": "12-18: lightx2v Turbo 4-step v1.3 768p adapter (4 forwards, 5 grid points, shift 6/3), same 30.7 s teddy prompt/seed as the 8-step runs, our voice locked, w8 + local31, 2 links.",
+   "turbo": {
+    "lora": "${QB_H3_ASSETS}/minimax_h3_fl2v_turbo_4step_v1.3_768p_bf16.safetensors",
+    "video_shift": 6.0,
+    "audio_shift": 3.0
+   },
+   "cases": [
+    {
+     "id": "w640-4step",
+     "prompt": "A small fluffy teddy bear sits on a wooden shelf in a cozy sunlit bedroom. The teddy bear comes alive, looks directly into the camera, smiles and now and then waves one paw. The speech audio is provided: the teddy bear SPEAKS the provided audio to camera in a friendly voice, lips matching every word and breath exactly; nobody else speaks. The words being spoken: \"Hi, I am Teddy! I live up here on this shelf, right by the window. Every morning the sun comes in and warms my fur, and I watch the whole room wake up. Sometimes a little bird lands on the window sill, and we have a nice long chat about the weather. At night I keep an eye on things, so nothing scary sneaks in. My favorite thing in the whole world is a really big hug. Do you have a teddy at home too? I bet they love you very much. So if you ever feel a little sad, come and find me. I will be right here, waiting for you, every single day. Okay? Bye for now!\" Natural synchronized mouth movement, soft realistic fur, gentle room ambience, no music, no subtitles, no on-screen text.",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 5,
+     "seed": 71004,
+     "repeats": 2
+    },
+    {
+     "id": "w896-4step",
+     "prompt": "A small fluffy teddy bear sits on a wooden shelf in a cozy sunlit bedroom. The teddy bear comes alive, looks directly into the camera, smiles and now and then waves one paw. The speech audio is provided: the teddy bear SPEAKS the provided audio to camera in a friendly voice, lips matching every word and breath exactly; nobody else speaks. The words being spoken: \"Hi, I am Teddy! I live up here on this shelf, right by the window. Every morning the sun comes in and warms my fur, and I watch the whole room wake up. Sometimes a little bird lands on the window sill, and we have a nice long chat about the weather. At night I keep an eye on things, so nothing scary sneaks in. My favorite thing in the whole world is a really big hug. Do you have a teddy at home too? I bet they love you very much. So if you ever feel a little sad, come and find me. I will be right here, waiting for you, every single day. Okay? Bye for now!\" Natural synchronized mouth movement, soft realistic fur, gentle room ambience, no music, no subtitles, no on-screen text.",
+     "width": 896,
+     "height": 512,
+     "num_frames": 736,
+     "steps": 5,
+     "seed": 71004,
+     "repeats": 1
+    }
+   ]
+  },
+  {
+   "id": "anchor",
+   "about": "12-18 background drift fix, speed first: 4-step 30.7 s 640x384 teddy (same seed/voice lock), neighbour-only window + anchor frames (QB_LOCAL_ANCHOR) vs full attention (QB_LOCAL_CHUNK=0).",
+   "turbo": {
+    "lora": "${QB_H3_ASSETS}/minimax_h3_fl2v_turbo_4step_v1.3_768p_bf16.safetensors",
+    "video_shift": 6.0,
+    "audio_shift": 3.0
+   },
+   "cases": [
+    {
+     "id": "w640-4step",
+     "prompt": "A small fluffy teddy bear sits on a wooden shelf in a cozy sunlit bedroom. The teddy bear comes alive, looks directly into the camera, smiles and now and then waves one paw. The speech audio is provided: the teddy bear SPEAKS the provided audio to camera in a friendly voice, lips matching every word and breath exactly; nobody else speaks. The words being spoken: \"Hi, I am Teddy! I live up here on this shelf, right by the window. Every morning the sun comes in and warms my fur, and I watch the whole room wake up. Sometimes a little bird lands on the window sill, and we have a nice long chat about the weather. At night I keep an eye on things, so nothing scary sneaks in. My favorite thing in the whole world is a really big hug. Do you have a teddy at home too? I bet they love you very much. So if you ever feel a little sad, come and find me. I will be right here, waiting for you, every single day. Okay? Bye for now!\" Natural synchronized mouth movement, soft realistic fur, gentle room ambience, no music, no subtitles, no on-screen text.",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 5,
+     "seed": 71004,
+     "repeats": 1
+    }
+   ]
+  },
+  {
+   "id": "fun30",
+   "about": "12-18 fun 30 s scenes on the new DEFAULT: H3 Turbo 4-step v1.3, full attention on step 1 then +-31 window, 8-bit, 2 links, 640x384, Kokoro dialogue locked per scene.",
+   "turbo": {
+    "lora": "${QB_H3_ASSETS}/minimax_h3_fl2v_turbo_4step_v1.3_768p_bf16.safetensors",
+    "video_shift": 6.0,
+    "audio_shift": 3.0
+   },
+   "cases": [
+    {
+     "id": "fun-pirates",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 5,
+     "seed": 81001,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/fun30/pirates_rows.pt",
+     "prompt": "A fun swashbuckling sword fight on the sunny wooden deck of a pirate ship at golden hour, billowing white sails, ropes and barrels, sparkling blue ocean behind. Two pirate captains, both faces clearly visible in a medium-wide shot that follows the action: REDBEARD, a big jolly man with a huge bushy red beard, a black tricorn hat with a feather and a red coat, swinging a cutlass; and FLINT, a quick young woman with braided dark hair, a blue bandana and a white shirt, with a slim rapier and a rolled-up treasure map tucked in her belt. Between lines they duel playfully: clanging blades, parries, ducking under swings, jumping onto a barrel, swinging on a rope. The dialogue audio is provided, two voices: the deep male voice is Redbeard and the female voice is Flint. Each line is spoken by that character with lips matching every word exactly; the other one's mouth stays closed while listening. In order: Redbeard says: \"Ahoy, Flint! That treasure map belongs to me!\" Flint says: \"Finders keepers, Redbeard. Come and take it!\" Redbeard says: \"En garde, you scurvy sea cucumber!\" Flint says: \"Sea cucumber? That's the best you've got?\" Redbeard says: \"I practiced my insults all week!\" Flint says: \"Should have practiced your sword work!\" Redbeard says: \"Ha! Missed me!\" Flint says: \"Did I? Check your hat.\" Redbeard says: \"My hat! You'll pay for that!\" Flint says: \"Put it on my tab, Captain!\" Bright cinematic adventure, sound of waves and clashing swords, no music, no subtitles, no on-screen text.",
+     "bed": "Wide shot of the sunny wooden deck of a pirate ship at sea at golden hour, white sails billowing, ropes swaying, two pirates in the distance fencing with swords. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: steady ocean waves against the hull, wind in the sails, creaking wood and ropes, distant seagulls, and now and then the sharp ring of steel blades clashing and quick footsteps on wooden planks.",
+     "bed_seed": 91001
+    },
+    {
+     "id": "fun-robotchef",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 5,
+     "seed": 81002,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/fun30/robotchef_rows.pt",
+     "prompt": "A bright cheerful retro kitchen with pastel cabinets and morning sunlight. CHEF BOLT, a friendly round silver robot with big glowing blue eyes, a small speaker-grille mouth that lights up and moves when it talks, and a tall white chef's hat, cooks at the stove and talks to the camera: it pours flour, cracks two eggs, whisks very fast, pours batter into a sizzling pan, then flips the pancake high into the air; the pancake sticks to the ceiling and the robot looks up, puzzled. The speech audio is provided: the robot SPEAKS the provided audio to camera in a cheerful voice, its mouth light moving with every word; nobody else speaks. The words being spoken: \"Good morning, hungry humans! I am Chef Bolt, and today we are making the fluffiest pancakes in the galaxy. First, one cup of flour. Then two eggs. Crack, crack! Now we whisk, whisk, whisk at maximum robot speed! Into the pan it goes. Listen to that sizzle. And now, the famous Chef Bolt flip! Hmm. Where did it go? Oh. It is on the ceiling. That is, uh, a ceiling pancake. Very advanced.\" Fun comedy cooking show, kitchen sounds, sizzling pan, no music, no subtitles, no on-screen text.",
+     "bed": "A bright empty retro kitchen in the morning: a frying pan on the stove with pancake batter cooking, a mixing bowl and a whisk on the counter. Nobody is in the kitchen. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: batter and butter sizzling and bubbling in a hot pan the whole time, the low hum of a refrigerator, a kettle starting to simmer, soft clinks of kitchen tools.",
+     "bed_seed": 91003
+    },
+    {
+     "id": "fun-penguin",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 5,
+     "seed": 81003,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/fun30/penguin_rows.pt",
+     "prompt": "A nature documentary shot on a sunny snowy ice field with blue icebergs behind. A small round emperor penguin chick with fluffy gray down finds a red skateboard on the ice, steps onto it, wobbles, falls flat on its belly, gets up, falls again, then finally rides the skateboard smoothly down a gentle icy slope with its flippers spread out proudly while other penguins watch. The narration audio is provided: an off-screen British male documentary narrator speaks; nobody on screen speaks and the penguins' beaks stay closed. The narrator says: \"Here, on the frozen edge of the world, a young penguin has discovered something remarkable. A skateboard. His first attempt is, shall we say, ambitious. He falls. He gets up. He falls again. But penguins are nothing if not determined. And at last, against all odds, he rides. Nature, it seems, has a new champion.\" Smooth wildlife camera work, wind and ice sounds, no music, no subtitles, no on-screen text.",
+     "bed": "A sunny snowy ice field with blue icebergs, a fluffy penguin chick riding a small skateboard down an icy slope while other penguins watch. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: cold wind blowing over the ice, ice creaking, penguins calling in the distance, small wheels rolling and scraping on ice, soft thumps in the snow.",
+     "bed_seed": 91004
+    },
+    {
+     "id": "fun-spacecat",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 5,
+     "seed": 81004,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/fun30/spacecat_rows.pt",
+     "prompt": "Inside a bright white space station module with blinking panels and a round window showing the blue Earth. COMMANDER WHISKERS, a fluffy orange tabby cat in a tiny white astronaut suit with a mission patch, floats weightlessly and talks to the camera, her mouth moving with every word: little cat treats and a toy mouse drift around her, she grabs a floating treat, then does a slow backflip in zero gravity and gives a sleepy wave at the end. The speech audio is provided: the cat SPEAKS the provided audio to camera in a cheerful voice, mouth matching every word exactly; nobody else speaks. The words being spoken: \"Hello, Earth! Commander Whiskers here, reporting live from the space station. Up here, everything floats. My water floats. My toy mouse floats. Even my snacks float, which is honestly the best part. Watch this. I can do a backflip without even trying. Okay, maybe I tried a little. Down there it is nap time, right? Same here. Commander Whiskers, signing off!\" Playful cinematic look, soft station hum, no music, no subtitles, no on-screen text.",
+     "bed": "Inside an empty, quiet bright white space station module with softly blinking panels and a round window showing the Earth. Nobody is there and no radio is on. Nobody speaks at any point: no dialogue, no voices, no radio chatter, no narration, no singing, no music. Natural sound only: one constant, even, low hum of air fans and electronics that continues without a break from the first second to the last, with a faint steady whoosh of air vents.",
+     "bed_seed": 91105
+    }
+   ]
+  },
+  {
+   "id": "fixed6",
+   "about": "12-19: the 6 FIXED test scenes (teddy, 4 fun30 scenes, rooftop fight), same prompts/seeds/voice tracks as their 58 s default runs; scored by tools/score30.py.",
+   "turbo": {
+    "lora": "${QB_H3_ASSETS}/minimax_h3_fl2v_turbo_4step_v1.3_768p_bf16.safetensors",
+    "video_shift": 6.0,
+    "audio_shift": 3.0
+   },
+   "cases": [
+    {
+     "id": "fx-teddy",
+     "prompt": "A small fluffy teddy bear sits on a wooden shelf in a cozy sunlit bedroom. The teddy bear comes alive, looks directly into the camera, smiles and now and then waves one paw. The speech audio is provided: the teddy bear SPEAKS the provided audio to camera in a friendly voice, lips matching every word and breath exactly; nobody else speaks. The words being spoken: \"Hi, I am Teddy! I live up here on this shelf, right by the window. Every morning the sun comes in and warms my fur, and I watch the whole room wake up. Sometimes a little bird lands on the window sill, and we have a nice long chat about the weather. At night I keep an eye on things, so nothing scary sneaks in. My favorite thing in the whole world is a really big hug. Do you have a teddy at home too? I bet they love you very much. So if you ever feel a little sad, come and find me. I will be right here, waiting for you, every single day. Okay? Bye for now!\" Natural synchronized mouth movement, soft realistic fur, gentle room ambience, no music, no subtitles, no on-screen text.",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 5,
+     "seed": 71004,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/teddy30_rows.pt",
+     "bed": "A cozy sunlit bedroom with a small teddy bear sitting on a wooden shelf by an open window, curtains moving gently. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: soft quiet room tone, birds chirping outside the window, a light breeze, a small clock ticking, faint far-away neighborhood sounds.",
+     "bed_seed": 91002
+    },
+    {
+     "id": "fx-pirates",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 5,
+     "seed": 81001,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/fun30/pirates_rows.pt",
+     "prompt": "A fun swashbuckling sword fight on the sunny wooden deck of a pirate ship at golden hour, billowing white sails, ropes and barrels, sparkling blue ocean behind. Two pirate captains, both faces clearly visible in a medium-wide shot that follows the action: REDBEARD, a big jolly man with a huge bushy red beard, a black tricorn hat with a feather and a red coat, swinging a cutlass; and FLINT, a quick young woman with braided dark hair, a blue bandana and a white shirt, with a slim rapier and a rolled-up treasure map tucked in her belt. Between lines they duel playfully: clanging blades, parries, ducking under swings, jumping onto a barrel, swinging on a rope. The dialogue audio is provided, two voices: the deep male voice is Redbeard and the female voice is Flint. Each line is spoken by that character with lips matching every word exactly; the other one's mouth stays closed while listening. In order: Redbeard says: \"Ahoy, Flint! That treasure map belongs to me!\" Flint says: \"Finders keepers, Redbeard. Come and take it!\" Redbeard says: \"En garde, you scurvy sea cucumber!\" Flint says: \"Sea cucumber? That's the best you've got?\" Redbeard says: \"I practiced my insults all week!\" Flint says: \"Should have practiced your sword work!\" Redbeard says: \"Ha! Missed me!\" Flint says: \"Did I? Check your hat.\" Redbeard says: \"My hat! You'll pay for that!\" Flint says: \"Put it on my tab, Captain!\" Bright cinematic adventure, sound of waves and clashing swords, no music, no subtitles, no on-screen text.",
+     "bed": "Wide shot of the sunny wooden deck of a pirate ship at sea at golden hour, white sails billowing, ropes swaying, two pirates in the distance fencing with swords. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: steady ocean waves against the hull, wind in the sails, creaking wood and ropes, distant seagulls, and now and then the sharp ring of steel blades clashing and quick footsteps on wooden planks.",
+     "bed_seed": 91001
+    },
+    {
+     "id": "fx-robotchef",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 5,
+     "seed": 81002,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/fun30/robotchef_rows.pt",
+     "prompt": "A bright cheerful retro kitchen with pastel cabinets and morning sunlight. CHEF BOLT, a friendly round silver robot with big glowing blue eyes, a small speaker-grille mouth that lights up and moves when it talks, and a tall white chef's hat, cooks at the stove and talks to the camera: it pours flour, cracks two eggs, whisks very fast, pours batter into a sizzling pan, then flips the pancake high into the air; the pancake sticks to the ceiling and the robot looks up, puzzled. The speech audio is provided: the robot SPEAKS the provided audio to camera in a cheerful voice, its mouth light moving with every word; nobody else speaks. The words being spoken: \"Good morning, hungry humans! I am Chef Bolt, and today we are making the fluffiest pancakes in the galaxy. First, one cup of flour. Then two eggs. Crack, crack! Now we whisk, whisk, whisk at maximum robot speed! Into the pan it goes. Listen to that sizzle. And now, the famous Chef Bolt flip! Hmm. Where did it go? Oh. It is on the ceiling. That is, uh, a ceiling pancake. Very advanced.\" Fun comedy cooking show, kitchen sounds, sizzling pan, no music, no subtitles, no on-screen text.",
+     "bed": "A bright empty retro kitchen in the morning: a frying pan on the stove with pancake batter cooking, a mixing bowl and a whisk on the counter. Nobody is in the kitchen. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: batter and butter sizzling and bubbling in a hot pan the whole time, the low hum of a refrigerator, a kettle starting to simmer, soft clinks of kitchen tools.",
+     "bed_seed": 91003
+    },
+    {
+     "id": "fx-penguin",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 5,
+     "seed": 81003,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/fun30/penguin_rows.pt",
+     "prompt": "A nature documentary shot on a sunny snowy ice field with blue icebergs behind. A small round emperor penguin chick with fluffy gray down finds a red skateboard on the ice, steps onto it, wobbles, falls flat on its belly, gets up, falls again, then finally rides the skateboard smoothly down a gentle icy slope with its flippers spread out proudly while other penguins watch. The narration audio is provided: an off-screen British male documentary narrator speaks; nobody on screen speaks and the penguins' beaks stay closed. The narrator says: \"Here, on the frozen edge of the world, a young penguin has discovered something remarkable. A skateboard. His first attempt is, shall we say, ambitious. He falls. He gets up. He falls again. But penguins are nothing if not determined. And at last, against all odds, he rides. Nature, it seems, has a new champion.\" Smooth wildlife camera work, wind and ice sounds, no music, no subtitles, no on-screen text.",
+     "bed": "A sunny snowy ice field with blue icebergs, a fluffy penguin chick riding a small skateboard down an icy slope while other penguins watch. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: cold wind blowing over the ice, ice creaking, penguins calling in the distance, small wheels rolling and scraping on ice, soft thumps in the snow.",
+     "bed_seed": 91004
+    },
+    {
+     "id": "fx-spacecat",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 5,
+     "seed": 81004,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/fun30/spacecat_rows.pt",
+     "prompt": "Inside a bright white space station module with blinking panels and a round window showing the blue Earth. COMMANDER WHISKERS, a fluffy orange tabby cat in a tiny white astronaut suit with a mission patch, floats weightlessly and talks to the camera, her mouth moving with every word: little cat treats and a toy mouse drift around her, she grabs a floating treat, then does a slow backflip in zero gravity and gives a sleepy wave at the end. The speech audio is provided: the cat SPEAKS the provided audio to camera in a cheerful voice, mouth matching every word exactly; nobody else speaks. The words being spoken: \"Hello, Earth! Commander Whiskers here, reporting live from the space station. Up here, everything floats. My water floats. My toy mouse floats. Even my snacks float, which is honestly the best part. Watch this. I can do a backflip without even trying. Okay, maybe I tried a little. Down there it is nap time, right? Same here. Commander Whiskers, signing off!\" Playful cinematic look, soft station hum, no music, no subtitles, no on-screen text.",
+     "bed": "Inside an empty, quiet bright white space station module with softly blinking panels and a round window showing the Earth. Nobody is there and no radio is on. Nobody speaks at any point: no dialogue, no voices, no radio chatter, no narration, no singing, no music. Natural sound only: one constant, even, low hum of air fans and electronics that continues without a break from the first second to the last, with a faint steady whoosh of air vents.",
+     "bed_seed": 91105
+    },
+    {
+     "id": "fx-rooftop",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 5,
+     "seed": 81005,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/fixed6/rooftop_rows.pt",
+     "prompt": "A gritty cinematic fight on a rain-soaked city rooftop at night, pink and blue neon signs glowing through heavy rain, puddles reflecting the light, steam rising from vents. Two fighters, both faces clearly visible in a medium-wide handheld shot that tracks the action: MARA, a lean woman in her thirties with short black hair, a thin scar on her left cheek and a worn brown leather jacket, gripping a short steel baton; and VEX, a tall broad man in his fifties with a short gray beard and a long black coat, holding a wooden fighting staff. Between lines they fight hard: fast swings, hard blocks, ducks and dodges, shoves, a spinning kick, staff and baton cracking together, rain spraying off them. The dialogue audio is provided, two voices: the deep male voice is Vex and the female voice is Mara. Each line is spoken by that character with lips matching every word exactly, breathing hard; the listener's mouth stays closed. In order: Vex says: \"You came alone. That was your first mistake.\" Mara says: \"I didn't come here to talk, Vex.\" Vex says: \"Still angry about the bridge?\" Mara says: \"You left eight of us on that bridge. Eight!\" Vex says: \"I left the ones who were already dead.\" Mara says: \"Then you won't mind joining them.\" They clash again and again; after the last line Mara charges and the fight goes on. Realistic faces and hands, heavy rain, no music, no subtitles, no on-screen text.",
+     "bed": "A rain-soaked city rooftop at night with pink and blue neon signs, steam rising from vents, two fighters with a baton and a wooden staff in the distance. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: heavy rain falling on the roof and splashing in puddles, distant city traffic and a far-away siren, low thunder, the buzz of neon signs, wood and steel cracking together, fast splashing footsteps.",
+     "bed_seed": 91006
+    }
+   ]
+  },
+  {
+   "id": "sndbed",
+   "about": "12-20 sound bed pre-pass: the model makes a 'sounds only' track with a tiny throwaway picture; the track is mixed under the Kokoro voice and locked for the real clip. 256x256 = one decoder tile (the decoder rejects smaller pictures). Bed prompts describe an EMPTY scene (a robot or a talking cat in the prompt made voice-like sounds / a drop-out).",
+   "turbo": {
+    "lora": "${QB_H3_ASSETS}/minimax_h3_fl2v_turbo_4step_v1.3_768p_bf16.safetensors",
+    "video_shift": 6.0,
+    "audio_shift": 3.0
+   },
+   "cases": [
+    {
+     "id": "fx-pirates",
+     "width": 256,
+     "height": 256,
+     "num_frames": 736,
+     "steps": 5,
+     "seed": 91001,
+     "repeats": 0,
+     "prompt": "Wide shot of the sunny wooden deck of a pirate ship at sea at golden hour, white sails billowing, ropes swaying, two pirates in the distance fencing with swords. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: steady ocean waves against the hull, wind in the sails, creaking wood and ropes, distant seagulls, and now and then the sharp ring of steel blades clashing and quick footsteps on wooden planks."
+    },
+    {
+     "id": "fx-teddy",
+     "width": 256,
+     "height": 256,
+     "num_frames": 736,
+     "steps": 5,
+     "seed": 91002,
+     "repeats": 0,
+     "prompt": "A cozy sunlit bedroom with a small teddy bear sitting on a wooden shelf by an open window, curtains moving gently. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: soft quiet room tone, birds chirping outside the window, a light breeze, a small clock ticking, faint far-away neighborhood sounds."
+    },
+    {
+     "id": "fx-robotchef",
+     "width": 256,
+     "height": 256,
+     "num_frames": 736,
+     "steps": 5,
+     "seed": 91003,
+     "repeats": 0,
+     "prompt": "A bright empty retro kitchen in the morning: a frying pan on the stove with pancake batter cooking, a mixing bowl and a whisk on the counter. Nobody is in the kitchen. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: batter and butter sizzling and bubbling in a hot pan the whole time, the low hum of a refrigerator, a kettle starting to simmer, soft clinks of kitchen tools."
+    },
+    {
+     "id": "fx-penguin",
+     "width": 256,
+     "height": 256,
+     "num_frames": 736,
+     "steps": 5,
+     "seed": 91004,
+     "repeats": 0,
+     "prompt": "A sunny snowy ice field with blue icebergs, a fluffy penguin chick riding a small skateboard down an icy slope while other penguins watch. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: cold wind blowing over the ice, ice creaking, penguins calling in the distance, small wheels rolling and scraping on ice, soft thumps in the snow."
+    },
+    {
+     "id": "fx-spacecat",
+     "width": 256,
+     "height": 256,
+     "num_frames": 736,
+     "steps": 5,
+     "seed": 91105,
+     "repeats": 0,
+     "prompt": "Inside an empty, quiet bright white space station module with softly blinking panels and a round window showing the Earth. Nobody is there and no radio is on. Nobody speaks at any point: no dialogue, no voices, no radio chatter, no narration, no singing, no music. Natural sound only: one constant, even, low hum of air fans and electronics that continues without a break from the first second to the last, with a faint steady whoosh of air vents."
+    },
+    {
+     "id": "fx-rooftop",
+     "width": 256,
+     "height": 256,
+     "num_frames": 736,
+     "steps": 5,
+     "seed": 91006,
+     "repeats": 0,
+     "prompt": "A rain-soaked city rooftop at night with pink and blue neon signs, steam rising from vents, two fighters with a baton and a wooden staff in the distance. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: heavy rain falling on the roof and splashing in puddles, distant city traffic and a far-away siren, low thunder, the buzz of neon signs, wood and steel cracking together, fast splashing footsteps."
+    }
+   ]
+  },
+  {
+   "id": "fixed6bed",
+   "about": "12-20 sound: the 6 fixed scenes with the voice track + the model's own sound bed locked in (lock/bed/<scene>_rows.pt from qb_bedmix.py + qb_lock_encode.py); same prompts and seeds as fixed6.",
+   "turbo": {
+    "lora": "${QB_H3_ASSETS}/minimax_h3_fl2v_turbo_4step_v1.3_768p_bf16.safetensors",
+    "video_shift": 6.0,
+    "audio_shift": 3.0
+   },
+   "cases": [
+    {
+     "id": "fx-teddy",
+     "prompt": "A small fluffy teddy bear sits on a wooden shelf in a cozy sunlit bedroom. The teddy bear comes alive, looks directly into the camera, smiles and now and then waves one paw. The speech audio is provided: the teddy bear SPEAKS the provided audio to camera in a friendly voice, lips matching every word and breath exactly; nobody else speaks. The words being spoken: \"Hi, I am Teddy! I live up here on this shelf, right by the window. Every morning the sun comes in and warms my fur, and I watch the whole room wake up. Sometimes a little bird lands on the window sill, and we have a nice long chat about the weather. At night I keep an eye on things, so nothing scary sneaks in. My favorite thing in the whole world is a really big hug. Do you have a teddy at home too? I bet they love you very much. So if you ever feel a little sad, come and find me. I will be right here, waiting for you, every single day. Okay? Bye for now!\" Natural synchronized mouth movement, soft realistic fur, gentle room ambience, no music, no subtitles, no on-screen text.",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 5,
+     "seed": 71004,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/bed/teddy_rows.pt"
+    },
+    {
+     "id": "fx-pirates",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 5,
+     "seed": 81001,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/bed/pirates_rows.pt",
+     "prompt": "A fun swashbuckling sword fight on the sunny wooden deck of a pirate ship at golden hour, billowing white sails, ropes and barrels, sparkling blue ocean behind. Two pirate captains, both faces clearly visible in a medium-wide shot that follows the action: REDBEARD, a big jolly man with a huge bushy red beard, a black tricorn hat with a feather and a red coat, swinging a cutlass; and FLINT, a quick young woman with braided dark hair, a blue bandana and a white shirt, with a slim rapier and a rolled-up treasure map tucked in her belt. Between lines they duel playfully: clanging blades, parries, ducking under swings, jumping onto a barrel, swinging on a rope. The dialogue audio is provided, two voices: the deep male voice is Redbeard and the female voice is Flint. Each line is spoken by that character with lips matching every word exactly; the other one's mouth stays closed while listening. In order: Redbeard says: \"Ahoy, Flint! That treasure map belongs to me!\" Flint says: \"Finders keepers, Redbeard. Come and take it!\" Redbeard says: \"En garde, you scurvy sea cucumber!\" Flint says: \"Sea cucumber? That's the best you've got?\" Redbeard says: \"I practiced my insults all week!\" Flint says: \"Should have practiced your sword work!\" Redbeard says: \"Ha! Missed me!\" Flint says: \"Did I? Check your hat.\" Redbeard says: \"My hat! You'll pay for that!\" Flint says: \"Put it on my tab, Captain!\" Bright cinematic adventure, sound of waves and clashing swords, no music, no subtitles, no on-screen text."
+    },
+    {
+     "id": "fx-robotchef",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 5,
+     "seed": 81002,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/bed/robotchef_rows.pt",
+     "prompt": "A bright cheerful retro kitchen with pastel cabinets and morning sunlight. CHEF BOLT, a friendly round silver robot with big glowing blue eyes, a small speaker-grille mouth that lights up and moves when it talks, and a tall white chef's hat, cooks at the stove and talks to the camera: it pours flour, cracks two eggs, whisks very fast, pours batter into a sizzling pan, then flips the pancake high into the air; the pancake sticks to the ceiling and the robot looks up, puzzled. The speech audio is provided: the robot SPEAKS the provided audio to camera in a cheerful voice, its mouth light moving with every word; nobody else speaks. The words being spoken: \"Good morning, hungry humans! I am Chef Bolt, and today we are making the fluffiest pancakes in the galaxy. First, one cup of flour. Then two eggs. Crack, crack! Now we whisk, whisk, whisk at maximum robot speed! Into the pan it goes. Listen to that sizzle. And now, the famous Chef Bolt flip! Hmm. Where did it go? Oh. It is on the ceiling. That is, uh, a ceiling pancake. Very advanced.\" Fun comedy cooking show, kitchen sounds, sizzling pan, no music, no subtitles, no on-screen text."
+    },
+    {
+     "id": "fx-penguin",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 5,
+     "seed": 81003,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/bed/penguin_rows.pt",
+     "prompt": "A nature documentary shot on a sunny snowy ice field with blue icebergs behind. A small round emperor penguin chick with fluffy gray down finds a red skateboard on the ice, steps onto it, wobbles, falls flat on its belly, gets up, falls again, then finally rides the skateboard smoothly down a gentle icy slope with its flippers spread out proudly while other penguins watch. The narration audio is provided: an off-screen British male documentary narrator speaks; nobody on screen speaks and the penguins' beaks stay closed. The narrator says: \"Here, on the frozen edge of the world, a young penguin has discovered something remarkable. A skateboard. His first attempt is, shall we say, ambitious. He falls. He gets up. He falls again. But penguins are nothing if not determined. And at last, against all odds, he rides. Nature, it seems, has a new champion.\" Smooth wildlife camera work, wind and ice sounds, no music, no subtitles, no on-screen text."
+    },
+    {
+     "id": "fx-spacecat",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 5,
+     "seed": 81004,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/bed/spacecat_rows.pt",
+     "prompt": "Inside a bright white space station module with blinking panels and a round window showing the blue Earth. COMMANDER WHISKERS, a fluffy orange tabby cat in a tiny white astronaut suit with a mission patch, floats weightlessly and talks to the camera, her mouth moving with every word: little cat treats and a toy mouse drift around her, she grabs a floating treat, then does a slow backflip in zero gravity and gives a sleepy wave at the end. The speech audio is provided: the cat SPEAKS the provided audio to camera in a cheerful voice, mouth matching every word exactly; nobody else speaks. The words being spoken: \"Hello, Earth! Commander Whiskers here, reporting live from the space station. Up here, everything floats. My water floats. My toy mouse floats. Even my snacks float, which is honestly the best part. Watch this. I can do a backflip without even trying. Okay, maybe I tried a little. Down there it is nap time, right? Same here. Commander Whiskers, signing off!\" Playful cinematic look, soft station hum, no music, no subtitles, no on-screen text."
+    },
+    {
+     "id": "fx-rooftop",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 5,
+     "seed": 81005,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/bed/rooftop_rows.pt",
+     "prompt": "A gritty cinematic fight on a rain-soaked city rooftop at night, pink and blue neon signs glowing through heavy rain, puddles reflecting the light, steam rising from vents. Two fighters, both faces clearly visible in a medium-wide handheld shot that tracks the action: MARA, a lean woman in her thirties with short black hair, a thin scar on her left cheek and a worn brown leather jacket, gripping a short steel baton; and VEX, a tall broad man in his fifties with a short gray beard and a long black coat, holding a wooden fighting staff. Between lines they fight hard: fast swings, hard blocks, ducks and dodges, shoves, a spinning kick, staff and baton cracking together, rain spraying off them. The dialogue audio is provided, two voices: the deep male voice is Vex and the female voice is Mara. Each line is spoken by that character with lips matching every word exactly, breathing hard; the listener's mouth stays closed. In order: Vex says: \"You came alone. That was your first mistake.\" Mara says: \"I didn't come here to talk, Vex.\" Vex says: \"Still angry about the bridge?\" Mara says: \"You left eight of us on that bridge. Eight!\" Vex says: \"I left the ones who were already dead.\" Mara says: \"Then you won't mind joining them.\" They clash again and again; after the last line Mara charges and the fight goes on. Realistic faces and hands, heavy rain, no music, no subtitles, no on-screen text."
+    }
+   ]
+  },
+  {
+   "id": "steps8",
+   "about": "12-21 'some of our videos look pretty bad. Let's try more steps': the 6 fixed scenes (same prompts, seeds, voice tracks as fixed6) on the lightx2v Turbo 8-step v1.0 adapter (8 forwards, 9 grid points, shift 6/3). Run with QB_SIGMA_IDX= and QB_LOCAL_DENSE_STEPS=2 (the first two of 8 steps cover the same noise range as step 1 of the 4-step adapter).",
+   "turbo": {
+    "lora": "${QB_H3_ASSETS}/minimax_h3_fl2v_turbo_8step_v1.0_768p_bf16.safetensors",
+    "video_shift": 6.0,
+    "audio_shift": 3.0
+   },
+   "cases": [
+    {
+     "id": "fx-teddy",
+     "prompt": "A small fluffy teddy bear sits on a wooden shelf in a cozy sunlit bedroom. The teddy bear comes alive, looks directly into the camera, smiles and now and then waves one paw. The speech audio is provided: the teddy bear SPEAKS the provided audio to camera in a friendly voice, lips matching every word and breath exactly; nobody else speaks. The words being spoken: \"Hi, I am Teddy! I live up here on this shelf, right by the window. Every morning the sun comes in and warms my fur, and I watch the whole room wake up. Sometimes a little bird lands on the window sill, and we have a nice long chat about the weather. At night I keep an eye on things, so nothing scary sneaks in. My favorite thing in the whole world is a really big hug. Do you have a teddy at home too? I bet they love you very much. So if you ever feel a little sad, come and find me. I will be right here, waiting for you, every single day. Okay? Bye for now!\" Natural synchronized mouth movement, soft realistic fur, gentle room ambience, no music, no subtitles, no on-screen text.",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 9,
+     "seed": 71004,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/teddy30_rows.pt",
+     "bed": "A cozy sunlit bedroom with a small teddy bear sitting on a wooden shelf by an open window, curtains moving gently. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: soft quiet room tone, birds chirping outside the window, a light breeze, a small clock ticking, faint far-away neighborhood sounds.",
+     "bed_seed": 91002
+    },
+    {
+     "id": "fx-pirates",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 9,
+     "seed": 81001,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/fun30/pirates_rows.pt",
+     "prompt": "A fun swashbuckling sword fight on the sunny wooden deck of a pirate ship at golden hour, billowing white sails, ropes and barrels, sparkling blue ocean behind. Two pirate captains, both faces clearly visible in a medium-wide shot that follows the action: REDBEARD, a big jolly man with a huge bushy red beard, a black tricorn hat with a feather and a red coat, swinging a cutlass; and FLINT, a quick young woman with braided dark hair, a blue bandana and a white shirt, with a slim rapier and a rolled-up treasure map tucked in her belt. Between lines they duel playfully: clanging blades, parries, ducking under swings, jumping onto a barrel, swinging on a rope. The dialogue audio is provided, two voices: the deep male voice is Redbeard and the female voice is Flint. Each line is spoken by that character with lips matching every word exactly; the other one's mouth stays closed while listening. In order: Redbeard says: \"Ahoy, Flint! That treasure map belongs to me!\" Flint says: \"Finders keepers, Redbeard. Come and take it!\" Redbeard says: \"En garde, you scurvy sea cucumber!\" Flint says: \"Sea cucumber? That's the best you've got?\" Redbeard says: \"I practiced my insults all week!\" Flint says: \"Should have practiced your sword work!\" Redbeard says: \"Ha! Missed me!\" Flint says: \"Did I? Check your hat.\" Redbeard says: \"My hat! You'll pay for that!\" Flint says: \"Put it on my tab, Captain!\" Bright cinematic adventure, sound of waves and clashing swords, no music, no subtitles, no on-screen text.",
+     "bed": "Wide shot of the sunny wooden deck of a pirate ship at sea at golden hour, white sails billowing, ropes swaying, two pirates in the distance fencing with swords. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: steady ocean waves against the hull, wind in the sails, creaking wood and ropes, distant seagulls, and now and then the sharp ring of steel blades clashing and quick footsteps on wooden planks.",
+     "bed_seed": 91001
+    },
+    {
+     "id": "fx-robotchef",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 9,
+     "seed": 81002,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/fun30/robotchef_rows.pt",
+     "prompt": "A bright cheerful retro kitchen with pastel cabinets and morning sunlight. CHEF BOLT, a friendly round silver robot with big glowing blue eyes, a small speaker-grille mouth that lights up and moves when it talks, and a tall white chef's hat, cooks at the stove and talks to the camera: it pours flour, cracks two eggs, whisks very fast, pours batter into a sizzling pan, then flips the pancake high into the air; the pancake sticks to the ceiling and the robot looks up, puzzled. The speech audio is provided: the robot SPEAKS the provided audio to camera in a cheerful voice, its mouth light moving with every word; nobody else speaks. The words being spoken: \"Good morning, hungry humans! I am Chef Bolt, and today we are making the fluffiest pancakes in the galaxy. First, one cup of flour. Then two eggs. Crack, crack! Now we whisk, whisk, whisk at maximum robot speed! Into the pan it goes. Listen to that sizzle. And now, the famous Chef Bolt flip! Hmm. Where did it go? Oh. It is on the ceiling. That is, uh, a ceiling pancake. Very advanced.\" Fun comedy cooking show, kitchen sounds, sizzling pan, no music, no subtitles, no on-screen text.",
+     "bed": "A bright empty retro kitchen in the morning: a frying pan on the stove with pancake batter cooking, a mixing bowl and a whisk on the counter. Nobody is in the kitchen. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: batter and butter sizzling and bubbling in a hot pan the whole time, the low hum of a refrigerator, a kettle starting to simmer, soft clinks of kitchen tools.",
+     "bed_seed": 91003
+    },
+    {
+     "id": "fx-penguin",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 9,
+     "seed": 81003,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/fun30/penguin_rows.pt",
+     "prompt": "A nature documentary shot on a sunny snowy ice field with blue icebergs behind. A small round emperor penguin chick with fluffy gray down finds a red skateboard on the ice, steps onto it, wobbles, falls flat on its belly, gets up, falls again, then finally rides the skateboard smoothly down a gentle icy slope with its flippers spread out proudly while other penguins watch. The narration audio is provided: an off-screen British male documentary narrator speaks; nobody on screen speaks and the penguins' beaks stay closed. The narrator says: \"Here, on the frozen edge of the world, a young penguin has discovered something remarkable. A skateboard. His first attempt is, shall we say, ambitious. He falls. He gets up. He falls again. But penguins are nothing if not determined. And at last, against all odds, he rides. Nature, it seems, has a new champion.\" Smooth wildlife camera work, wind and ice sounds, no music, no subtitles, no on-screen text.",
+     "bed": "A sunny snowy ice field with blue icebergs, a fluffy penguin chick riding a small skateboard down an icy slope while other penguins watch. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: cold wind blowing over the ice, ice creaking, penguins calling in the distance, small wheels rolling and scraping on ice, soft thumps in the snow.",
+     "bed_seed": 91004
+    },
+    {
+     "id": "fx-spacecat",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 9,
+     "seed": 81004,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/fun30/spacecat_rows.pt",
+     "prompt": "Inside a bright white space station module with blinking panels and a round window showing the blue Earth. COMMANDER WHISKERS, a fluffy orange tabby cat in a tiny white astronaut suit with a mission patch, floats weightlessly and talks to the camera, her mouth moving with every word: little cat treats and a toy mouse drift around her, she grabs a floating treat, then does a slow backflip in zero gravity and gives a sleepy wave at the end. The speech audio is provided: the cat SPEAKS the provided audio to camera in a cheerful voice, mouth matching every word exactly; nobody else speaks. The words being spoken: \"Hello, Earth! Commander Whiskers here, reporting live from the space station. Up here, everything floats. My water floats. My toy mouse floats. Even my snacks float, which is honestly the best part. Watch this. I can do a backflip without even trying. Okay, maybe I tried a little. Down there it is nap time, right? Same here. Commander Whiskers, signing off!\" Playful cinematic look, soft station hum, no music, no subtitles, no on-screen text.",
+     "bed": "Inside an empty, quiet bright white space station module with softly blinking panels and a round window showing the Earth. Nobody is there and no radio is on. Nobody speaks at any point: no dialogue, no voices, no radio chatter, no narration, no singing, no music. Natural sound only: one constant, even, low hum of air fans and electronics that continues without a break from the first second to the last, with a faint steady whoosh of air vents.",
+     "bed_seed": 91105
+    },
+    {
+     "id": "fx-rooftop",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 9,
+     "seed": 81005,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/fixed6/rooftop_rows.pt",
+     "prompt": "A gritty cinematic fight on a rain-soaked city rooftop at night, pink and blue neon signs glowing through heavy rain, puddles reflecting the light, steam rising from vents. Two fighters, both faces clearly visible in a medium-wide handheld shot that tracks the action: MARA, a lean woman in her thirties with short black hair, a thin scar on her left cheek and a worn brown leather jacket, gripping a short steel baton; and VEX, a tall broad man in his fifties with a short gray beard and a long black coat, holding a wooden fighting staff. Between lines they fight hard: fast swings, hard blocks, ducks and dodges, shoves, a spinning kick, staff and baton cracking together, rain spraying off them. The dialogue audio is provided, two voices: the deep male voice is Vex and the female voice is Mara. Each line is spoken by that character with lips matching every word exactly, breathing hard; the listener's mouth stays closed. In order: Vex says: \"You came alone. That was your first mistake.\" Mara says: \"I didn't come here to talk, Vex.\" Vex says: \"Still angry about the bridge?\" Mara says: \"You left eight of us on that bridge. Eight!\" Vex says: \"I left the ones who were already dead.\" Mara says: \"Then you won't mind joining them.\" They clash again and again; after the last line Mara charges and the fight goes on. Realistic faces and hands, heavy rain, no music, no subtitles, no on-screen text.",
+     "bed": "A rain-soaked city rooftop at night with pink and blue neon signs, steam rising from vents, two fighters with a baton and a wooden staff in the distance. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: heavy rain falling on the roof and splashing in puddles, distant city traffic and a far-away siren, low thunder, the buzz of neon signs, wood and steel cracking together, fast splashing footsteps.",
+     "bed_seed": 91006
+    }
+   ]
+  },
+  {
+   "id": "stepsfull",
+   "about": "12-21 more steps, the ceiling: the two fight scenes (rooftop, pirates; same prompts, seeds, voice tracks as fixed6) on the FULL model with no fast adapter: 49 forwards (50 grid points), full attention on every step (QB_LOCAL_DENSE_STEPS=99), 8-bit, weights not kept resident (the 12-17 lock_full setup).",
+   "turbo": null,
+   "cases": [
+    {
+     "id": "fx-rooftop",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 50,
+     "seed": 81005,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/fixed6/rooftop_rows.pt",
+     "prompt": "A gritty cinematic fight on a rain-soaked city rooftop at night, pink and blue neon signs glowing through heavy rain, puddles reflecting the light, steam rising from vents. Two fighters, both faces clearly visible in a medium-wide handheld shot that tracks the action: MARA, a lean woman in her thirties with short black hair, a thin scar on her left cheek and a worn brown leather jacket, gripping a short steel baton; and VEX, a tall broad man in his fifties with a short gray beard and a long black coat, holding a wooden fighting staff. Between lines they fight hard: fast swings, hard blocks, ducks and dodges, shoves, a spinning kick, staff and baton cracking together, rain spraying off them. The dialogue audio is provided, two voices: the deep male voice is Vex and the female voice is Mara. Each line is spoken by that character with lips matching every word exactly, breathing hard; the listener's mouth stays closed. In order: Vex says: \"You came alone. That was your first mistake.\" Mara says: \"I didn't come here to talk, Vex.\" Vex says: \"Still angry about the bridge?\" Mara says: \"You left eight of us on that bridge. Eight!\" Vex says: \"I left the ones who were already dead.\" Mara says: \"Then you won't mind joining them.\" They clash again and again; after the last line Mara charges and the fight goes on. Realistic faces and hands, heavy rain, no music, no subtitles, no on-screen text.",
+     "bed": "A rain-soaked city rooftop at night with pink and blue neon signs, steam rising from vents, two fighters with a baton and a wooden staff in the distance. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: heavy rain falling on the roof and splashing in puddles, distant city traffic and a far-away siren, low thunder, the buzz of neon signs, wood and steel cracking together, fast splashing footsteps.",
+     "bed_seed": 91006
+    },
+    {
+     "id": "fx-pirates",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 50,
+     "seed": 81001,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/fun30/pirates_rows.pt",
+     "prompt": "A fun swashbuckling sword fight on the sunny wooden deck of a pirate ship at golden hour, billowing white sails, ropes and barrels, sparkling blue ocean behind. Two pirate captains, both faces clearly visible in a medium-wide shot that follows the action: REDBEARD, a big jolly man with a huge bushy red beard, a black tricorn hat with a feather and a red coat, swinging a cutlass; and FLINT, a quick young woman with braided dark hair, a blue bandana and a white shirt, with a slim rapier and a rolled-up treasure map tucked in her belt. Between lines they duel playfully: clanging blades, parries, ducking under swings, jumping onto a barrel, swinging on a rope. The dialogue audio is provided, two voices: the deep male voice is Redbeard and the female voice is Flint. Each line is spoken by that character with lips matching every word exactly; the other one's mouth stays closed while listening. In order: Redbeard says: \"Ahoy, Flint! That treasure map belongs to me!\" Flint says: \"Finders keepers, Redbeard. Come and take it!\" Redbeard says: \"En garde, you scurvy sea cucumber!\" Flint says: \"Sea cucumber? That's the best you've got?\" Redbeard says: \"I practiced my insults all week!\" Flint says: \"Should have practiced your sword work!\" Redbeard says: \"Ha! Missed me!\" Flint says: \"Did I? Check your hat.\" Redbeard says: \"My hat! You'll pay for that!\" Flint says: \"Put it on my tab, Captain!\" Bright cinematic adventure, sound of waves and clashing swords, no music, no subtitles, no on-screen text.",
+     "bed": "Wide shot of the sunny wooden deck of a pirate ship at sea at golden hour, white sails billowing, ropes swaying, two pirates in the distance fencing with swords. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: steady ocean waves against the hull, wind in the sails, creaking wood and ropes, distant seagulls, and now and then the sharp ring of steel blades clashing and quick footsteps on wooden planks.",
+     "bed_seed": 91001
+    }
+   ]
+  },
+  {
+   "id": "chain1221",
+   "about": "12-21: chain test. Each 30.7 s clip starts on the LAST frame of the clip before it (start picture, the fl2va path), so characters and set carry over. Pirates scene, same prompt and voice track each time (a mechanics test: does the start picture hold with the voice lock and the attention window, and does the picture decay down the chain). Default fast setting (4-step adapter, 3 steps).",
+   "turbo": {
+    "lora": "${QB_H3_ASSETS}/minimax_h3_fl2v_turbo_4step_v1.3_768p_bf16.safetensors",
+    "video_shift": 6.0,
+    "audio_shift": 3.0
+   },
+   "cases": [
+    {
+     "id": "ch-pirates-2",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 5,
+     "seed": 81011,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/fun30/pirates_rows.pt",
+     "prompt": "A fun swashbuckling sword fight on the sunny wooden deck of a pirate ship at golden hour, billowing white sails, ropes and barrels, sparkling blue ocean behind. Two pirate captains, both faces clearly visible in a medium-wide shot that follows the action: REDBEARD, a big jolly man with a huge bushy red beard, a black tricorn hat with a feather and a red coat, swinging a cutlass; and FLINT, a quick young woman with braided dark hair, a blue bandana and a white shirt, with a slim rapier and a rolled-up treasure map tucked in her belt. Between lines they duel playfully: clanging blades, parries, ducking under swings, jumping onto a barrel, swinging on a rope. The dialogue audio is provided, two voices: the deep male voice is Redbeard and the female voice is Flint. Each line is spoken by that character with lips matching every word exactly; the other one's mouth stays closed while listening. In order: Redbeard says: \"Ahoy, Flint! That treasure map belongs to me!\" Flint says: \"Finders keepers, Redbeard. Come and take it!\" Redbeard says: \"En garde, you scurvy sea cucumber!\" Flint says: \"Sea cucumber? That's the best you've got?\" Redbeard says: \"I practiced my insults all week!\" Flint says: \"Should have practiced your sword work!\" Redbeard says: \"Ha! Missed me!\" Flint says: \"Did I? Check your hat.\" Redbeard says: \"My hat! You'll pay for that!\" Flint says: \"Put it on my tab, Captain!\" Bright cinematic adventure, sound of waves and clashing swords, no music, no subtitles, no on-screen text.",
+     "bed": "Wide shot of the sunny wooden deck of a pirate ship at sea at golden hour, white sails billowing, ropes swaying, two pirates in the distance fencing with swords. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: steady ocean waves against the hull, wind in the sails, creaking wood and ropes, distant seagulls, and now and then the sharp ring of steel blades clashing and quick footsteps on wooden planks.",
+     "bed_seed": 91001,
+     "image": "${QB_H3_HOME}/chain/pirates_k1.png"
+    },
+    {
+     "id": "ch-pirates-3",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 5,
+     "seed": 81012,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/fun30/pirates_rows.pt",
+     "prompt": "A fun swashbuckling sword fight on the sunny wooden deck of a pirate ship at golden hour, billowing white sails, ropes and barrels, sparkling blue ocean behind. Two pirate captains, both faces clearly visible in a medium-wide shot that follows the action: REDBEARD, a big jolly man with a huge bushy red beard, a black tricorn hat with a feather and a red coat, swinging a cutlass; and FLINT, a quick young woman with braided dark hair, a blue bandana and a white shirt, with a slim rapier and a rolled-up treasure map tucked in her belt. Between lines they duel playfully: clanging blades, parries, ducking under swings, jumping onto a barrel, swinging on a rope. The dialogue audio is provided, two voices: the deep male voice is Redbeard and the female voice is Flint. Each line is spoken by that character with lips matching every word exactly; the other one's mouth stays closed while listening. In order: Redbeard says: \"Ahoy, Flint! That treasure map belongs to me!\" Flint says: \"Finders keepers, Redbeard. Come and take it!\" Redbeard says: \"En garde, you scurvy sea cucumber!\" Flint says: \"Sea cucumber? That's the best you've got?\" Redbeard says: \"I practiced my insults all week!\" Flint says: \"Should have practiced your sword work!\" Redbeard says: \"Ha! Missed me!\" Flint says: \"Did I? Check your hat.\" Redbeard says: \"My hat! You'll pay for that!\" Flint says: \"Put it on my tab, Captain!\" Bright cinematic adventure, sound of waves and clashing swords, no music, no subtitles, no on-screen text.",
+     "bed": "Wide shot of the sunny wooden deck of a pirate ship at sea at golden hour, white sails billowing, ropes swaying, two pirates in the distance fencing with swords. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: steady ocean waves against the hull, wind in the sails, creaking wood and ropes, distant seagulls, and now and then the sharp ring of steel blades clashing and quick footsteps on wooden planks.",
+     "bed_seed": 91001,
+     "image": "${QB_H3_HOME}/chain/pirates_k2.png"
+    },
+    {
+     "id": "ch-pirates-4",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 5,
+     "seed": 81013,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/fun30/pirates_rows.pt",
+     "prompt": "A fun swashbuckling sword fight on the sunny wooden deck of a pirate ship at golden hour, billowing white sails, ropes and barrels, sparkling blue ocean behind. Two pirate captains, both faces clearly visible in a medium-wide shot that follows the action: REDBEARD, a big jolly man with a huge bushy red beard, a black tricorn hat with a feather and a red coat, swinging a cutlass; and FLINT, a quick young woman with braided dark hair, a blue bandana and a white shirt, with a slim rapier and a rolled-up treasure map tucked in her belt. Between lines they duel playfully: clanging blades, parries, ducking under swings, jumping onto a barrel, swinging on a rope. The dialogue audio is provided, two voices: the deep male voice is Redbeard and the female voice is Flint. Each line is spoken by that character with lips matching every word exactly; the other one's mouth stays closed while listening. In order: Redbeard says: \"Ahoy, Flint! That treasure map belongs to me!\" Flint says: \"Finders keepers, Redbeard. Come and take it!\" Redbeard says: \"En garde, you scurvy sea cucumber!\" Flint says: \"Sea cucumber? That's the best you've got?\" Redbeard says: \"I practiced my insults all week!\" Flint says: \"Should have practiced your sword work!\" Redbeard says: \"Ha! Missed me!\" Flint says: \"Did I? Check your hat.\" Redbeard says: \"My hat! You'll pay for that!\" Flint says: \"Put it on my tab, Captain!\" Bright cinematic adventure, sound of waves and clashing swords, no music, no subtitles, no on-screen text.",
+     "bed": "Wide shot of the sunny wooden deck of a pirate ship at sea at golden hour, white sails billowing, ropes swaying, two pirates in the distance fencing with swords. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: steady ocean waves against the hull, wind in the sails, creaking wood and ropes, distant seagulls, and now and then the sharp ring of steel blades clashing and quick footsteps on wooden planks.",
+     "bed_seed": 91001,
+     "image": "${QB_H3_HOME}/chain/pirates_k3.png"
+    }
+   ]
+  },
+  {
+   "id": "scene_pir_t4",
+   "about": "12-21: pirate duel, 6 clips of 30.7 s chained end to start (case image_from + QB_SAVE_LAST=1), step setting t4. Built by tools/mk_cases.py.",
+   "turbo": {
+    "lora": "${QB_H3_ASSETS}/minimax_h3_fl2v_turbo_4step_v1.3_768p_bf16.safetensors",
+    "video_shift": 6.0,
+    "audio_shift": 3.0
+   },
+   "cases": [
+    {
+     "id": "pir1",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 5,
+     "seed": 82101,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/scene3/pir1_rows.pt",
+     "prompt": "On the sunny wooden deck of a pirate ship at golden hour, billowing white sails, ropes and barrels, sparkling blue ocean behind. Two pirate captains, both faces clearly visible in a medium-wide shot that follows the action: REDBEARD, a big jolly man with a huge bushy red beard, a black tricorn hat with a feather and a red coat, with a cutlass; and FLINT, a quick young woman with braided dark hair, a blue bandana and a white shirt, with a slim rapier. A fun swashbuckling sword fight. Flint has a rolled-up treasure map tucked in her belt. Between lines they duel playfully: clanging blades, parries, ducking under swings, jumping onto a barrel, swinging on a rope. The dialogue audio is provided, two voices: the deep male voice is Redbeard and the female voice is Flint. Each line is spoken by that character with lips matching every word exactly; the other one's mouth stays closed while listening. In order: Redbeard says: \"Ahoy, Flint! That treasure map belongs to me!\" Flint says: \"Finders keepers, Redbeard. Come and take it!\" Redbeard says: \"En garde, you scurvy sea cucumber!\" Flint says: \"Sea cucumber? That's the best you've got?\" Redbeard says: \"I practiced my insults all week!\" Flint says: \"Should have practiced your sword work!\" Redbeard says: \"Ha! Missed me!\" Flint says: \"Did I? Check your hat.\" Redbeard says: \"My hat! You'll pay for that!\" Flint says: \"Put it on my tab, Captain!\" Bright cinematic adventure, sound of waves and clashing swords, no music, no subtitles, no on-screen text.",
+     "bed": "Wide shot of the sunny wooden deck of a pirate ship at sea at golden hour, white sails billowing, ropes swaying, two pirates in the distance fencing with swords. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: steady ocean waves against the hull, wind in the sails, creaking wood and ropes, distant seagulls, and now and then the sharp ring of steel blades clashing and quick footsteps on wooden planks.",
+     "bed_seed": 91001
+    },
+    {
+     "id": "pir2",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 5,
+     "seed": 82102,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/scene3/pir2_rows.pt",
+     "prompt": "On the sunny wooden deck of a pirate ship at golden hour, billowing white sails, ropes and barrels, sparkling blue ocean behind. Two pirate captains, both faces clearly visible in a medium-wide shot that follows the action: REDBEARD, a big jolly man with a huge bushy red beard, a black tricorn hat with a feather and a red coat, with a cutlass; and FLINT, a quick young woman with braided dark hair, a blue bandana and a white shirt, with a slim rapier. The shot continues without a cut from the given first frame: the same characters, the same clothes, the same place, the same light. The duel turns into a chase: Flint dashes across the deck with the rolled-up map in her hand, hops over barrels and coils of rope and runs up the wooden stairs; Redbeard charges after her, puffing, swinging his cutlass, and their blades clash on the stairs. The dialogue audio is provided, two voices: the deep male voice is Redbeard and the female voice is Flint. Each line is spoken by that character with lips matching every word exactly; the other one's mouth stays closed while listening. In order: Redbeard says: \"Come back here! That map was my grandfather's!\" Flint says: \"Then your grandfather should have hidden it better!\" Redbeard says: \"He kept it in his boot for forty years!\" Flint says: \"That explains the smell!\" Redbeard says: \"Stand still and fight, you slippery eel!\" Flint says: \"Catch me first, old man!\" Redbeard says: \"Old? I am in my prime!\" Flint says: \"Your prime sailed away years ago!\" Bright cinematic adventure, sound of waves and clashing swords, no music, no subtitles, no on-screen text.",
+     "bed": "Wide shot of the sunny wooden deck of a pirate ship at sea at golden hour, white sails billowing, ropes swaying, two pirates in the distance fencing with swords. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: steady ocean waves against the hull, wind in the sails, creaking wood and ropes, distant seagulls, and now and then the sharp ring of steel blades clashing and quick footsteps on wooden planks.",
+     "bed_seed": 91001,
+     "image_from": "pir1"
+    },
+    {
+     "id": "pir3",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 5,
+     "seed": 82103,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/scene3/pir3_rows.pt",
+     "prompt": "On the sunny wooden deck of a pirate ship at golden hour, billowing white sails, ropes and barrels, sparkling blue ocean behind. Two pirate captains, both faces clearly visible in a medium-wide shot that follows the action: REDBEARD, a big jolly man with a huge bushy red beard, a black tricorn hat with a feather and a red coat, with a cutlass; and FLINT, a quick young woman with braided dark hair, a blue bandana and a white shirt, with a slim rapier. The shot continues without a cut from the given first frame: the same characters, the same clothes, the same place, the same light. Redbeard has backed Flint up against the main mast, his cutlass pointed at her. She smiles, then slashes a rope with her rapier and a big white sail drops down over Redbeard; he flails under the canvas, then pushes it off his head, hat crooked, glaring, while Flint laughs. The dialogue audio is provided, two voices: the deep male voice is Redbeard and the female voice is Flint. Each line is spoken by that character with lips matching every word exactly; the other one's mouth stays closed while listening. In order: Redbeard says: \"Ha! Nowhere left to run, Flint!\" Flint says: \"Who said anything about running?\" Redbeard says: \"Hand over the map, and I might let you scrub my decks.\" Flint says: \"Tempting. But I have a better idea.\" Redbeard says: \"What are you doing with that rope?\" Flint says: \"Teaching you about gravity!\" Redbeard says: \"Flint! Get this sail off me!\" Flint says: \"Say please, Captain!\" Bright cinematic adventure, sound of waves and clashing swords, no music, no subtitles, no on-screen text.",
+     "bed": "Wide shot of the sunny wooden deck of a pirate ship at sea at golden hour, white sails billowing, ropes swaying, two pirates in the distance fencing with swords. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: steady ocean waves against the hull, wind in the sails, creaking wood and ropes, distant seagulls, and now and then the sharp ring of steel blades clashing and quick footsteps on wooden planks.",
+     "bed_seed": 91001,
+     "image_from": "pir2"
+    },
+    {
+     "id": "pir4",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 5,
+     "seed": 82104,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/scene3/pir4_rows.pt",
+     "prompt": "On the sunny wooden deck of a pirate ship at golden hour, billowing white sails, ropes and barrels, sparkling blue ocean behind. Two pirate captains, both faces clearly visible in a medium-wide shot that follows the action: REDBEARD, a big jolly man with a huge bushy red beard, a black tricorn hat with a feather and a red coat, with a cutlass; and FLINT, a quick young woman with braided dark hair, a blue bandana and a white shirt, with a slim rapier. The shot continues without a cut from the given first frame: the same characters, the same clothes, the same place, the same light. Redbeard grabs one end of the old paper treasure map and Flint holds the other end; they pull in a tug of war, leaning back, faces close. The map rips in two with a jolt and both stumble back, each staring at the torn half in their hand. The dialogue audio is provided, two voices: the deep male voice is Redbeard and the female voice is Flint. Each line is spoken by that character with lips matching every word exactly; the other one's mouth stays closed while listening. In order: Redbeard says: \"No more games! Give me that map!\" Flint says: \"Careful, you big walrus! You will tear it!\" Redbeard says: \"Then let go!\" Flint says: \"You let go!\" Redbeard says: \"Oh no.\" Flint says: \"You ripped it in half!\" Redbeard says: \"Me? You were the one pulling!\" Flint says: \"Well. I have the half with the island.\" Redbeard says: \"And I have the half with the X.\" Bright cinematic adventure, sound of waves and clashing swords, no music, no subtitles, no on-screen text.",
+     "bed": "Wide shot of the sunny wooden deck of a pirate ship at sea at golden hour, white sails billowing, ropes swaying, two pirates in the distance fencing with swords. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: steady ocean waves against the hull, wind in the sails, creaking wood and ropes, distant seagulls, and now and then the sharp ring of steel blades clashing and quick footsteps on wooden planks.",
+     "bed_seed": 91001,
+     "image_from": "pir3"
+    },
+    {
+     "id": "pir5",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 5,
+     "seed": 82105,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/scene3/pir5_rows.pt",
+     "prompt": "On the sunny wooden deck of a pirate ship at golden hour, billowing white sails, ropes and barrels, sparkling blue ocean behind. Two pirate captains, both faces clearly visible in a medium-wide shot that follows the action: REDBEARD, a big jolly man with a huge bushy red beard, a black tricorn hat with a feather and a red coat, with a cutlass; and FLINT, a quick young woman with braided dark hair, a blue bandana and a white shirt, with a slim rapier. The shot continues without a cut from the given first frame: the same characters, the same clothes, the same place, the same light. The fight is over: their swords hang lowered at their sides and each holds a torn half of the map. They circle each other slowly and warily, then step closer and hold the two halves side by side to line up the tear, haggling. The dialogue audio is provided, two voices: the deep male voice is Redbeard and the female voice is Flint. Each line is spoken by that character with lips matching every word exactly; the other one's mouth stays closed while listening. In order: Flint says: \"So. Neither of us can find the treasure alone.\" Redbeard says: \"A terrible situation.\" Flint says: \"The worst.\" Redbeard says: \"We could, perhaps, work together.\" Flint says: \"Fifty fifty?\" Redbeard says: \"Sixty forty. It was my grandfather's boot.\" Flint says: \"Fifty fifty, and I stop making fun of your hat.\" Redbeard says: \"Deal. But you owe me a new feather.\" Bright cinematic adventure, sound of waves and wind in the sails, no music, no subtitles, no on-screen text.",
+     "bed": "Wide shot of the sunny wooden deck of a pirate ship at sea at golden hour, white sails billowing, ropes swaying, the deck empty. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: steady ocean waves against the hull, wind in the sails, creaking wood and ropes, distant seagulls.",
+     "bed_seed": 91001,
+     "image_from": "pir4"
+    },
+    {
+     "id": "pir6",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 5,
+     "seed": 82106,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/scene3/pir6_rows.pt",
+     "prompt": "On the sunny wooden deck of a pirate ship at golden hour, billowing white sails, ropes and barrels, sparkling blue ocean behind. Two pirate captains, both faces clearly visible in a medium-wide shot that follows the action: REDBEARD, a big jolly man with a huge bushy red beard, a black tricorn hat with a feather and a red coat, with a cutlass; and FLINT, a quick young woman with braided dark hair, a blue bandana and a white shirt, with a slim rapier. The shot continues without a cut from the given first frame: the same characters, the same clothes, the same place, the same light. They sheathe their swords and shake hands firmly, then stand side by side at the ship's rail holding the two map halves and look out at the open sea. They turn to each other, puzzled, shrug, and both stare at the horizon. The dialogue audio is provided, two voices: the deep male voice is Redbeard and the female voice is Flint. Each line is spoken by that character with lips matching every word exactly; the other one's mouth stays closed while listening. In order: Redbeard says: \"Partners, then.\" Flint says: \"Partners. Shake on it.\" Redbeard says: \"To the treasure! Full sail ahead!\" Flint says: \"Aye aye, Captain! Which way?\" Redbeard says: \"What do you mean, which way? You have the island!\" Flint says: \"And you have the compass!\" Redbeard says: \"I thought you had the compass.\" Flint says: \"We are going to be out here a long time.\" Redbeard says: \"Aye.\" Bright cinematic adventure, sound of waves and wind in the sails, no music, no subtitles, no on-screen text.",
+     "bed": "Wide shot of the sunny wooden deck of a pirate ship at sea at golden hour, white sails billowing, ropes swaying, the deck empty. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: steady ocean waves against the hull, wind in the sails, creaking wood and ropes, distant seagulls.",
+     "bed_seed": 91001,
+     "image_from": "pir5"
+    }
+   ]
+  },
+  {
+   "id": "scene_pir_t8",
+   "about": "12-21: pirate duel, 6 clips of 30.7 s chained end to start (case image_from + QB_SAVE_LAST=1), step setting t8. Built by tools/mk_cases.py.",
+   "turbo": {
+    "lora": "${QB_H3_ASSETS}/minimax_h3_fl2v_turbo_8step_v1.0_768p_bf16.safetensors",
+    "video_shift": 6.0,
+    "audio_shift": 3.0
+   },
+   "cases": [
+    {
+     "id": "pir1",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 9,
+     "seed": 82101,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/scene3/pir1_rows.pt",
+     "prompt": "On the sunny wooden deck of a pirate ship at golden hour, billowing white sails, ropes and barrels, sparkling blue ocean behind. Two pirate captains, both faces clearly visible in a medium-wide shot that follows the action: REDBEARD, a big jolly man with a huge bushy red beard, a black tricorn hat with a feather and a red coat, with a cutlass; and FLINT, a quick young woman with braided dark hair, a blue bandana and a white shirt, with a slim rapier. A fun swashbuckling sword fight. Flint has a rolled-up treasure map tucked in her belt. Between lines they duel playfully: clanging blades, parries, ducking under swings, jumping onto a barrel, swinging on a rope. The dialogue audio is provided, two voices: the deep male voice is Redbeard and the female voice is Flint. Each line is spoken by that character with lips matching every word exactly; the other one's mouth stays closed while listening. In order: Redbeard says: \"Ahoy, Flint! That treasure map belongs to me!\" Flint says: \"Finders keepers, Redbeard. Come and take it!\" Redbeard says: \"En garde, you scurvy sea cucumber!\" Flint says: \"Sea cucumber? That's the best you've got?\" Redbeard says: \"I practiced my insults all week!\" Flint says: \"Should have practiced your sword work!\" Redbeard says: \"Ha! Missed me!\" Flint says: \"Did I? Check your hat.\" Redbeard says: \"My hat! You'll pay for that!\" Flint says: \"Put it on my tab, Captain!\" Bright cinematic adventure, sound of waves and clashing swords, no music, no subtitles, no on-screen text.",
+     "bed": "Wide shot of the sunny wooden deck of a pirate ship at sea at golden hour, white sails billowing, ropes swaying, two pirates in the distance fencing with swords. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: steady ocean waves against the hull, wind in the sails, creaking wood and ropes, distant seagulls, and now and then the sharp ring of steel blades clashing and quick footsteps on wooden planks.",
+     "bed_seed": 91001
+    },
+    {
+     "id": "pir2",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 9,
+     "seed": 82102,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/scene3/pir2_rows.pt",
+     "prompt": "On the sunny wooden deck of a pirate ship at golden hour, billowing white sails, ropes and barrels, sparkling blue ocean behind. Two pirate captains, both faces clearly visible in a medium-wide shot that follows the action: REDBEARD, a big jolly man with a huge bushy red beard, a black tricorn hat with a feather and a red coat, with a cutlass; and FLINT, a quick young woman with braided dark hair, a blue bandana and a white shirt, with a slim rapier. The shot continues without a cut from the given first frame: the same characters, the same clothes, the same place, the same light. The duel turns into a chase: Flint dashes across the deck with the rolled-up map in her hand, hops over barrels and coils of rope and runs up the wooden stairs; Redbeard charges after her, puffing, swinging his cutlass, and their blades clash on the stairs. The dialogue audio is provided, two voices: the deep male voice is Redbeard and the female voice is Flint. Each line is spoken by that character with lips matching every word exactly; the other one's mouth stays closed while listening. In order: Redbeard says: \"Come back here! That map was my grandfather's!\" Flint says: \"Then your grandfather should have hidden it better!\" Redbeard says: \"He kept it in his boot for forty years!\" Flint says: \"That explains the smell!\" Redbeard says: \"Stand still and fight, you slippery eel!\" Flint says: \"Catch me first, old man!\" Redbeard says: \"Old? I am in my prime!\" Flint says: \"Your prime sailed away years ago!\" Bright cinematic adventure, sound of waves and clashing swords, no music, no subtitles, no on-screen text.",
+     "bed": "Wide shot of the sunny wooden deck of a pirate ship at sea at golden hour, white sails billowing, ropes swaying, two pirates in the distance fencing with swords. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: steady ocean waves against the hull, wind in the sails, creaking wood and ropes, distant seagulls, and now and then the sharp ring of steel blades clashing and quick footsteps on wooden planks.",
+     "bed_seed": 91001,
+     "image_from": "pir1"
+    },
+    {
+     "id": "pir3",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 9,
+     "seed": 82103,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/scene3/pir3_rows.pt",
+     "prompt": "On the sunny wooden deck of a pirate ship at golden hour, billowing white sails, ropes and barrels, sparkling blue ocean behind. Two pirate captains, both faces clearly visible in a medium-wide shot that follows the action: REDBEARD, a big jolly man with a huge bushy red beard, a black tricorn hat with a feather and a red coat, with a cutlass; and FLINT, a quick young woman with braided dark hair, a blue bandana and a white shirt, with a slim rapier. The shot continues without a cut from the given first frame: the same characters, the same clothes, the same place, the same light. Redbeard has backed Flint up against the main mast, his cutlass pointed at her. She smiles, then slashes a rope with her rapier and a big white sail drops down over Redbeard; he flails under the canvas, then pushes it off his head, hat crooked, glaring, while Flint laughs. The dialogue audio is provided, two voices: the deep male voice is Redbeard and the female voice is Flint. Each line is spoken by that character with lips matching every word exactly; the other one's mouth stays closed while listening. In order: Redbeard says: \"Ha! Nowhere left to run, Flint!\" Flint says: \"Who said anything about running?\" Redbeard says: \"Hand over the map, and I might let you scrub my decks.\" Flint says: \"Tempting. But I have a better idea.\" Redbeard says: \"What are you doing with that rope?\" Flint says: \"Teaching you about gravity!\" Redbeard says: \"Flint! Get this sail off me!\" Flint says: \"Say please, Captain!\" Bright cinematic adventure, sound of waves and clashing swords, no music, no subtitles, no on-screen text.",
+     "bed": "Wide shot of the sunny wooden deck of a pirate ship at sea at golden hour, white sails billowing, ropes swaying, two pirates in the distance fencing with swords. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: steady ocean waves against the hull, wind in the sails, creaking wood and ropes, distant seagulls, and now and then the sharp ring of steel blades clashing and quick footsteps on wooden planks.",
+     "bed_seed": 91001,
+     "image_from": "pir2"
+    },
+    {
+     "id": "pir4",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 9,
+     "seed": 82104,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/scene3/pir4_rows.pt",
+     "prompt": "On the sunny wooden deck of a pirate ship at golden hour, billowing white sails, ropes and barrels, sparkling blue ocean behind. Two pirate captains, both faces clearly visible in a medium-wide shot that follows the action: REDBEARD, a big jolly man with a huge bushy red beard, a black tricorn hat with a feather and a red coat, with a cutlass; and FLINT, a quick young woman with braided dark hair, a blue bandana and a white shirt, with a slim rapier. The shot continues without a cut from the given first frame: the same characters, the same clothes, the same place, the same light. Redbeard grabs one end of the old paper treasure map and Flint holds the other end; they pull in a tug of war, leaning back, faces close. The map rips in two with a jolt and both stumble back, each staring at the torn half in their hand. The dialogue audio is provided, two voices: the deep male voice is Redbeard and the female voice is Flint. Each line is spoken by that character with lips matching every word exactly; the other one's mouth stays closed while listening. In order: Redbeard says: \"No more games! Give me that map!\" Flint says: \"Careful, you big walrus! You will tear it!\" Redbeard says: \"Then let go!\" Flint says: \"You let go!\" Redbeard says: \"Oh no.\" Flint says: \"You ripped it in half!\" Redbeard says: \"Me? You were the one pulling!\" Flint says: \"Well. I have the half with the island.\" Redbeard says: \"And I have the half with the X.\" Bright cinematic adventure, sound of waves and clashing swords, no music, no subtitles, no on-screen text.",
+     "bed": "Wide shot of the sunny wooden deck of a pirate ship at sea at golden hour, white sails billowing, ropes swaying, two pirates in the distance fencing with swords. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: steady ocean waves against the hull, wind in the sails, creaking wood and ropes, distant seagulls, and now and then the sharp ring of steel blades clashing and quick footsteps on wooden planks.",
+     "bed_seed": 91001,
+     "image_from": "pir3"
+    },
+    {
+     "id": "pir5",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 9,
+     "seed": 82105,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/scene3/pir5_rows.pt",
+     "prompt": "On the sunny wooden deck of a pirate ship at golden hour, billowing white sails, ropes and barrels, sparkling blue ocean behind. Two pirate captains, both faces clearly visible in a medium-wide shot that follows the action: REDBEARD, a big jolly man with a huge bushy red beard, a black tricorn hat with a feather and a red coat, with a cutlass; and FLINT, a quick young woman with braided dark hair, a blue bandana and a white shirt, with a slim rapier. The shot continues without a cut from the given first frame: the same characters, the same clothes, the same place, the same light. The fight is over: their swords hang lowered at their sides and each holds a torn half of the map. They circle each other slowly and warily, then step closer and hold the two halves side by side to line up the tear, haggling. The dialogue audio is provided, two voices: the deep male voice is Redbeard and the female voice is Flint. Each line is spoken by that character with lips matching every word exactly; the other one's mouth stays closed while listening. In order: Flint says: \"So. Neither of us can find the treasure alone.\" Redbeard says: \"A terrible situation.\" Flint says: \"The worst.\" Redbeard says: \"We could, perhaps, work together.\" Flint says: \"Fifty fifty?\" Redbeard says: \"Sixty forty. It was my grandfather's boot.\" Flint says: \"Fifty fifty, and I stop making fun of your hat.\" Redbeard says: \"Deal. But you owe me a new feather.\" Bright cinematic adventure, sound of waves and wind in the sails, no music, no subtitles, no on-screen text.",
+     "bed": "Wide shot of the sunny wooden deck of a pirate ship at sea at golden hour, white sails billowing, ropes swaying, the deck empty. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: steady ocean waves against the hull, wind in the sails, creaking wood and ropes, distant seagulls.",
+     "bed_seed": 91001,
+     "image_from": "pir4"
+    },
+    {
+     "id": "pir6",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 9,
+     "seed": 82106,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/scene3/pir6_rows.pt",
+     "prompt": "On the sunny wooden deck of a pirate ship at golden hour, billowing white sails, ropes and barrels, sparkling blue ocean behind. Two pirate captains, both faces clearly visible in a medium-wide shot that follows the action: REDBEARD, a big jolly man with a huge bushy red beard, a black tricorn hat with a feather and a red coat, with a cutlass; and FLINT, a quick young woman with braided dark hair, a blue bandana and a white shirt, with a slim rapier. The shot continues without a cut from the given first frame: the same characters, the same clothes, the same place, the same light. They sheathe their swords and shake hands firmly, then stand side by side at the ship's rail holding the two map halves and look out at the open sea. They turn to each other, puzzled, shrug, and both stare at the horizon. The dialogue audio is provided, two voices: the deep male voice is Redbeard and the female voice is Flint. Each line is spoken by that character with lips matching every word exactly; the other one's mouth stays closed while listening. In order: Redbeard says: \"Partners, then.\" Flint says: \"Partners. Shake on it.\" Redbeard says: \"To the treasure! Full sail ahead!\" Flint says: \"Aye aye, Captain! Which way?\" Redbeard says: \"What do you mean, which way? You have the island!\" Flint says: \"And you have the compass!\" Redbeard says: \"I thought you had the compass.\" Flint says: \"We are going to be out here a long time.\" Redbeard says: \"Aye.\" Bright cinematic adventure, sound of waves and wind in the sails, no music, no subtitles, no on-screen text.",
+     "bed": "Wide shot of the sunny wooden deck of a pirate ship at sea at golden hour, white sails billowing, ropes swaying, the deck empty. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: steady ocean waves against the hull, wind in the sails, creaking wood and ropes, distant seagulls.",
+     "bed_seed": 91001,
+     "image_from": "pir5"
+    }
+   ]
+  },
+  {
+   "id": "scene_pir_full",
+   "about": "12-21: pirate duel, 6 clips of 30.7 s chained end to start (case image_from + QB_SAVE_LAST=1), step setting full. Built by tools/mk_cases.py.",
+   "turbo": null,
+   "cases": [
+    {
+     "id": "pir1",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 50,
+     "seed": 82101,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/scene3/pir1_rows.pt",
+     "prompt": "On the sunny wooden deck of a pirate ship at golden hour, billowing white sails, ropes and barrels, sparkling blue ocean behind. Two pirate captains, both faces clearly visible in a medium-wide shot that follows the action: REDBEARD, a big jolly man with a huge bushy red beard, a black tricorn hat with a feather and a red coat, with a cutlass; and FLINT, a quick young woman with braided dark hair, a blue bandana and a white shirt, with a slim rapier. A fun swashbuckling sword fight. Flint has a rolled-up treasure map tucked in her belt. Between lines they duel playfully: clanging blades, parries, ducking under swings, jumping onto a barrel, swinging on a rope. The dialogue audio is provided, two voices: the deep male voice is Redbeard and the female voice is Flint. Each line is spoken by that character with lips matching every word exactly; the other one's mouth stays closed while listening. In order: Redbeard says: \"Ahoy, Flint! That treasure map belongs to me!\" Flint says: \"Finders keepers, Redbeard. Come and take it!\" Redbeard says: \"En garde, you scurvy sea cucumber!\" Flint says: \"Sea cucumber? That's the best you've got?\" Redbeard says: \"I practiced my insults all week!\" Flint says: \"Should have practiced your sword work!\" Redbeard says: \"Ha! Missed me!\" Flint says: \"Did I? Check your hat.\" Redbeard says: \"My hat! You'll pay for that!\" Flint says: \"Put it on my tab, Captain!\" Bright cinematic adventure, sound of waves and clashing swords, no music, no subtitles, no on-screen text.",
+     "bed": "Wide shot of the sunny wooden deck of a pirate ship at sea at golden hour, white sails billowing, ropes swaying, two pirates in the distance fencing with swords. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: steady ocean waves against the hull, wind in the sails, creaking wood and ropes, distant seagulls, and now and then the sharp ring of steel blades clashing and quick footsteps on wooden planks.",
+     "bed_seed": 91001
+    },
+    {
+     "id": "pir2",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 50,
+     "seed": 82102,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/scene3/pir2_rows.pt",
+     "prompt": "On the sunny wooden deck of a pirate ship at golden hour, billowing white sails, ropes and barrels, sparkling blue ocean behind. Two pirate captains, both faces clearly visible in a medium-wide shot that follows the action: REDBEARD, a big jolly man with a huge bushy red beard, a black tricorn hat with a feather and a red coat, with a cutlass; and FLINT, a quick young woman with braided dark hair, a blue bandana and a white shirt, with a slim rapier. The shot continues without a cut from the given first frame: the same characters, the same clothes, the same place, the same light. The duel turns into a chase: Flint dashes across the deck with the rolled-up map in her hand, hops over barrels and coils of rope and runs up the wooden stairs; Redbeard charges after her, puffing, swinging his cutlass, and their blades clash on the stairs. The dialogue audio is provided, two voices: the deep male voice is Redbeard and the female voice is Flint. Each line is spoken by that character with lips matching every word exactly; the other one's mouth stays closed while listening. In order: Redbeard says: \"Come back here! That map was my grandfather's!\" Flint says: \"Then your grandfather should have hidden it better!\" Redbeard says: \"He kept it in his boot for forty years!\" Flint says: \"That explains the smell!\" Redbeard says: \"Stand still and fight, you slippery eel!\" Flint says: \"Catch me first, old man!\" Redbeard says: \"Old? I am in my prime!\" Flint says: \"Your prime sailed away years ago!\" Bright cinematic adventure, sound of waves and clashing swords, no music, no subtitles, no on-screen text.",
+     "bed": "Wide shot of the sunny wooden deck of a pirate ship at sea at golden hour, white sails billowing, ropes swaying, two pirates in the distance fencing with swords. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: steady ocean waves against the hull, wind in the sails, creaking wood and ropes, distant seagulls, and now and then the sharp ring of steel blades clashing and quick footsteps on wooden planks.",
+     "bed_seed": 91001,
+     "image_from": "pir1"
+    },
+    {
+     "id": "pir3",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 50,
+     "seed": 82103,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/scene3/pir3_rows.pt",
+     "prompt": "On the sunny wooden deck of a pirate ship at golden hour, billowing white sails, ropes and barrels, sparkling blue ocean behind. Two pirate captains, both faces clearly visible in a medium-wide shot that follows the action: REDBEARD, a big jolly man with a huge bushy red beard, a black tricorn hat with a feather and a red coat, with a cutlass; and FLINT, a quick young woman with braided dark hair, a blue bandana and a white shirt, with a slim rapier. The shot continues without a cut from the given first frame: the same characters, the same clothes, the same place, the same light. Redbeard has backed Flint up against the main mast, his cutlass pointed at her. She smiles, then slashes a rope with her rapier and a big white sail drops down over Redbeard; he flails under the canvas, then pushes it off his head, hat crooked, glaring, while Flint laughs. The dialogue audio is provided, two voices: the deep male voice is Redbeard and the female voice is Flint. Each line is spoken by that character with lips matching every word exactly; the other one's mouth stays closed while listening. In order: Redbeard says: \"Ha! Nowhere left to run, Flint!\" Flint says: \"Who said anything about running?\" Redbeard says: \"Hand over the map, and I might let you scrub my decks.\" Flint says: \"Tempting. But I have a better idea.\" Redbeard says: \"What are you doing with that rope?\" Flint says: \"Teaching you about gravity!\" Redbeard says: \"Flint! Get this sail off me!\" Flint says: \"Say please, Captain!\" Bright cinematic adventure, sound of waves and clashing swords, no music, no subtitles, no on-screen text.",
+     "bed": "Wide shot of the sunny wooden deck of a pirate ship at sea at golden hour, white sails billowing, ropes swaying, two pirates in the distance fencing with swords. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: steady ocean waves against the hull, wind in the sails, creaking wood and ropes, distant seagulls, and now and then the sharp ring of steel blades clashing and quick footsteps on wooden planks.",
+     "bed_seed": 91001,
+     "image_from": "pir2"
+    },
+    {
+     "id": "pir4",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 50,
+     "seed": 82104,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/scene3/pir4_rows.pt",
+     "prompt": "On the sunny wooden deck of a pirate ship at golden hour, billowing white sails, ropes and barrels, sparkling blue ocean behind. Two pirate captains, both faces clearly visible in a medium-wide shot that follows the action: REDBEARD, a big jolly man with a huge bushy red beard, a black tricorn hat with a feather and a red coat, with a cutlass; and FLINT, a quick young woman with braided dark hair, a blue bandana and a white shirt, with a slim rapier. The shot continues without a cut from the given first frame: the same characters, the same clothes, the same place, the same light. Redbeard grabs one end of the old paper treasure map and Flint holds the other end; they pull in a tug of war, leaning back, faces close. The map rips in two with a jolt and both stumble back, each staring at the torn half in their hand. The dialogue audio is provided, two voices: the deep male voice is Redbeard and the female voice is Flint. Each line is spoken by that character with lips matching every word exactly; the other one's mouth stays closed while listening. In order: Redbeard says: \"No more games! Give me that map!\" Flint says: \"Careful, you big walrus! You will tear it!\" Redbeard says: \"Then let go!\" Flint says: \"You let go!\" Redbeard says: \"Oh no.\" Flint says: \"You ripped it in half!\" Redbeard says: \"Me? You were the one pulling!\" Flint says: \"Well. I have the half with the island.\" Redbeard says: \"And I have the half with the X.\" Bright cinematic adventure, sound of waves and clashing swords, no music, no subtitles, no on-screen text.",
+     "bed": "Wide shot of the sunny wooden deck of a pirate ship at sea at golden hour, white sails billowing, ropes swaying, two pirates in the distance fencing with swords. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: steady ocean waves against the hull, wind in the sails, creaking wood and ropes, distant seagulls, and now and then the sharp ring of steel blades clashing and quick footsteps on wooden planks.",
+     "bed_seed": 91001,
+     "image_from": "pir3"
+    },
+    {
+     "id": "pir5",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 50,
+     "seed": 82105,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/scene3/pir5_rows.pt",
+     "prompt": "On the sunny wooden deck of a pirate ship at golden hour, billowing white sails, ropes and barrels, sparkling blue ocean behind. Two pirate captains, both faces clearly visible in a medium-wide shot that follows the action: REDBEARD, a big jolly man with a huge bushy red beard, a black tricorn hat with a feather and a red coat, with a cutlass; and FLINT, a quick young woman with braided dark hair, a blue bandana and a white shirt, with a slim rapier. The shot continues without a cut from the given first frame: the same characters, the same clothes, the same place, the same light. The fight is over: their swords hang lowered at their sides and each holds a torn half of the map. They circle each other slowly and warily, then step closer and hold the two halves side by side to line up the tear, haggling. The dialogue audio is provided, two voices: the deep male voice is Redbeard and the female voice is Flint. Each line is spoken by that character with lips matching every word exactly; the other one's mouth stays closed while listening. In order: Flint says: \"So. Neither of us can find the treasure alone.\" Redbeard says: \"A terrible situation.\" Flint says: \"The worst.\" Redbeard says: \"We could, perhaps, work together.\" Flint says: \"Fifty fifty?\" Redbeard says: \"Sixty forty. It was my grandfather's boot.\" Flint says: \"Fifty fifty, and I stop making fun of your hat.\" Redbeard says: \"Deal. But you owe me a new feather.\" Bright cinematic adventure, sound of waves and wind in the sails, no music, no subtitles, no on-screen text.",
+     "bed": "Wide shot of the sunny wooden deck of a pirate ship at sea at golden hour, white sails billowing, ropes swaying, the deck empty. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: steady ocean waves against the hull, wind in the sails, creaking wood and ropes, distant seagulls.",
+     "bed_seed": 91001,
+     "image_from": "pir4"
+    },
+    {
+     "id": "pir6",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 50,
+     "seed": 82106,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/scene3/pir6_rows.pt",
+     "prompt": "On the sunny wooden deck of a pirate ship at golden hour, billowing white sails, ropes and barrels, sparkling blue ocean behind. Two pirate captains, both faces clearly visible in a medium-wide shot that follows the action: REDBEARD, a big jolly man with a huge bushy red beard, a black tricorn hat with a feather and a red coat, with a cutlass; and FLINT, a quick young woman with braided dark hair, a blue bandana and a white shirt, with a slim rapier. The shot continues without a cut from the given first frame: the same characters, the same clothes, the same place, the same light. They sheathe their swords and shake hands firmly, then stand side by side at the ship's rail holding the two map halves and look out at the open sea. They turn to each other, puzzled, shrug, and both stare at the horizon. The dialogue audio is provided, two voices: the deep male voice is Redbeard and the female voice is Flint. Each line is spoken by that character with lips matching every word exactly; the other one's mouth stays closed while listening. In order: Redbeard says: \"Partners, then.\" Flint says: \"Partners. Shake on it.\" Redbeard says: \"To the treasure! Full sail ahead!\" Flint says: \"Aye aye, Captain! Which way?\" Redbeard says: \"What do you mean, which way? You have the island!\" Flint says: \"And you have the compass!\" Redbeard says: \"I thought you had the compass.\" Flint says: \"We are going to be out here a long time.\" Redbeard says: \"Aye.\" Bright cinematic adventure, sound of waves and wind in the sails, no music, no subtitles, no on-screen text.",
+     "bed": "Wide shot of the sunny wooden deck of a pirate ship at sea at golden hour, white sails billowing, ropes swaying, the deck empty. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: steady ocean waves against the hull, wind in the sails, creaking wood and ropes, distant seagulls.",
+     "bed_seed": 91001,
+     "image_from": "pir5"
+    }
+   ]
+  },
+  {
+   "id": "scene_chef_t4",
+   "about": "12-21: robot chef, 6 clips of 30.7 s chained end to start (case image_from + QB_SAVE_LAST=1), step setting t4. Built by tools/mk_cases.py.",
+   "turbo": {
+    "lora": "${QB_H3_ASSETS}/minimax_h3_fl2v_turbo_4step_v1.3_768p_bf16.safetensors",
+    "video_shift": 6.0,
+    "audio_shift": 3.0
+   },
+   "cases": [
+    {
+     "id": "chef1",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 5,
+     "seed": 82201,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/scene3/chef1_rows.pt",
+     "prompt": "A bright cheerful retro kitchen with pastel cabinets and morning sunlight. CHEF BOLT, a friendly round silver robot with big glowing blue eyes, a small speaker-grille mouth that lights up and moves when it talks, and a tall white chef's hat, stands at the stove. PIP, a tiny yellow helper robot the size of a toaster, with one round green eye, a little antenna and a small mouth light, stands on the kitchen counter beside the stove. Chef Bolt cooks and talks to the camera while Pip watches: it pours flour, cracks two eggs, whisks very fast, pours batter into a sizzling pan, then flips the pancake high into the air; the pancake sticks to the ceiling and both robots look up, puzzled. The speech audio is provided: Chef Bolt SPEAKS the provided audio to camera in a cheerful voice, its mouth light moving with every word; Pip stays silent and nobody else speaks. The words being spoken: \"Good morning, hungry humans! I am Chef Bolt, and today we are making the fluffiest pancakes in the galaxy. First, one cup of flour. Then two eggs. Crack, crack! Now we whisk, whisk, whisk at maximum robot speed! Into the pan it goes. Listen to that sizzle. And now, the famous Chef Bolt flip! Hmm. Where did it go? Oh. It is on the ceiling. That is, uh, a ceiling pancake. Very advanced.\" Fun comedy cooking show, kitchen sounds, sizzling pan, no music, no subtitles, no on-screen text.",
+     "bed": "A bright empty retro kitchen in the morning: a frying pan on the stove with pancake batter cooking, a mixing bowl and a whisk on the counter. Nobody is in the kitchen. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: batter and butter sizzling and bubbling in a hot pan the whole time, the low hum of a refrigerator, a kettle starting to simmer, soft clinks of kitchen tools.",
+     "bed_seed": 91003
+    },
+    {
+     "id": "chef2",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 5,
+     "seed": 82202,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/scene3/chef2_rows.pt",
+     "prompt": "A bright cheerful retro kitchen with pastel cabinets and morning sunlight. CHEF BOLT, a friendly round silver robot with big glowing blue eyes, a small speaker-grille mouth that lights up and moves when it talks, and a tall white chef's hat, stands at the stove. PIP, a tiny yellow helper robot the size of a toaster, with one round green eye, a little antenna and a small mouth light, stands on the kitchen counter beside the stove. The shot continues without a cut from the given first frame: the same characters, the same clothes, the same place, the same light. A golden pancake is stuck to the ceiling above them and a drop of syrup falls from it now and then. Pip points up at it with a tiny arm; Chef Bolt waves it off, grabs the mixing bowl and pours fresh batter into the sizzling pan with a big flourish; Pip ducks down behind the mixing bowl on the counter and peeks over the rim. The dialogue audio is provided, two voices: the cheerful male voice is Chef Bolt and the small bright female voice is Pip. Each line is spoken by that robot with its mouth light flashing on every word; the other robot stays quiet while listening. In order: Pip says: \"Chef Bolt, that is the third ceiling pancake this week.\" Chef Bolt says: \"Pip, a great chef never looks back. Or up.\" Pip says: \"The ceiling is dripping syrup.\" Chef Bolt says: \"That is called atmosphere. Pancake number two! More batter!\" Pip says: \"Maybe a smaller flip this time?\" Chef Bolt says: \"Small flips are for small robots. Watch and learn!\" Pip says: \"I am watching. From behind the bowl.\" Fun comedy cooking show, kitchen sounds, sizzling pan, no music, no subtitles, no on-screen text.",
+     "bed": "A bright empty retro kitchen in the morning: a frying pan on the stove with pancake batter cooking, a mixing bowl and a whisk on the counter. Nobody is in the kitchen. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: batter and butter sizzling and bubbling in a hot pan the whole time, the low hum of a refrigerator, a kettle starting to simmer, soft clinks of kitchen tools.",
+     "bed_seed": 91003,
+     "image_from": "chef1"
+    },
+    {
+     "id": "chef3",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 5,
+     "seed": 82203,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/scene3/chef3_rows.pt",
+     "prompt": "A bright cheerful retro kitchen with pastel cabinets and morning sunlight. CHEF BOLT, a friendly round silver robot with big glowing blue eyes, a small speaker-grille mouth that lights up and moves when it talks, and a tall white chef's hat, stands at the stove. PIP, a tiny yellow helper robot the size of a toaster, with one round green eye, a little antenna and a small mouth light, stands on the kitchen counter beside the stove. The shot continues without a cut from the given first frame: the same characters, the same clothes, the same place, the same light. Chef Bolt counts down and flips the pancake high out of the pan; it sails through the air and lands flat on top of Pip's head like a floppy hat. Pip stands still on the counter with the pancake on its head, eye blinking; Chef Bolt claps its metal hands in delight. The dialogue audio is provided, two voices: the cheerful male voice is Chef Bolt and the small bright female voice is Pip. Each line is spoken by that robot with its mouth light flashing on every word; the other robot stays quiet while listening. In order: Chef Bolt says: \"Three, two, one, flip!\" Pip says: \"Where did that one go?\" Chef Bolt says: \"I calculate, it is right behind you.\" Pip says: \"It is on my head, Chef.\" Chef Bolt says: \"Excellent! Pip, you are now a plate. A walking plate!\" Pip says: \"I did not sign up to be a plate.\" Chef Bolt says: \"Nobody signs up for greatness, Pip. It lands on you.\" Fun comedy cooking show, kitchen sounds, sizzling pan, no music, no subtitles, no on-screen text.",
+     "bed": "A bright empty retro kitchen in the morning: a frying pan on the stove with pancake batter cooking, a mixing bowl and a whisk on the counter. Nobody is in the kitchen. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: batter and butter sizzling and bubbling in a hot pan the whole time, the low hum of a refrigerator, a kettle starting to simmer, soft clinks of kitchen tools.",
+     "bed_seed": 91003,
+     "image_from": "chef2"
+    },
+    {
+     "id": "chef4",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 5,
+     "seed": 82204,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/scene3/chef4_rows.pt",
+     "prompt": "A bright cheerful retro kitchen with pastel cabinets and morning sunlight. CHEF BOLT, a friendly round silver robot with big glowing blue eyes, a small speaker-grille mouth that lights up and moves when it talks, and a tall white chef's hat, stands at the stove. PIP, a tiny yellow helper robot the size of a toaster, with one round green eye, a little antenna and a small mouth light, stands on the kitchen counter beside the stove. The shot continues without a cut from the given first frame: the same characters, the same clothes, the same place, the same light. Chef Bolt's whisk hand spins into a blur over the mixing bowl and batter sprays everywhere: splats land on the pastel cabinets, on the window and on Pip, who stands on the counter dripping with batter, the pancake still on its head. Chef Bolt keeps whisking proudly. The dialogue audio is provided, two voices: the cheerful male voice is Chef Bolt and the small bright female voice is Pip. Each line is spoken by that robot with its mouth light flashing on every word; the other robot stays quiet while listening. In order: Chef Bolt says: \"Time to speed things up. Activating turbo whisk!\" Pip says: \"Please do not activate turbo whisk.\" Chef Bolt says: \"Too late! Whisk, whisk, whisk!\" Pip says: \"Chef, the batter is on the walls. And the window. And me.\" Chef Bolt says: \"Every great kitchen needs a little decoration.\" Pip says: \"I am going to need a bath.\" Chef Bolt says: \"You are a toaster, Pip. No baths.\" Fun comedy cooking show, kitchen sounds, sizzling pan, no music, no subtitles, no on-screen text.",
+     "bed": "A bright empty retro kitchen in the morning: a frying pan on the stove with pancake batter cooking, a mixing bowl and a whisk on the counter. Nobody is in the kitchen. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: batter and butter sizzling and bubbling in a hot pan the whole time, the low hum of a refrigerator, a kettle starting to simmer, soft clinks of kitchen tools.",
+     "bed_seed": 91003,
+     "image_from": "chef3"
+    },
+    {
+     "id": "chef5",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 5,
+     "seed": 82205,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/scene3/chef5_rows.pt",
+     "prompt": "A bright cheerful retro kitchen with pastel cabinets and morning sunlight. CHEF BOLT, a friendly round silver robot with big glowing blue eyes, a small speaker-grille mouth that lights up and moves when it talks, and a tall white chef's hat, stands at the stove. PIP, a tiny yellow helper robot the size of a toaster, with one round green eye, a little antenna and a small mouth light, stands on the kitchen counter beside the stove. The shot continues without a cut from the given first frame: the same characters, the same clothes, the same place, the same light. The kitchen is splattered with batter. Pip tugs at Chef Bolt's arm and mimes a tiny gentle flip with both arms; Chef Bolt nods, holds the pan carefully and gives it one small slow flip: the pancake turns once in the air and lands neatly back in the pan. Pip jumps up and down with joy; Chef Bolt proudly polishes its chest. The dialogue audio is provided, two voices: the cheerful male voice is Chef Bolt and the small bright female voice is Pip. Each line is spoken by that robot with its mouth light flashing on every word; the other robot stays quiet while listening. In order: Pip says: \"Chef, may I suggest something?\" Chef Bolt says: \"A suggestion? From my assistant? Go on.\" Pip says: \"Flip it gently. Like you are tucking it into bed.\" Chef Bolt says: \"Gently. Like bed. Very well.\" Pip says: \"It landed! It landed in the pan!\" Chef Bolt says: \"Of course it did. I am a professional.\" Pip says: \"That was my idea!\" Chef Bolt says: \"And I flipped it. That is called teamwork.\" Fun comedy cooking show, kitchen sounds, sizzling pan, no music, no subtitles, no on-screen text.",
+     "bed": "A bright empty retro kitchen in the morning: a frying pan on the stove with pancake batter cooking, a mixing bowl and a whisk on the counter. Nobody is in the kitchen. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: batter and butter sizzling and bubbling in a hot pan the whole time, the low hum of a refrigerator, a kettle starting to simmer, soft clinks of kitchen tools.",
+     "bed_seed": 91003,
+     "image_from": "chef4"
+    },
+    {
+     "id": "chef6",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 5,
+     "seed": 82206,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/scene3/chef6_rows.pt",
+     "prompt": "A bright cheerful retro kitchen with pastel cabinets and morning sunlight. CHEF BOLT, a friendly round silver robot with big glowing blue eyes, a small speaker-grille mouth that lights up and moves when it talks, and a tall white chef's hat, stands at the stove. PIP, a tiny yellow helper robot the size of a toaster, with one round green eye, a little antenna and a small mouth light, stands on the kitchen counter beside the stove. The shot continues without a cut from the given first frame: the same characters, the same clothes, the same place, the same light. Chef Bolt slides one perfect golden pancake onto a white plate and holds it up to the camera; Pip drops a square of butter on top. Chef Bolt waves goodbye to the camera; then the old pancake peels off the ceiling and lands with a splat on Chef Bolt's white chef's hat. Chef Bolt freezes and slowly looks up; Pip covers its eye with one arm. The dialogue audio is provided, two voices: the cheerful male voice is Chef Bolt and the small bright female voice is Pip. Each line is spoken by that robot with its mouth light flashing on every word; the other robot stays quiet while listening. In order: Chef Bolt says: \"Behold, hungry humans. One perfect golden pancake.\" Pip says: \"It only took nine tries.\" Chef Bolt says: \"Do not tell them that. Add the butter, Pip.\" Pip says: \"Butter, coming up!\" Chef Bolt says: \"And that is our show. Remember, cook with courage!\" Pip says: \"And look up before you sit down.\" Chef Bolt says: \"Why would they look up? Oh.\" Pip says: \"Ceiling pancake, Chef.\" Chef Bolt says: \"Very advanced.\" Fun comedy cooking show, kitchen sounds, sizzling pan, no music, no subtitles, no on-screen text.",
+     "bed": "A bright empty retro kitchen in the morning: a frying pan on the stove with pancake batter cooking, a mixing bowl and a whisk on the counter. Nobody is in the kitchen. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: batter and butter sizzling and bubbling in a hot pan the whole time, the low hum of a refrigerator, a kettle starting to simmer, soft clinks of kitchen tools.",
+     "bed_seed": 91003,
+     "image_from": "chef5"
+    }
+   ]
+  },
+  {
+   "id": "scene_chef_t8",
+   "about": "12-21: robot chef, 6 clips of 30.7 s chained end to start (case image_from + QB_SAVE_LAST=1), step setting t8. Built by tools/mk_cases.py.",
+   "turbo": {
+    "lora": "${QB_H3_ASSETS}/minimax_h3_fl2v_turbo_8step_v1.0_768p_bf16.safetensors",
+    "video_shift": 6.0,
+    "audio_shift": 3.0
+   },
+   "cases": [
+    {
+     "id": "chef1",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 9,
+     "seed": 82201,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/scene3/chef1_rows.pt",
+     "prompt": "A bright cheerful retro kitchen with pastel cabinets and morning sunlight. CHEF BOLT, a friendly round silver robot with big glowing blue eyes, a small speaker-grille mouth that lights up and moves when it talks, and a tall white chef's hat, stands at the stove. PIP, a tiny yellow helper robot the size of a toaster, with one round green eye, a little antenna and a small mouth light, stands on the kitchen counter beside the stove. Chef Bolt cooks and talks to the camera while Pip watches: it pours flour, cracks two eggs, whisks very fast, pours batter into a sizzling pan, then flips the pancake high into the air; the pancake sticks to the ceiling and both robots look up, puzzled. The speech audio is provided: Chef Bolt SPEAKS the provided audio to camera in a cheerful voice, its mouth light moving with every word; Pip stays silent and nobody else speaks. The words being spoken: \"Good morning, hungry humans! I am Chef Bolt, and today we are making the fluffiest pancakes in the galaxy. First, one cup of flour. Then two eggs. Crack, crack! Now we whisk, whisk, whisk at maximum robot speed! Into the pan it goes. Listen to that sizzle. And now, the famous Chef Bolt flip! Hmm. Where did it go? Oh. It is on the ceiling. That is, uh, a ceiling pancake. Very advanced.\" Fun comedy cooking show, kitchen sounds, sizzling pan, no music, no subtitles, no on-screen text.",
+     "bed": "A bright empty retro kitchen in the morning: a frying pan on the stove with pancake batter cooking, a mixing bowl and a whisk on the counter. Nobody is in the kitchen. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: batter and butter sizzling and bubbling in a hot pan the whole time, the low hum of a refrigerator, a kettle starting to simmer, soft clinks of kitchen tools.",
+     "bed_seed": 91003
+    },
+    {
+     "id": "chef2",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 9,
+     "seed": 82202,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/scene3/chef2_rows.pt",
+     "prompt": "A bright cheerful retro kitchen with pastel cabinets and morning sunlight. CHEF BOLT, a friendly round silver robot with big glowing blue eyes, a small speaker-grille mouth that lights up and moves when it talks, and a tall white chef's hat, stands at the stove. PIP, a tiny yellow helper robot the size of a toaster, with one round green eye, a little antenna and a small mouth light, stands on the kitchen counter beside the stove. The shot continues without a cut from the given first frame: the same characters, the same clothes, the same place, the same light. A golden pancake is stuck to the ceiling above them and a drop of syrup falls from it now and then. Pip points up at it with a tiny arm; Chef Bolt waves it off, grabs the mixing bowl and pours fresh batter into the sizzling pan with a big flourish; Pip ducks down behind the mixing bowl on the counter and peeks over the rim. The dialogue audio is provided, two voices: the cheerful male voice is Chef Bolt and the small bright female voice is Pip. Each line is spoken by that robot with its mouth light flashing on every word; the other robot stays quiet while listening. In order: Pip says: \"Chef Bolt, that is the third ceiling pancake this week.\" Chef Bolt says: \"Pip, a great chef never looks back. Or up.\" Pip says: \"The ceiling is dripping syrup.\" Chef Bolt says: \"That is called atmosphere. Pancake number two! More batter!\" Pip says: \"Maybe a smaller flip this time?\" Chef Bolt says: \"Small flips are for small robots. Watch and learn!\" Pip says: \"I am watching. From behind the bowl.\" Fun comedy cooking show, kitchen sounds, sizzling pan, no music, no subtitles, no on-screen text.",
+     "bed": "A bright empty retro kitchen in the morning: a frying pan on the stove with pancake batter cooking, a mixing bowl and a whisk on the counter. Nobody is in the kitchen. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: batter and butter sizzling and bubbling in a hot pan the whole time, the low hum of a refrigerator, a kettle starting to simmer, soft clinks of kitchen tools.",
+     "bed_seed": 91003,
+     "image_from": "chef1"
+    },
+    {
+     "id": "chef3",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 9,
+     "seed": 82203,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/scene3/chef3_rows.pt",
+     "prompt": "A bright cheerful retro kitchen with pastel cabinets and morning sunlight. CHEF BOLT, a friendly round silver robot with big glowing blue eyes, a small speaker-grille mouth that lights up and moves when it talks, and a tall white chef's hat, stands at the stove. PIP, a tiny yellow helper robot the size of a toaster, with one round green eye, a little antenna and a small mouth light, stands on the kitchen counter beside the stove. The shot continues without a cut from the given first frame: the same characters, the same clothes, the same place, the same light. Chef Bolt counts down and flips the pancake high out of the pan; it sails through the air and lands flat on top of Pip's head like a floppy hat. Pip stands still on the counter with the pancake on its head, eye blinking; Chef Bolt claps its metal hands in delight. The dialogue audio is provided, two voices: the cheerful male voice is Chef Bolt and the small bright female voice is Pip. Each line is spoken by that robot with its mouth light flashing on every word; the other robot stays quiet while listening. In order: Chef Bolt says: \"Three, two, one, flip!\" Pip says: \"Where did that one go?\" Chef Bolt says: \"I calculate, it is right behind you.\" Pip says: \"It is on my head, Chef.\" Chef Bolt says: \"Excellent! Pip, you are now a plate. A walking plate!\" Pip says: \"I did not sign up to be a plate.\" Chef Bolt says: \"Nobody signs up for greatness, Pip. It lands on you.\" Fun comedy cooking show, kitchen sounds, sizzling pan, no music, no subtitles, no on-screen text.",
+     "bed": "A bright empty retro kitchen in the morning: a frying pan on the stove with pancake batter cooking, a mixing bowl and a whisk on the counter. Nobody is in the kitchen. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: batter and butter sizzling and bubbling in a hot pan the whole time, the low hum of a refrigerator, a kettle starting to simmer, soft clinks of kitchen tools.",
+     "bed_seed": 91003,
+     "image_from": "chef2"
+    },
+    {
+     "id": "chef4",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 9,
+     "seed": 82204,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/scene3/chef4_rows.pt",
+     "prompt": "A bright cheerful retro kitchen with pastel cabinets and morning sunlight. CHEF BOLT, a friendly round silver robot with big glowing blue eyes, a small speaker-grille mouth that lights up and moves when it talks, and a tall white chef's hat, stands at the stove. PIP, a tiny yellow helper robot the size of a toaster, with one round green eye, a little antenna and a small mouth light, stands on the kitchen counter beside the stove. The shot continues without a cut from the given first frame: the same characters, the same clothes, the same place, the same light. Chef Bolt's whisk hand spins into a blur over the mixing bowl and batter sprays everywhere: splats land on the pastel cabinets, on the window and on Pip, who stands on the counter dripping with batter, the pancake still on its head. Chef Bolt keeps whisking proudly. The dialogue audio is provided, two voices: the cheerful male voice is Chef Bolt and the small bright female voice is Pip. Each line is spoken by that robot with its mouth light flashing on every word; the other robot stays quiet while listening. In order: Chef Bolt says: \"Time to speed things up. Activating turbo whisk!\" Pip says: \"Please do not activate turbo whisk.\" Chef Bolt says: \"Too late! Whisk, whisk, whisk!\" Pip says: \"Chef, the batter is on the walls. And the window. And me.\" Chef Bolt says: \"Every great kitchen needs a little decoration.\" Pip says: \"I am going to need a bath.\" Chef Bolt says: \"You are a toaster, Pip. No baths.\" Fun comedy cooking show, kitchen sounds, sizzling pan, no music, no subtitles, no on-screen text.",
+     "bed": "A bright empty retro kitchen in the morning: a frying pan on the stove with pancake batter cooking, a mixing bowl and a whisk on the counter. Nobody is in the kitchen. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: batter and butter sizzling and bubbling in a hot pan the whole time, the low hum of a refrigerator, a kettle starting to simmer, soft clinks of kitchen tools.",
+     "bed_seed": 91003,
+     "image_from": "chef3"
+    },
+    {
+     "id": "chef5",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 9,
+     "seed": 82205,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/scene3/chef5_rows.pt",
+     "prompt": "A bright cheerful retro kitchen with pastel cabinets and morning sunlight. CHEF BOLT, a friendly round silver robot with big glowing blue eyes, a small speaker-grille mouth that lights up and moves when it talks, and a tall white chef's hat, stands at the stove. PIP, a tiny yellow helper robot the size of a toaster, with one round green eye, a little antenna and a small mouth light, stands on the kitchen counter beside the stove. The shot continues without a cut from the given first frame: the same characters, the same clothes, the same place, the same light. The kitchen is splattered with batter. Pip tugs at Chef Bolt's arm and mimes a tiny gentle flip with both arms; Chef Bolt nods, holds the pan carefully and gives it one small slow flip: the pancake turns once in the air and lands neatly back in the pan. Pip jumps up and down with joy; Chef Bolt proudly polishes its chest. The dialogue audio is provided, two voices: the cheerful male voice is Chef Bolt and the small bright female voice is Pip. Each line is spoken by that robot with its mouth light flashing on every word; the other robot stays quiet while listening. In order: Pip says: \"Chef, may I suggest something?\" Chef Bolt says: \"A suggestion? From my assistant? Go on.\" Pip says: \"Flip it gently. Like you are tucking it into bed.\" Chef Bolt says: \"Gently. Like bed. Very well.\" Pip says: \"It landed! It landed in the pan!\" Chef Bolt says: \"Of course it did. I am a professional.\" Pip says: \"That was my idea!\" Chef Bolt says: \"And I flipped it. That is called teamwork.\" Fun comedy cooking show, kitchen sounds, sizzling pan, no music, no subtitles, no on-screen text.",
+     "bed": "A bright empty retro kitchen in the morning: a frying pan on the stove with pancake batter cooking, a mixing bowl and a whisk on the counter. Nobody is in the kitchen. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: batter and butter sizzling and bubbling in a hot pan the whole time, the low hum of a refrigerator, a kettle starting to simmer, soft clinks of kitchen tools.",
+     "bed_seed": 91003,
+     "image_from": "chef4"
+    },
+    {
+     "id": "chef6",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 9,
+     "seed": 82206,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/scene3/chef6_rows.pt",
+     "prompt": "A bright cheerful retro kitchen with pastel cabinets and morning sunlight. CHEF BOLT, a friendly round silver robot with big glowing blue eyes, a small speaker-grille mouth that lights up and moves when it talks, and a tall white chef's hat, stands at the stove. PIP, a tiny yellow helper robot the size of a toaster, with one round green eye, a little antenna and a small mouth light, stands on the kitchen counter beside the stove. The shot continues without a cut from the given first frame: the same characters, the same clothes, the same place, the same light. Chef Bolt slides one perfect golden pancake onto a white plate and holds it up to the camera; Pip drops a square of butter on top. Chef Bolt waves goodbye to the camera; then the old pancake peels off the ceiling and lands with a splat on Chef Bolt's white chef's hat. Chef Bolt freezes and slowly looks up; Pip covers its eye with one arm. The dialogue audio is provided, two voices: the cheerful male voice is Chef Bolt and the small bright female voice is Pip. Each line is spoken by that robot with its mouth light flashing on every word; the other robot stays quiet while listening. In order: Chef Bolt says: \"Behold, hungry humans. One perfect golden pancake.\" Pip says: \"It only took nine tries.\" Chef Bolt says: \"Do not tell them that. Add the butter, Pip.\" Pip says: \"Butter, coming up!\" Chef Bolt says: \"And that is our show. Remember, cook with courage!\" Pip says: \"And look up before you sit down.\" Chef Bolt says: \"Why would they look up? Oh.\" Pip says: \"Ceiling pancake, Chef.\" Chef Bolt says: \"Very advanced.\" Fun comedy cooking show, kitchen sounds, sizzling pan, no music, no subtitles, no on-screen text.",
+     "bed": "A bright empty retro kitchen in the morning: a frying pan on the stove with pancake batter cooking, a mixing bowl and a whisk on the counter. Nobody is in the kitchen. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: batter and butter sizzling and bubbling in a hot pan the whole time, the low hum of a refrigerator, a kettle starting to simmer, soft clinks of kitchen tools.",
+     "bed_seed": 91003,
+     "image_from": "chef5"
+    }
+   ]
+  },
+  {
+   "id": "scene_chef_full",
+   "about": "12-21: robot chef, 6 clips of 30.7 s chained end to start (case image_from + QB_SAVE_LAST=1), step setting full. Built by tools/mk_cases.py.",
+   "turbo": null,
+   "cases": [
+    {
+     "id": "chef1",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 50,
+     "seed": 82201,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/scene3/chef1_rows.pt",
+     "prompt": "A bright cheerful retro kitchen with pastel cabinets and morning sunlight. CHEF BOLT, a friendly round silver robot with big glowing blue eyes, a small speaker-grille mouth that lights up and moves when it talks, and a tall white chef's hat, stands at the stove. PIP, a tiny yellow helper robot the size of a toaster, with one round green eye, a little antenna and a small mouth light, stands on the kitchen counter beside the stove. Chef Bolt cooks and talks to the camera while Pip watches: it pours flour, cracks two eggs, whisks very fast, pours batter into a sizzling pan, then flips the pancake high into the air; the pancake sticks to the ceiling and both robots look up, puzzled. The speech audio is provided: Chef Bolt SPEAKS the provided audio to camera in a cheerful voice, its mouth light moving with every word; Pip stays silent and nobody else speaks. The words being spoken: \"Good morning, hungry humans! I am Chef Bolt, and today we are making the fluffiest pancakes in the galaxy. First, one cup of flour. Then two eggs. Crack, crack! Now we whisk, whisk, whisk at maximum robot speed! Into the pan it goes. Listen to that sizzle. And now, the famous Chef Bolt flip! Hmm. Where did it go? Oh. It is on the ceiling. That is, uh, a ceiling pancake. Very advanced.\" Fun comedy cooking show, kitchen sounds, sizzling pan, no music, no subtitles, no on-screen text.",
+     "bed": "A bright empty retro kitchen in the morning: a frying pan on the stove with pancake batter cooking, a mixing bowl and a whisk on the counter. Nobody is in the kitchen. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: batter and butter sizzling and bubbling in a hot pan the whole time, the low hum of a refrigerator, a kettle starting to simmer, soft clinks of kitchen tools.",
+     "bed_seed": 91003
+    },
+    {
+     "id": "chef2",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 50,
+     "seed": 82202,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/scene3/chef2_rows.pt",
+     "prompt": "A bright cheerful retro kitchen with pastel cabinets and morning sunlight. CHEF BOLT, a friendly round silver robot with big glowing blue eyes, a small speaker-grille mouth that lights up and moves when it talks, and a tall white chef's hat, stands at the stove. PIP, a tiny yellow helper robot the size of a toaster, with one round green eye, a little antenna and a small mouth light, stands on the kitchen counter beside the stove. The shot continues without a cut from the given first frame: the same characters, the same clothes, the same place, the same light. A golden pancake is stuck to the ceiling above them and a drop of syrup falls from it now and then. Pip points up at it with a tiny arm; Chef Bolt waves it off, grabs the mixing bowl and pours fresh batter into the sizzling pan with a big flourish; Pip ducks down behind the mixing bowl on the counter and peeks over the rim. The dialogue audio is provided, two voices: the cheerful male voice is Chef Bolt and the small bright female voice is Pip. Each line is spoken by that robot with its mouth light flashing on every word; the other robot stays quiet while listening. In order: Pip says: \"Chef Bolt, that is the third ceiling pancake this week.\" Chef Bolt says: \"Pip, a great chef never looks back. Or up.\" Pip says: \"The ceiling is dripping syrup.\" Chef Bolt says: \"That is called atmosphere. Pancake number two! More batter!\" Pip says: \"Maybe a smaller flip this time?\" Chef Bolt says: \"Small flips are for small robots. Watch and learn!\" Pip says: \"I am watching. From behind the bowl.\" Fun comedy cooking show, kitchen sounds, sizzling pan, no music, no subtitles, no on-screen text.",
+     "bed": "A bright empty retro kitchen in the morning: a frying pan on the stove with pancake batter cooking, a mixing bowl and a whisk on the counter. Nobody is in the kitchen. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: batter and butter sizzling and bubbling in a hot pan the whole time, the low hum of a refrigerator, a kettle starting to simmer, soft clinks of kitchen tools.",
+     "bed_seed": 91003,
+     "image_from": "chef1"
+    },
+    {
+     "id": "chef3",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 50,
+     "seed": 82203,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/scene3/chef3_rows.pt",
+     "prompt": "A bright cheerful retro kitchen with pastel cabinets and morning sunlight. CHEF BOLT, a friendly round silver robot with big glowing blue eyes, a small speaker-grille mouth that lights up and moves when it talks, and a tall white chef's hat, stands at the stove. PIP, a tiny yellow helper robot the size of a toaster, with one round green eye, a little antenna and a small mouth light, stands on the kitchen counter beside the stove. The shot continues without a cut from the given first frame: the same characters, the same clothes, the same place, the same light. Chef Bolt counts down and flips the pancake high out of the pan; it sails through the air and lands flat on top of Pip's head like a floppy hat. Pip stands still on the counter with the pancake on its head, eye blinking; Chef Bolt claps its metal hands in delight. The dialogue audio is provided, two voices: the cheerful male voice is Chef Bolt and the small bright female voice is Pip. Each line is spoken by that robot with its mouth light flashing on every word; the other robot stays quiet while listening. In order: Chef Bolt says: \"Three, two, one, flip!\" Pip says: \"Where did that one go?\" Chef Bolt says: \"I calculate, it is right behind you.\" Pip says: \"It is on my head, Chef.\" Chef Bolt says: \"Excellent! Pip, you are now a plate. A walking plate!\" Pip says: \"I did not sign up to be a plate.\" Chef Bolt says: \"Nobody signs up for greatness, Pip. It lands on you.\" Fun comedy cooking show, kitchen sounds, sizzling pan, no music, no subtitles, no on-screen text.",
+     "bed": "A bright empty retro kitchen in the morning: a frying pan on the stove with pancake batter cooking, a mixing bowl and a whisk on the counter. Nobody is in the kitchen. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: batter and butter sizzling and bubbling in a hot pan the whole time, the low hum of a refrigerator, a kettle starting to simmer, soft clinks of kitchen tools.",
+     "bed_seed": 91003,
+     "image_from": "chef2"
+    },
+    {
+     "id": "chef4",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 50,
+     "seed": 82204,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/scene3/chef4_rows.pt",
+     "prompt": "A bright cheerful retro kitchen with pastel cabinets and morning sunlight. CHEF BOLT, a friendly round silver robot with big glowing blue eyes, a small speaker-grille mouth that lights up and moves when it talks, and a tall white chef's hat, stands at the stove. PIP, a tiny yellow helper robot the size of a toaster, with one round green eye, a little antenna and a small mouth light, stands on the kitchen counter beside the stove. The shot continues without a cut from the given first frame: the same characters, the same clothes, the same place, the same light. Chef Bolt's whisk hand spins into a blur over the mixing bowl and batter sprays everywhere: splats land on the pastel cabinets, on the window and on Pip, who stands on the counter dripping with batter, the pancake still on its head. Chef Bolt keeps whisking proudly. The dialogue audio is provided, two voices: the cheerful male voice is Chef Bolt and the small bright female voice is Pip. Each line is spoken by that robot with its mouth light flashing on every word; the other robot stays quiet while listening. In order: Chef Bolt says: \"Time to speed things up. Activating turbo whisk!\" Pip says: \"Please do not activate turbo whisk.\" Chef Bolt says: \"Too late! Whisk, whisk, whisk!\" Pip says: \"Chef, the batter is on the walls. And the window. And me.\" Chef Bolt says: \"Every great kitchen needs a little decoration.\" Pip says: \"I am going to need a bath.\" Chef Bolt says: \"You are a toaster, Pip. No baths.\" Fun comedy cooking show, kitchen sounds, sizzling pan, no music, no subtitles, no on-screen text.",
+     "bed": "A bright empty retro kitchen in the morning: a frying pan on the stove with pancake batter cooking, a mixing bowl and a whisk on the counter. Nobody is in the kitchen. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: batter and butter sizzling and bubbling in a hot pan the whole time, the low hum of a refrigerator, a kettle starting to simmer, soft clinks of kitchen tools.",
+     "bed_seed": 91003,
+     "image_from": "chef3"
+    },
+    {
+     "id": "chef5",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 50,
+     "seed": 82205,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/scene3/chef5_rows.pt",
+     "prompt": "A bright cheerful retro kitchen with pastel cabinets and morning sunlight. CHEF BOLT, a friendly round silver robot with big glowing blue eyes, a small speaker-grille mouth that lights up and moves when it talks, and a tall white chef's hat, stands at the stove. PIP, a tiny yellow helper robot the size of a toaster, with one round green eye, a little antenna and a small mouth light, stands on the kitchen counter beside the stove. The shot continues without a cut from the given first frame: the same characters, the same clothes, the same place, the same light. The kitchen is splattered with batter. Pip tugs at Chef Bolt's arm and mimes a tiny gentle flip with both arms; Chef Bolt nods, holds the pan carefully and gives it one small slow flip: the pancake turns once in the air and lands neatly back in the pan. Pip jumps up and down with joy; Chef Bolt proudly polishes its chest. The dialogue audio is provided, two voices: the cheerful male voice is Chef Bolt and the small bright female voice is Pip. Each line is spoken by that robot with its mouth light flashing on every word; the other robot stays quiet while listening. In order: Pip says: \"Chef, may I suggest something?\" Chef Bolt says: \"A suggestion? From my assistant? Go on.\" Pip says: \"Flip it gently. Like you are tucking it into bed.\" Chef Bolt says: \"Gently. Like bed. Very well.\" Pip says: \"It landed! It landed in the pan!\" Chef Bolt says: \"Of course it did. I am a professional.\" Pip says: \"That was my idea!\" Chef Bolt says: \"And I flipped it. That is called teamwork.\" Fun comedy cooking show, kitchen sounds, sizzling pan, no music, no subtitles, no on-screen text.",
+     "bed": "A bright empty retro kitchen in the morning: a frying pan on the stove with pancake batter cooking, a mixing bowl and a whisk on the counter. Nobody is in the kitchen. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: batter and butter sizzling and bubbling in a hot pan the whole time, the low hum of a refrigerator, a kettle starting to simmer, soft clinks of kitchen tools.",
+     "bed_seed": 91003,
+     "image_from": "chef4"
+    },
+    {
+     "id": "chef6",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 50,
+     "seed": 82206,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/scene3/chef6_rows.pt",
+     "prompt": "A bright cheerful retro kitchen with pastel cabinets and morning sunlight. CHEF BOLT, a friendly round silver robot with big glowing blue eyes, a small speaker-grille mouth that lights up and moves when it talks, and a tall white chef's hat, stands at the stove. PIP, a tiny yellow helper robot the size of a toaster, with one round green eye, a little antenna and a small mouth light, stands on the kitchen counter beside the stove. The shot continues without a cut from the given first frame: the same characters, the same clothes, the same place, the same light. Chef Bolt slides one perfect golden pancake onto a white plate and holds it up to the camera; Pip drops a square of butter on top. Chef Bolt waves goodbye to the camera; then the old pancake peels off the ceiling and lands with a splat on Chef Bolt's white chef's hat. Chef Bolt freezes and slowly looks up; Pip covers its eye with one arm. The dialogue audio is provided, two voices: the cheerful male voice is Chef Bolt and the small bright female voice is Pip. Each line is spoken by that robot with its mouth light flashing on every word; the other robot stays quiet while listening. In order: Chef Bolt says: \"Behold, hungry humans. One perfect golden pancake.\" Pip says: \"It only took nine tries.\" Chef Bolt says: \"Do not tell them that. Add the butter, Pip.\" Pip says: \"Butter, coming up!\" Chef Bolt says: \"And that is our show. Remember, cook with courage!\" Pip says: \"And look up before you sit down.\" Chef Bolt says: \"Why would they look up? Oh.\" Pip says: \"Ceiling pancake, Chef.\" Chef Bolt says: \"Very advanced.\" Fun comedy cooking show, kitchen sounds, sizzling pan, no music, no subtitles, no on-screen text.",
+     "bed": "A bright empty retro kitchen in the morning: a frying pan on the stove with pancake batter cooking, a mixing bowl and a whisk on the counter. Nobody is in the kitchen. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: batter and butter sizzling and bubbling in a hot pan the whole time, the low hum of a refrigerator, a kettle starting to simmer, soft clinks of kitchen tools.",
+     "bed_seed": 91003,
+     "image_from": "chef5"
+    }
+   ]
+  },
+  {
+   "id": "c8seeds",
+   "about": "12-22 test 1 round 2: the two 2-character scenes (pirates, rooftop) on 3 new starting noises each, 8-step adapter: does a short step list double up a character more often than the full 8 steps?",
+   "turbo": {
+    "lora": "${QB_H3_ASSETS}/minimax_h3_fl2v_turbo_8step_v1.0_768p_bf16.safetensors",
+    "video_shift": 6.0,
+    "audio_shift": 3.0
+   },
+   "cases": [
+    {
+     "id": "sd1-pirates",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 9,
+     "seed": 81012,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/fun30/pirates_rows.pt",
+     "prompt": "A fun swashbuckling sword fight on the sunny wooden deck of a pirate ship at golden hour, billowing white sails, ropes and barrels, sparkling blue ocean behind. Two pirate captains, both faces clearly visible in a medium-wide shot that follows the action: REDBEARD, a big jolly man with a huge bushy red beard, a black tricorn hat with a feather and a red coat, swinging a cutlass; and FLINT, a quick young woman with braided dark hair, a blue bandana and a white shirt, with a slim rapier and a rolled-up treasure map tucked in her belt. Between lines they duel playfully: clanging blades, parries, ducking under swings, jumping onto a barrel, swinging on a rope. The dialogue audio is provided, two voices: the deep male voice is Redbeard and the female voice is Flint. Each line is spoken by that character with lips matching every word exactly; the other one's mouth stays closed while listening. In order: Redbeard says: \"Ahoy, Flint! That treasure map belongs to me!\" Flint says: \"Finders keepers, Redbeard. Come and take it!\" Redbeard says: \"En garde, you scurvy sea cucumber!\" Flint says: \"Sea cucumber? That's the best you've got?\" Redbeard says: \"I practiced my insults all week!\" Flint says: \"Should have practiced your sword work!\" Redbeard says: \"Ha! Missed me!\" Flint says: \"Did I? Check your hat.\" Redbeard says: \"My hat! You'll pay for that!\" Flint says: \"Put it on my tab, Captain!\" Bright cinematic adventure, sound of waves and clashing swords, no music, no subtitles, no on-screen text.",
+     "scene": "pirates"
+    },
+    {
+     "id": "sd1-rooftop",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 9,
+     "seed": 81016,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/fixed6/rooftop_rows.pt",
+     "prompt": "A gritty cinematic fight on a rain-soaked city rooftop at night, pink and blue neon signs glowing through heavy rain, puddles reflecting the light, steam rising from vents. Two fighters, both faces clearly visible in a medium-wide handheld shot that tracks the action: MARA, a lean woman in her thirties with short black hair, a thin scar on her left cheek and a worn brown leather jacket, gripping a short steel baton; and VEX, a tall broad man in his fifties with a short gray beard and a long black coat, holding a wooden fighting staff. Between lines they fight hard: fast swings, hard blocks, ducks and dodges, shoves, a spinning kick, staff and baton cracking together, rain spraying off them. The dialogue audio is provided, two voices: the deep male voice is Vex and the female voice is Mara. Each line is spoken by that character with lips matching every word exactly, breathing hard; the listener's mouth stays closed. In order: Vex says: \"You came alone. That was your first mistake.\" Mara says: \"I didn't come here to talk, Vex.\" Vex says: \"Still angry about the bridge?\" Mara says: \"You left eight of us on that bridge. Eight!\" Vex says: \"I left the ones who were already dead.\" Mara says: \"Then you won't mind joining them.\" They clash again and again; after the last line Mara charges and the fight goes on. Realistic faces and hands, heavy rain, no music, no subtitles, no on-screen text.",
+     "scene": "rooftop"
+    },
+    {
+     "id": "sd2-pirates",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 9,
+     "seed": 81013,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/fun30/pirates_rows.pt",
+     "prompt": "A fun swashbuckling sword fight on the sunny wooden deck of a pirate ship at golden hour, billowing white sails, ropes and barrels, sparkling blue ocean behind. Two pirate captains, both faces clearly visible in a medium-wide shot that follows the action: REDBEARD, a big jolly man with a huge bushy red beard, a black tricorn hat with a feather and a red coat, swinging a cutlass; and FLINT, a quick young woman with braided dark hair, a blue bandana and a white shirt, with a slim rapier and a rolled-up treasure map tucked in her belt. Between lines they duel playfully: clanging blades, parries, ducking under swings, jumping onto a barrel, swinging on a rope. The dialogue audio is provided, two voices: the deep male voice is Redbeard and the female voice is Flint. Each line is spoken by that character with lips matching every word exactly; the other one's mouth stays closed while listening. In order: Redbeard says: \"Ahoy, Flint! That treasure map belongs to me!\" Flint says: \"Finders keepers, Redbeard. Come and take it!\" Redbeard says: \"En garde, you scurvy sea cucumber!\" Flint says: \"Sea cucumber? That's the best you've got?\" Redbeard says: \"I practiced my insults all week!\" Flint says: \"Should have practiced your sword work!\" Redbeard says: \"Ha! Missed me!\" Flint says: \"Did I? Check your hat.\" Redbeard says: \"My hat! You'll pay for that!\" Flint says: \"Put it on my tab, Captain!\" Bright cinematic adventure, sound of waves and clashing swords, no music, no subtitles, no on-screen text.",
+     "scene": "pirates"
+    },
+    {
+     "id": "sd2-rooftop",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 9,
+     "seed": 81017,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/fixed6/rooftop_rows.pt",
+     "prompt": "A gritty cinematic fight on a rain-soaked city rooftop at night, pink and blue neon signs glowing through heavy rain, puddles reflecting the light, steam rising from vents. Two fighters, both faces clearly visible in a medium-wide handheld shot that tracks the action: MARA, a lean woman in her thirties with short black hair, a thin scar on her left cheek and a worn brown leather jacket, gripping a short steel baton; and VEX, a tall broad man in his fifties with a short gray beard and a long black coat, holding a wooden fighting staff. Between lines they fight hard: fast swings, hard blocks, ducks and dodges, shoves, a spinning kick, staff and baton cracking together, rain spraying off them. The dialogue audio is provided, two voices: the deep male voice is Vex and the female voice is Mara. Each line is spoken by that character with lips matching every word exactly, breathing hard; the listener's mouth stays closed. In order: Vex says: \"You came alone. That was your first mistake.\" Mara says: \"I didn't come here to talk, Vex.\" Vex says: \"Still angry about the bridge?\" Mara says: \"You left eight of us on that bridge. Eight!\" Vex says: \"I left the ones who were already dead.\" Mara says: \"Then you won't mind joining them.\" They clash again and again; after the last line Mara charges and the fight goes on. Realistic faces and hands, heavy rain, no music, no subtitles, no on-screen text.",
+     "scene": "rooftop"
+    },
+    {
+     "id": "sd3-pirates",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 9,
+     "seed": 81014,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/fun30/pirates_rows.pt",
+     "prompt": "A fun swashbuckling sword fight on the sunny wooden deck of a pirate ship at golden hour, billowing white sails, ropes and barrels, sparkling blue ocean behind. Two pirate captains, both faces clearly visible in a medium-wide shot that follows the action: REDBEARD, a big jolly man with a huge bushy red beard, a black tricorn hat with a feather and a red coat, swinging a cutlass; and FLINT, a quick young woman with braided dark hair, a blue bandana and a white shirt, with a slim rapier and a rolled-up treasure map tucked in her belt. Between lines they duel playfully: clanging blades, parries, ducking under swings, jumping onto a barrel, swinging on a rope. The dialogue audio is provided, two voices: the deep male voice is Redbeard and the female voice is Flint. Each line is spoken by that character with lips matching every word exactly; the other one's mouth stays closed while listening. In order: Redbeard says: \"Ahoy, Flint! That treasure map belongs to me!\" Flint says: \"Finders keepers, Redbeard. Come and take it!\" Redbeard says: \"En garde, you scurvy sea cucumber!\" Flint says: \"Sea cucumber? That's the best you've got?\" Redbeard says: \"I practiced my insults all week!\" Flint says: \"Should have practiced your sword work!\" Redbeard says: \"Ha! Missed me!\" Flint says: \"Did I? Check your hat.\" Redbeard says: \"My hat! You'll pay for that!\" Flint says: \"Put it on my tab, Captain!\" Bright cinematic adventure, sound of waves and clashing swords, no music, no subtitles, no on-screen text.",
+     "scene": "pirates"
+    },
+    {
+     "id": "sd3-rooftop",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 9,
+     "seed": 81018,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/fixed6/rooftop_rows.pt",
+     "prompt": "A gritty cinematic fight on a rain-soaked city rooftop at night, pink and blue neon signs glowing through heavy rain, puddles reflecting the light, steam rising from vents. Two fighters, both faces clearly visible in a medium-wide handheld shot that tracks the action: MARA, a lean woman in her thirties with short black hair, a thin scar on her left cheek and a worn brown leather jacket, gripping a short steel baton; and VEX, a tall broad man in his fifties with a short gray beard and a long black coat, holding a wooden fighting staff. Between lines they fight hard: fast swings, hard blocks, ducks and dodges, shoves, a spinning kick, staff and baton cracking together, rain spraying off them. The dialogue audio is provided, two voices: the deep male voice is Vex and the female voice is Mara. Each line is spoken by that character with lips matching every word exactly, breathing hard; the listener's mouth stays closed. In order: Vex says: \"You came alone. That was your first mistake.\" Mara says: \"I didn't come here to talk, Vex.\" Vex says: \"Still angry about the bridge?\" Mara says: \"You left eight of us on that bridge. Eight!\" Vex says: \"I left the ones who were already dead.\" Mara says: \"Then you won't mind joining them.\" They clash again and again; after the last line Mara charges and the fight goes on. Realistic faces and hands, heavy rain, no music, no subtitles, no on-screen text.",
+     "scene": "rooftop"
+    }
+   ]
+  }
+ ]
+}

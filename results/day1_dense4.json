@@ -1,0 +1,104 @@
+{
+  "group": "anchor",
+  "about": "12-18 background drift fix, speed first: 4-step 30.7 s 640x384 teddy (same seed/voice lock), neighbour-only window + anchor frames (QB_LOCAL_ANCHOR) vs full attention (QB_LOCAL_CHUNK=0).",
+  "weights": "~/.cache/huggingface/hub/models--MiniMaxAI--MiniMax-H3/snapshots/12253298adb81e36757eabebb81d2ba1c0cc70cc",
+  "placement": "4x1 ring, TP=4 axis 0, SP=1, 2 link(s), stages evicted (coresident=False), VAE out uint8",
+  "rows": [
+    {
+      "case": "w640-4step",
+      "repeat": 0,
+      "cold": true,
+      "request_seconds": 70.72519352400195,
+      "export_seconds": 1.3578992090006068,
+      "stages_seconds": {
+        "encode_prompt": 1.5684176099966862,
+        "_prepare_text_encoder": 0.0003295679998700507,
+        "_prepare_transformer": 3.301300169001479,
+        "_denoise": 54.286130985001364,
+        "_decode_video": 10.80583167900113,
+        "_prepare_audio_decoder": 0.13324202500007232,
+        "_decode_audio": 0.6094841089980036,
+        "other": 0.020457379003346432
+      },
+      "num_frames": 736,
+      "video_seconds": 30.666666666666668,
+      "width": 640,
+      "height": 384,
+      "scheduler_points": 5,
+      "forwards": 4,
+      "seed": 71004,
+      "prompt": "A small fluffy teddy bear sits on a wooden shelf in a cozy sunlit bedroom. The teddy bear comes alive, looks directly into the camera, smiles and now and then waves one paw. The speech audio is provided: the teddy bear SPEAKS the provided audio to camera in a friendly voice, lips matching every word and breath exactly; nobody else speaks. The words being spoken: \"Hi, I am Teddy! I live up here on this shelf, right by the window. Every morning the sun comes in and warms my fur, and I watch the whole room wake up. Sometimes a little bird lands on the window sill, and we have a nice long chat about the weather. At night I keep an eye on things, so nothing scary sneaks in. My favorite thing in the whole world is a really big hug. Do you have a teddy at home too? I bet they love you very much. So if you ever feel a little sad, come and find me. I will be right here, waiting for you, every single day. Okay? Bye for now!\" Natural synchronized mouth movement, soft realistic fur, gentle room ambience, no music, no subtitles, no on-screen text.",
+      "image": null,
+      "mp4": "w640-4step-0.mp4",
+      "started": 1797624839.3652303,
+      "finished": 1797624911.4483862,
+      "links": 2,
+      "audio_lock": {
+        "track": "${QB_H3_HOME}/lock/teddy30_rows.pt",
+        "rows": [
+          2454,
+          32
+        ]
+      },
+      "quant": {
+        "mode": "w8",
+        "linears": 150,
+        "layers": [
+          "to_qkv",
+          "ff1",
+          "ff2"
+        ],
+        "typecast_weights": 150
+      }
+    },
+    {
+      "case": "w640-4step",
+      "repeat": 1,
+      "cold": false,
+      "request_seconds": 71.58091320200037,
+      "export_seconds": 1.3355566969985375,
+      "stages_seconds": {
+        "encode_prompt": 0.09512714000084088,
+        "_prepare_text_encoder": 2.4729244080008357,
+        "_prepare_transformer": 3.2833829100018193,
+        "_denoise": 54.101395016001334,
+        "_decode_video": 11.028576111999428,
+        "_prepare_audio_decoder": 0.13169845399897895,
+        "_decode_audio": 0.40153140500115114,
+        "other": 0.06627775699598715
+      },
+      "num_frames": 736,
+      "video_seconds": 30.666666666666668,
+      "width": 640,
+      "height": 384,
+      "scheduler_points": 5,
+      "forwards": 4,
+      "seed": 71004,
+      "prompt": "A small fluffy teddy bear sits on a wooden shelf in a cozy sunlit bedroom. The teddy bear comes alive, looks directly into the camera, smiles and now and then waves one paw. The speech audio is provided: the teddy bear SPEAKS the provided audio to camera in a friendly voice, lips matching every word and breath exactly; nobody else speaks. The words being spoken: \"Hi, I am Teddy! I live up here on this shelf, right by the window. Every morning the sun comes in and warms my fur, and I watch the whole room wake up. Sometimes a little bird lands on the window sill, and we have a nice long chat about the weather. At night I keep an eye on things, so nothing scary sneaks in. My favorite thing in the whole world is a really big hug. Do you have a teddy at home too? I bet they love you very much. So if you ever feel a little sad, come and find me. I will be right here, waiting for you, every single day. Okay? Bye for now!\" Natural synchronized mouth movement, soft realistic fur, gentle room ambience, no music, no subtitles, no on-screen text.",
+      "image": null,
+      "mp4": "w640-4step-1.mp4",
+      "started": 1797624911.4488766,
+      "finished": 1797624984.3654172,
+      "links": 2,
+      "audio_lock": {
+        "track": "${QB_H3_HOME}/lock/teddy30_rows.pt",
+        "rows": [
+          2454,
+          32
+        ]
+      },
+      "quant": {
+        "mode": "w8",
+        "linears": 150,
+        "layers": [
+          "to_qkv",
+          "ff1",
+          "ff2"
+        ],
+        "typecast_weights": 150
+      }
+    }
+  ],
+  "errors": [],
+  "construct_seconds": 3.398340539999481
+}

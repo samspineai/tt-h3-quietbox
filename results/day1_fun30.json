@@ -1,0 +1,246 @@
+{
+  "group": "fun30",
+  "about": "12-18 fun 30 s scenes on the new DEFAULT: H3 Turbo 4-step v1.3, full attention on step 1 then +-31 window, 8-bit, 2 links, 640x384, Kokoro dialogue locked per scene.",
+  "weights": "~/.cache/huggingface/hub/models--MiniMaxAI--MiniMax-H3/snapshots/12253298adb81e36757eabebb81d2ba1c0cc70cc",
+  "placement": "4x1 ring, TP=4 axis 0, SP=1, 2 link(s), stages evicted (coresident=False), VAE out uint8",
+  "rows": [
+    {
+      "case": "fun-pirates",
+      "repeat": 0,
+      "cold": true,
+      "request_seconds": 65.77371040799699,
+      "export_seconds": 1.5231838549989334,
+      "stages_seconds": {
+        "encode_prompt": 3.8940721709986974,
+        "_prepare_text_encoder": 0.00034730799961835146,
+        "_prepare_transformer": 3.277326480998454,
+        "_denoise": 47.02339690900044,
+        "_decode_video": 10.818339970002853,
+        "_prepare_audio_decoder": 0.1321035960027075,
+        "_decode_audio": 0.6082474740032922,
+        "other": 0.01987649899092503
+      },
+      "num_frames": 736,
+      "video_seconds": 30.666666666666668,
+      "width": 640,
+      "height": 384,
+      "scheduler_points": 5,
+      "forwards": 4,
+      "seed": 81001,
+      "prompt": "A fun swashbuckling sword fight on the sunny wooden deck of a pirate ship at golden hour, billowing white sails, ropes and barrels, sparkling blue ocean behind. Two pirate captains, both faces clearly visible in a medium-wide shot that follows the action: REDBEARD, a big jolly man with a huge bushy red beard, a black tricorn hat with a feather and a red coat, swinging a cutlass; and FLINT, a quick young woman with braided dark hair, a blue bandana and a white shirt, with a slim rapier and a rolled-up treasure map tucked in her belt. Between lines they duel playfully: clanging blades, parries, ducking under swings, jumping onto a barrel, swinging on a rope. The dialogue audio is provided, two voices: the deep male voice is Redbeard and the female voice is Flint. Each line is spoken by that character with lips matching every word exactly; the other one's mouth stays closed while listening. In order: Redbeard says: \"Ahoy, Flint! That treasure map belongs to me!\" Flint says: \"Finders keepers, Redbeard. Come and take it!\" Redbeard says: \"En garde, you scurvy sea cucumber!\" Flint says: \"Sea cucumber? That's the best you've got?\" Redbeard says: \"I practiced my insults all week!\" Flint says: \"Should have practiced your sword work!\" Redbeard says: \"Ha! Missed me!\" Flint says: \"Did I? Check your hat.\" Redbeard says: \"My hat! You'll pay for that!\" Flint says: \"Put it on my tab, Captain!\" Bright cinematic adventure, sound of waves and clashing swords, no music, no subtitles, no on-screen text.",
+      "image": null,
+      "mp4": "fun-pirates-0.mp4",
+      "started": 1797626534.240927,
+      "finished": 1797626601.5378823,
+      "links": 2,
+      "local": {
+        "chunk": 31,
+        "ctx": 31,
+        "anchor": 0,
+        "dense_steps": 1,
+        "frames": 217,
+        "rows_per_frame": 240,
+        "video_start": 2827,
+        "pieces": 8,
+        "attention_work_vs_dense": 0.45,
+        "attention_calls": 200
+      },
+      "audio_lock": {
+        "track": "${QB_H3_HOME}/lock/fun30/pirates_rows.pt",
+        "rows": [
+          2454,
+          32
+        ]
+      },
+      "quant": {
+        "mode": "w8",
+        "linears": 150,
+        "layers": [
+          "to_qkv",
+          "ff1",
+          "ff2"
+        ],
+        "typecast_weights": 150
+      }
+    },
+    {
+      "case": "fun-robotchef",
+      "repeat": 0,
+      "cold": true,
+      "request_seconds": 66.70870569399995,
+      "export_seconds": 1.4167401350023283,
+      "stages_seconds": {
+        "encode_prompt": 2.6419238160015084,
+        "_prepare_text_encoder": 2.471618468000088,
+        "_prepare_transformer": 3.3293700280009944,
+        "_denoise": 46.719132624999475,
+        "_decode_video": 10.918771462998848,
+        "_prepare_audio_decoder": 0.1344032929991954,
+        "_decode_audio": 0.4037638519985194,
+        "other": 0.08972214900131803
+      },
+      "num_frames": 736,
+      "video_seconds": 30.666666666666668,
+      "width": 640,
+      "height": 384,
+      "scheduler_points": 5,
+      "forwards": 4,
+      "seed": 81002,
+      "prompt": "A bright cheerful retro kitchen with pastel cabinets and morning sunlight. CHEF BOLT, a friendly round silver robot with big glowing blue eyes, a small speaker-grille mouth that lights up and moves when it talks, and a tall white chef's hat, cooks at the stove and talks to the camera: it pours flour, cracks two eggs, whisks very fast, pours batter into a sizzling pan, then flips the pancake high into the air; the pancake sticks to the ceiling and the robot looks up, puzzled. The speech audio is provided: the robot SPEAKS the provided audio to camera in a cheerful voice, its mouth light moving with every word; nobody else speaks. The words being spoken: \"Good morning, hungry humans! I am Chef Bolt, and today we are making the fluffiest pancakes in the galaxy. First, one cup of flour. Then two eggs. Crack, crack! Now we whisk, whisk, whisk at maximum robot speed! Into the pan it goes. Listen to that sizzle. And now, the famous Chef Bolt flip! Hmm. Where did it go? Oh. It is on the ceiling. That is, uh, a ceiling pancake. Very advanced.\" Fun comedy cooking show, kitchen sounds, sizzling pan, no music, no subtitles, no on-screen text.",
+      "image": null,
+      "mp4": "fun-robotchef-0.mp4",
+      "started": 1797626601.5388885,
+      "finished": 1797626669.6643963,
+      "links": 2,
+      "local": {
+        "chunk": 31,
+        "ctx": 31,
+        "anchor": 0,
+        "dense_steps": 1,
+        "frames": 217,
+        "rows_per_frame": 240,
+        "video_start": 2725,
+        "pieces": 8,
+        "attention_work_vs_dense": 0.448,
+        "attention_calls": 200
+      },
+      "audio_lock": {
+        "track": "${QB_H3_HOME}/lock/fun30/robotchef_rows.pt",
+        "rows": [
+          2454,
+          32
+        ]
+      },
+      "quant": {
+        "mode": "w8",
+        "linears": 150,
+        "layers": [
+          "to_qkv",
+          "ff1",
+          "ff2"
+        ],
+        "typecast_weights": 150
+      }
+    },
+    {
+      "case": "fun-penguin",
+      "repeat": 0,
+      "cold": true,
+      "request_seconds": 66.6793227369999,
+      "export_seconds": 1.4713884430020698,
+      "stages_seconds": {
+        "encode_prompt": 2.4637283789998037,
+        "_prepare_text_encoder": 2.5021913519994996,
+        "_prepare_transformer": 3.2812965590019303,
+        "_denoise": 46.820344826999644,
+        "_decode_video": 11.00743238799987,
+        "_prepare_audio_decoder": 0.1347889229982684,
+        "_decode_audio": 0.4033334929990815,
+        "other": 0.06620681600179523
+      },
+      "num_frames": 736,
+      "video_seconds": 30.666666666666668,
+      "width": 640,
+      "height": 384,
+      "scheduler_points": 5,
+      "forwards": 4,
+      "seed": 81003,
+      "prompt": "A nature documentary shot on a sunny snowy ice field with blue icebergs behind. A small round emperor penguin chick with fluffy gray down finds a red skateboard on the ice, steps onto it, wobbles, falls flat on its belly, gets up, falls again, then finally rides the skateboard smoothly down a gentle icy slope with its flippers spread out proudly while other penguins watch. The narration audio is provided: an off-screen British male documentary narrator speaks; nobody on screen speaks and the penguins' beaks stay closed. The narrator says: \"Here, on the frozen edge of the world, a young penguin has discovered something remarkable. A skateboard. His first attempt is, shall we say, ambitious. He falls. He gets up. He falls again. But penguins are nothing if not determined. And at last, against all odds, he rides. Nature, it seems, has a new champion.\" Smooth wildlife camera work, wind and ice sounds, no music, no subtitles, no on-screen text.",
+      "image": null,
+      "mp4": "fun-penguin-0.mp4",
+      "started": 1797626669.6653638,
+      "finished": 1797626737.816135,
+      "links": 2,
+      "local": {
+        "chunk": 31,
+        "ctx": 31,
+        "anchor": 0,
+        "dense_steps": 1,
+        "frames": 217,
+        "rows_per_frame": 240,
+        "video_start": 2663,
+        "pieces": 8,
+        "attention_work_vs_dense": 0.447,
+        "attention_calls": 200
+      },
+      "audio_lock": {
+        "track": "${QB_H3_HOME}/lock/fun30/penguin_rows.pt",
+        "rows": [
+          2454,
+          32
+        ]
+      },
+      "quant": {
+        "mode": "w8",
+        "linears": 150,
+        "layers": [
+          "to_qkv",
+          "ff1",
+          "ff2"
+        ],
+        "typecast_weights": 150
+      }
+    },
+    {
+      "case": "fun-spacecat",
+      "repeat": 0,
+      "cold": true,
+      "request_seconds": 58.1600882620005,
+      "export_seconds": 1.396703737002099,
+      "stages_seconds": {
+        "encode_prompt": 0.11540070800037938,
+        "_prepare_text_encoder": 2.4793738949992985,
+        "_prepare_transformer": 3.306498849997297,
+        "_denoise": 40.66102736599714,
+        "_decode_video": 10.991945640998892,
+        "_prepare_audio_decoder": 0.13673633999860613,
+        "_decode_audio": 0.4029967669994221,
+        "other": 0.06610869500946137
+      },
+      "num_frames": 736,
+      "video_seconds": 30.666666666666668,
+      "width": 640,
+      "height": 384,
+      "scheduler_points": 5,
+      "forwards": 4,
+      "seed": 81004,
+      "prompt": "Inside a bright white space station module with blinking panels and a round window showing the blue Earth. COMMANDER WHISKERS, a fluffy orange tabby cat in a tiny white astronaut suit with a mission patch, floats weightlessly and talks to the camera, her mouth moving with every word: little cat treats and a toy mouse drift around her, she grabs a floating treat, then does a slow backflip in zero gravity and gives a sleepy wave at the end. The speech audio is provided: the cat SPEAKS the provided audio to camera in a cheerful voice, mouth matching every word exactly; nobody else speaks. The words being spoken: \"Hello, Earth! Commander Whiskers here, reporting live from the space station. Up here, everything floats. My water floats. My toy mouse floats. Even my snacks float, which is honestly the best part. Watch this. I can do a backflip without even trying. Okay, maybe I tried a little. Down there it is nap time, right? Same here. Commander Whiskers, signing off!\" Playful cinematic look, soft station hum, no music, no subtitles, no on-screen text.",
+      "image": null,
+      "mp4": "fun-spacecat-0.mp4",
+      "started": 1797626737.8171308,
+      "finished": 1797626797.373986,
+      "links": 2,
+      "local": {
+        "chunk": 31,
+        "ctx": 31,
+        "anchor": 0,
+        "dense_steps": 1,
+        "frames": 217,
+        "rows_per_frame": 240,
+        "video_start": 2689,
+        "pieces": 8,
+        "attention_work_vs_dense": 0.448,
+        "attention_calls": 200
+      },
+      "audio_lock": {
+        "track": "${QB_H3_HOME}/lock/fun30/spacecat_rows.pt",
+        "rows": [
+          2454,
+          32
+        ]
+      },
+      "quant": {
+        "mode": "w8",
+        "linears": 150,
+        "layers": [
+          "to_qkv",
+          "ff1",
+          "ff2"
+        ],
+        "typecast_weights": 150
+      }
+    }
+  ],
+  "errors": [],
+  "construct_seconds": 3.3879566700015857
+}

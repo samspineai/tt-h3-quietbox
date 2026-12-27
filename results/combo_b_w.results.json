@@ -1,0 +1,490 @@
+{
+  "group": "fixed6",
+  "about": "12-19: the 6 FIXED test scenes (teddy, 4 fun30 scenes, rooftop fight), same prompts/seeds/voice tracks as their 58 s default runs; scored by tools/score30.py.",
+  "weights": "~/.cache/huggingface/hub/models--MiniMaxAI--MiniMax-H3/snapshots/12253298adb81e36757eabebb81d2ba1c0cc70cc",
+  "placement": "4x1 ring, TP=4 axis 0, SP=1, 2 link(s), stages evicted (coresident=False), VAE out yuv420",
+  "rows": [
+    {
+      "case": "fx-teddy",
+      "repeat": 0,
+      "cold": true,
+      "request_seconds": 40.1091823200004,
+      "export_seconds": 0.3993222629997035,
+      "stages_seconds": {
+        "encode_prompt": 1.6225668789993506,
+        "_prepare_text_encoder": 0.0005858310005351086,
+        "_prepare_transformer": 0.0006538859997817781,
+        "_denoise": 29.079243629999837,
+        "_decode_video": 8.785849488000167,
+        "_prepare_audio_decoder": 0.00032096199993247865,
+        "_decode_audio": 0.5998694959998829,
+        "other": 0.020092148000912857
+      },
+      "num_frames": 736,
+      "video_seconds": 30.666666666666668,
+      "width": 640,
+      "height": 384,
+      "scheduler_points": 5,
+      "forwards": 3,
+      "sigma_idx": [
+        0,
+        1,
+        3
+      ],
+      "seed": 71004,
+      "prompt": "A small fluffy teddy bear sits on a wooden shelf in a cozy sunlit bedroom. The teddy bear comes alive, looks directly into the camera, smiles and now and then waves one paw. The speech audio is provided: the teddy bear SPEAKS the provided audio to camera in a friendly voice, lips matching every word and breath exactly; nobody else speaks. The words being spoken: \"Hi, I am Teddy! I live up here on this shelf, right by the window. Every morning the sun comes in and warms my fur, and I watch the whole room wake up. Sometimes a little bird lands on the window sill, and we have a nice long chat about the weather. At night I keep an eye on things, so nothing scary sneaks in. My favorite thing in the whole world is a really big hug. Do you have a teddy at home too? I bet they love you very much. So if you ever feel a little sad, come and find me. I will be right here, waiting for you, every single day. Okay? Bye for now!\" Natural synchronized mouth movement, soft realistic fur, gentle room ambience, no music, no subtitles, no on-screen text.",
+      "image": null,
+      "mp4": "fx-teddy-0.mp4",
+      "started": 1797788433.5263321,
+      "finished": 1797788474.0348763,
+      "links": 2,
+      "local": {
+        "mem_stride": 4,
+        "mem_ctx": 8,
+        "mem_blocks": 54,
+        "first_step_work_vs_dense": 0.473,
+        "chunk": 31,
+        "ctx": 31,
+        "anchor": 0,
+        "causal": false,
+        "dense_steps": 1,
+        "frames": 217,
+        "rows_per_frame": 240,
+        "video_start": 2702,
+        "pieces": 8,
+        "attention_work_vs_dense": 0.448,
+        "attention_calls": 150
+      },
+      "audio_lock": {
+        "track": "${QB_H3_HOME}/lock/teddy30_rows.pt",
+        "rows": [
+          2454,
+          32
+        ]
+      },
+      "vae": {
+        "local_stitch": true,
+        "chunks": 43,
+        "tiles_per_chunk": 6,
+        "waves": 11
+      },
+      "resident": {
+        "dit_cast": 150,
+        "te_cast": 250,
+        "coresident": true,
+        "te8": true
+      },
+      "quant": {
+        "mode": "w8",
+        "linears": 150,
+        "layers": [
+          "to_qkv",
+          "ff1",
+          "ff2"
+        ]
+      }
+    },
+    {
+      "case": "fx-pirates",
+      "repeat": 0,
+      "cold": true,
+      "request_seconds": 37.47368260500025,
+      "export_seconds": 0.5274966820006739,
+      "stages_seconds": {
+        "encode_prompt": 0.14063634800004365,
+        "_prepare_text_encoder": 0.0005532920004043262,
+        "_prepare_transformer": 0.000556678000066313,
+        "_denoise": 29.037841072000447,
+        "_decode_video": 7.867344705000505,
+        "_prepare_audio_decoder": 0.00032188000022870256,
+        "_decode_audio": 0.4103070450000814,
+        "other": 0.016121584998472827
+      },
+      "num_frames": 736,
+      "video_seconds": 30.666666666666668,
+      "width": 640,
+      "height": 384,
+      "scheduler_points": 5,
+      "forwards": 3,
+      "sigma_idx": [
+        0,
+        1,
+        3
+      ],
+      "seed": 81001,
+      "prompt": "A fun swashbuckling sword fight on the sunny wooden deck of a pirate ship at golden hour, billowing white sails, ropes and barrels, sparkling blue ocean behind. Two pirate captains, both faces clearly visible in a medium-wide shot that follows the action: REDBEARD, a big jolly man with a huge bushy red beard, a black tricorn hat with a feather and a red coat, swinging a cutlass; and FLINT, a quick young woman with braided dark hair, a blue bandana and a white shirt, with a slim rapier and a rolled-up treasure map tucked in her belt. Between lines they duel playfully: clanging blades, parries, ducking under swings, jumping onto a barrel, swinging on a rope. The dialogue audio is provided, two voices: the deep male voice is Redbeard and the female voice is Flint. Each line is spoken by that character with lips matching every word exactly; the other one's mouth stays closed while listening. In order: Redbeard says: \"Ahoy, Flint! That treasure map belongs to me!\" Flint says: \"Finders keepers, Redbeard. Come and take it!\" Redbeard says: \"En garde, you scurvy sea cucumber!\" Flint says: \"Sea cucumber? That's the best you've got?\" Redbeard says: \"I practiced my insults all week!\" Flint says: \"Should have practiced your sword work!\" Redbeard says: \"Ha! Missed me!\" Flint says: \"Did I? Check your hat.\" Redbeard says: \"My hat! You'll pay for that!\" Flint says: \"Put it on my tab, Captain!\" Bright cinematic adventure, sound of waves and clashing swords, no music, no subtitles, no on-screen text.",
+      "image": null,
+      "mp4": "fx-pirates-0.mp4",
+      "started": 1797788474.0357106,
+      "finished": 1797788512.0369306,
+      "links": 2,
+      "local": {
+        "mem_stride": 4,
+        "mem_ctx": 8,
+        "mem_blocks": 54,
+        "first_step_work_vs_dense": 0.476,
+        "chunk": 31,
+        "ctx": 31,
+        "anchor": 0,
+        "causal": false,
+        "dense_steps": 1,
+        "frames": 217,
+        "rows_per_frame": 240,
+        "video_start": 2827,
+        "pieces": 8,
+        "attention_work_vs_dense": 0.45,
+        "attention_calls": 150
+      },
+      "audio_lock": {
+        "track": "${QB_H3_HOME}/lock/fun30/pirates_rows.pt",
+        "rows": [
+          2454,
+          32
+        ]
+      },
+      "vae": {
+        "local_stitch": true,
+        "chunks": 43,
+        "tiles_per_chunk": 6,
+        "waves": 11
+      },
+      "resident": {
+        "dit_cast": 150,
+        "te_cast": 250,
+        "coresident": true,
+        "te8": true
+      },
+      "quant": {
+        "mode": "w8",
+        "linears": 150,
+        "layers": [
+          "to_qkv",
+          "ff1",
+          "ff2"
+        ]
+      }
+    },
+    {
+      "case": "fx-robotchef",
+      "repeat": 0,
+      "cold": true,
+      "request_seconds": 37.40126360299928,
+      "export_seconds": 0.4343156450004244,
+      "stages_seconds": {
+        "encode_prompt": 0.10342427099931228,
+        "_prepare_text_encoder": 0.0005625140001939144,
+        "_prepare_transformer": 0.0005496869998751208,
+        "_denoise": 28.9276079629999,
+        "_decode_video": 7.950605219999488,
+        "_prepare_audio_decoder": 0.00032387200008088257,
+        "_decode_audio": 0.40315725299933547,
+        "other": 0.015032823001092765
+      },
+      "num_frames": 736,
+      "video_seconds": 30.666666666666668,
+      "width": 640,
+      "height": 384,
+      "scheduler_points": 5,
+      "forwards": 3,
+      "sigma_idx": [
+        0,
+        1,
+        3
+      ],
+      "seed": 81002,
+      "prompt": "A bright cheerful retro kitchen with pastel cabinets and morning sunlight. CHEF BOLT, a friendly round silver robot with big glowing blue eyes, a small speaker-grille mouth that lights up and moves when it talks, and a tall white chef's hat, cooks at the stove and talks to the camera: it pours flour, cracks two eggs, whisks very fast, pours batter into a sizzling pan, then flips the pancake high into the air; the pancake sticks to the ceiling and the robot looks up, puzzled. The speech audio is provided: the robot SPEAKS the provided audio to camera in a cheerful voice, its mouth light moving with every word; nobody else speaks. The words being spoken: \"Good morning, hungry humans! I am Chef Bolt, and today we are making the fluffiest pancakes in the galaxy. First, one cup of flour. Then two eggs. Crack, crack! Now we whisk, whisk, whisk at maximum robot speed! Into the pan it goes. Listen to that sizzle. And now, the famous Chef Bolt flip! Hmm. Where did it go? Oh. It is on the ceiling. That is, uh, a ceiling pancake. Very advanced.\" Fun comedy cooking show, kitchen sounds, sizzling pan, no music, no subtitles, no on-screen text.",
+      "image": null,
+      "mp4": "fx-robotchef-0.mp4",
+      "started": 1797788512.0378277,
+      "finished": 1797788549.8734417,
+      "links": 2,
+      "local": {
+        "mem_stride": 4,
+        "mem_ctx": 8,
+        "mem_blocks": 54,
+        "first_step_work_vs_dense": 0.474,
+        "chunk": 31,
+        "ctx": 31,
+        "anchor": 0,
+        "causal": false,
+        "dense_steps": 1,
+        "frames": 217,
+        "rows_per_frame": 240,
+        "video_start": 2725,
+        "pieces": 8,
+        "attention_work_vs_dense": 0.448,
+        "attention_calls": 150
+      },
+      "audio_lock": {
+        "track": "${QB_H3_HOME}/lock/fun30/robotchef_rows.pt",
+        "rows": [
+          2454,
+          32
+        ]
+      },
+      "vae": {
+        "local_stitch": true,
+        "chunks": 43,
+        "tiles_per_chunk": 6,
+        "waves": 11
+      },
+      "resident": {
+        "dit_cast": 150,
+        "te_cast": 250,
+        "coresident": true,
+        "te8": true
+      },
+      "quant": {
+        "mode": "w8",
+        "linears": 150,
+        "layers": [
+          "to_qkv",
+          "ff1",
+          "ff2"
+        ]
+      }
+    },
+    {
+      "case": "fx-penguin",
+      "repeat": 0,
+      "cold": true,
+      "request_seconds": 37.12934356599999,
+      "export_seconds": 0.5044216409996807,
+      "stages_seconds": {
+        "encode_prompt": 0.10616026000025158,
+        "_prepare_text_encoder": 0.0005656639996232116,
+        "_prepare_transformer": 0.0005479660003402387,
+        "_denoise": 28.800766372,
+        "_decode_video": 7.803139583000302,
+        "_prepare_audio_decoder": 0.0003683119994093431,
+        "_decode_audio": 0.40345433200036496,
+        "other": 0.014341076999698998
+      },
+      "num_frames": 736,
+      "video_seconds": 30.666666666666668,
+      "width": 640,
+      "height": 384,
+      "scheduler_points": 5,
+      "forwards": 3,
+      "sigma_idx": [
+        0,
+        1,
+        3
+      ],
+      "seed": 81003,
+      "prompt": "A nature documentary shot on a sunny snowy ice field with blue icebergs behind. A small round emperor penguin chick with fluffy gray down finds a red skateboard on the ice, steps onto it, wobbles, falls flat on its belly, gets up, falls again, then finally rides the skateboard smoothly down a gentle icy slope with its flippers spread out proudly while other penguins watch. The narration audio is provided: an off-screen British male documentary narrator speaks; nobody on screen speaks and the penguins' beaks stay closed. The narrator says: \"Here, on the frozen edge of the world, a young penguin has discovered something remarkable. A skateboard. His first attempt is, shall we say, ambitious. He falls. He gets up. He falls again. But penguins are nothing if not determined. And at last, against all odds, he rides. Nature, it seems, has a new champion.\" Smooth wildlife camera work, wind and ice sounds, no music, no subtitles, no on-screen text.",
+      "image": null,
+      "mp4": "fx-penguin-0.mp4",
+      "started": 1797788549.874367,
+      "finished": 1797788587.5081687,
+      "links": 2,
+      "local": {
+        "mem_stride": 4,
+        "mem_ctx": 8,
+        "mem_blocks": 54,
+        "first_step_work_vs_dense": 0.473,
+        "chunk": 31,
+        "ctx": 31,
+        "anchor": 0,
+        "causal": false,
+        "dense_steps": 1,
+        "frames": 217,
+        "rows_per_frame": 240,
+        "video_start": 2663,
+        "pieces": 8,
+        "attention_work_vs_dense": 0.447,
+        "attention_calls": 150
+      },
+      "audio_lock": {
+        "track": "${QB_H3_HOME}/lock/fun30/penguin_rows.pt",
+        "rows": [
+          2454,
+          32
+        ]
+      },
+      "vae": {
+        "local_stitch": true,
+        "chunks": 43,
+        "tiles_per_chunk": 6,
+        "waves": 11
+      },
+      "resident": {
+        "dit_cast": 150,
+        "te_cast": 250,
+        "coresident": true,
+        "te8": true
+      },
+      "quant": {
+        "mode": "w8",
+        "linears": 150,
+        "layers": [
+          "to_qkv",
+          "ff1",
+          "ff2"
+        ]
+      }
+    },
+    {
+      "case": "fx-spacecat",
+      "repeat": 0,
+      "cold": true,
+      "request_seconds": 37.52804970000034,
+      "export_seconds": 0.40593010900010995,
+      "stages_seconds": {
+        "encode_prompt": 0.07997893599986128,
+        "_prepare_text_encoder": 0.0005606069998975727,
+        "_prepare_transformer": 0.0005925479999859817,
+        "_denoise": 29.070728442000473,
+        "_decode_video": 7.954930713000067,
+        "_prepare_audio_decoder": 0.0003229140002076747,
+        "_decode_audio": 0.40363715599960415,
+        "other": 0.01729838400024164
+      },
+      "num_frames": 736,
+      "video_seconds": 30.666666666666668,
+      "width": 640,
+      "height": 384,
+      "scheduler_points": 5,
+      "forwards": 3,
+      "sigma_idx": [
+        0,
+        1,
+        3
+      ],
+      "seed": 81004,
+      "prompt": "Inside a bright white space station module with blinking panels and a round window showing the blue Earth. COMMANDER WHISKERS, a fluffy orange tabby cat in a tiny white astronaut suit with a mission patch, floats weightlessly and talks to the camera, her mouth moving with every word: little cat treats and a toy mouse drift around her, she grabs a floating treat, then does a slow backflip in zero gravity and gives a sleepy wave at the end. The speech audio is provided: the cat SPEAKS the provided audio to camera in a cheerful voice, mouth matching every word exactly; nobody else speaks. The words being spoken: \"Hello, Earth! Commander Whiskers here, reporting live from the space station. Up here, everything floats. My water floats. My toy mouse floats. Even my snacks float, which is honestly the best part. Watch this. I can do a backflip without even trying. Okay, maybe I tried a little. Down there it is nap time, right? Same here. Commander Whiskers, signing off!\" Playful cinematic look, soft station hum, no music, no subtitles, no on-screen text.",
+      "image": null,
+      "mp4": "fx-spacecat-0.mp4",
+      "started": 1797788587.509134,
+      "finished": 1797788625.4431493,
+      "links": 2,
+      "local": {
+        "mem_stride": 4,
+        "mem_ctx": 8,
+        "mem_blocks": 54,
+        "first_step_work_vs_dense": 0.473,
+        "chunk": 31,
+        "ctx": 31,
+        "anchor": 0,
+        "causal": false,
+        "dense_steps": 1,
+        "frames": 217,
+        "rows_per_frame": 240,
+        "video_start": 2689,
+        "pieces": 8,
+        "attention_work_vs_dense": 0.448,
+        "attention_calls": 150
+      },
+      "audio_lock": {
+        "track": "${QB_H3_HOME}/lock/fun30/spacecat_rows.pt",
+        "rows": [
+          2454,
+          32
+        ]
+      },
+      "vae": {
+        "local_stitch": true,
+        "chunks": 43,
+        "tiles_per_chunk": 6,
+        "waves": 11
+      },
+      "resident": {
+        "dit_cast": 150,
+        "te_cast": 250,
+        "coresident": true,
+        "te8": true
+      },
+      "quant": {
+        "mode": "w8",
+        "linears": 150,
+        "layers": [
+          "to_qkv",
+          "ff1",
+          "ff2"
+        ]
+      }
+    },
+    {
+      "case": "fx-rooftop",
+      "repeat": 0,
+      "cold": true,
+      "request_seconds": 37.51959966499999,
+      "export_seconds": 0.5248755220000021,
+      "stages_seconds": {
+        "encode_prompt": 0.13733693299946026,
+        "_prepare_text_encoder": 0.0005534330002774368,
+        "_prepare_transformer": 0.0006697819999317289,
+        "_denoise": 29.019982630999948,
+        "_decode_video": 7.934130231999916,
+        "_prepare_audio_decoder": 0.00037854899983358337,
+        "_decode_audio": 0.4091707059997134,
+        "other": 0.017377399000906735
+      },
+      "num_frames": 736,
+      "video_seconds": 30.666666666666668,
+      "width": 640,
+      "height": 384,
+      "scheduler_points": 5,
+      "forwards": 3,
+      "sigma_idx": [
+        0,
+        1,
+        3
+      ],
+      "seed": 81005,
+      "prompt": "A gritty cinematic fight on a rain-soaked city rooftop at night, pink and blue neon signs glowing through heavy rain, puddles reflecting the light, steam rising from vents. Two fighters, both faces clearly visible in a medium-wide handheld shot that tracks the action: MARA, a lean woman in her thirties with short black hair, a thin scar on her left cheek and a worn brown leather jacket, gripping a short steel baton; and VEX, a tall broad man in his fifties with a short gray beard and a long black coat, holding a wooden fighting staff. Between lines they fight hard: fast swings, hard blocks, ducks and dodges, shoves, a spinning kick, staff and baton cracking together, rain spraying off them. The dialogue audio is provided, two voices: the deep male voice is Vex and the female voice is Mara. Each line is spoken by that character with lips matching every word exactly, breathing hard; the listener's mouth stays closed. In order: Vex says: \"You came alone. That was your first mistake.\" Mara says: \"I didn't come here to talk, Vex.\" Vex says: \"Still angry about the bridge?\" Mara says: \"You left eight of us on that bridge. Eight!\" Vex says: \"I left the ones who were already dead.\" Mara says: \"Then you won't mind joining them.\" They clash again and again; after the last line Mara charges and the fight goes on. Realistic faces and hands, heavy rain, no music, no subtitles, no on-screen text.",
+      "image": null,
+      "mp4": "fx-rooftop-0.mp4",
+      "started": 1797788625.444151,
+      "finished": 1797788663.4886625,
+      "links": 2,
+      "local": {
+        "mem_stride": 4,
+        "mem_ctx": 8,
+        "mem_blocks": 54,
+        "first_step_work_vs_dense": 0.474,
+        "chunk": 31,
+        "ctx": 31,
+        "anchor": 0,
+        "causal": false,
+        "dense_steps": 1,
+        "frames": 217,
+        "rows_per_frame": 240,
+        "video_start": 2780,
+        "pieces": 8,
+        "attention_work_vs_dense": 0.449,
+        "attention_calls": 150
+      },
+      "audio_lock": {
+        "track": "${QB_H3_HOME}/lock/fixed6/rooftop_rows.pt",
+        "rows": [
+          2454,
+          32
+        ]
+      },
+      "vae": {
+        "local_stitch": true,
+        "chunks": 43,
+        "tiles_per_chunk": 6,
+        "waves": 11
+      },
+      "resident": {
+        "dit_cast": 150,
+        "te_cast": 250,
+        "coresident": true,
+        "te8": true
+      },
+      "quant": {
+        "mode": "w8",
+        "linears": 150,
+        "layers": [
+          "to_qkv",
+          "ff1",
+          "ff2"
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "construct_seconds": 6.650146955000309
+}

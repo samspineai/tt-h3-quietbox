@@ -1,0 +1,223 @@
+{
+  "group": "fixed6",
+  "about": "12-19: the 6 FIXED test scenes (teddy, 4 fun30 scenes, rooftop fight), same prompts/seeds/voice tracks as their 58 s default runs; scored by tools/score30.py.",
+  "weights": "~/.cache/huggingface/hub/models--MiniMaxAI--MiniMax-H3/snapshots/12253298adb81e36757eabebb81d2ba1c0cc70cc",
+  "placement": "4x1 ring, TP=4 axis 0, SP=1, 2 link(s), stages evicted (coresident=False), VAE out yuv420",
+  "rows": [
+    {
+      "case": "fx-teddy",
+      "repeat": 0,
+      "cold": true,
+      "request_seconds": 55.57219809800063,
+      "export_seconds": 0.38018315699991945,
+      "stages_seconds": {
+        "encode_prompt": 1.6206015019997722,
+        "_prepare_text_encoder": 0.0003248450002502068,
+        "_prepare_transformer": 3.2607013460001326,
+        "_denoise": 41.25076545100001,
+        "_decode_video": 8.693523913000718,
+        "_prepare_audio_decoder": 0.13212600400038355,
+        "_decode_audio": 0.593973750999794,
+        "other": 0.02018128599956981
+      },
+      "num_frames": 736,
+      "video_seconds": 30.666666666666668,
+      "width": 640,
+      "height": 384,
+      "scheduler_points": 5,
+      "forwards": 4,
+      "sigma_idx": null,
+      "seed": 71004,
+      "prompt": "A small fluffy teddy bear sits on a wooden shelf in a cozy sunlit bedroom. The teddy bear comes alive, looks directly into the camera, smiles and now and then waves one paw. The speech audio is provided: the teddy bear SPEAKS the provided audio to camera in a friendly voice, lips matching every word and breath exactly; nobody else speaks. The words being spoken: \"Hi, I am Teddy! I live up here on this shelf, right by the window. Every morning the sun comes in and warms my fur, and I watch the whole room wake up. Sometimes a little bird lands on the window sill, and we have a nice long chat about the weather. At night I keep an eye on things, so nothing scary sneaks in. My favorite thing in the whole world is a really big hug. Do you have a teddy at home too? I bet they love you very much. So if you ever feel a little sad, come and find me. I will be right here, waiting for you, every single day. Okay? Bye for now!\" Natural synchronized mouth movement, soft realistic fur, gentle room ambience, no music, no subtitles, no on-screen text.",
+      "image": null,
+      "mp4": "fx-teddy-0.mp4",
+      "started": 1797786170.2791784,
+      "finished": 1797786226.231602,
+      "links": 2,
+      "local": {
+        "mem_stride": 4,
+        "mem_ctx": 8,
+        "mem_blocks": 54,
+        "first_step_work_vs_dense": 0.473,
+        "chunk": 31,
+        "ctx": 31,
+        "anchor": 0,
+        "causal": false,
+        "dense_steps": 1,
+        "frames": 217,
+        "rows_per_frame": 240,
+        "video_start": 2702,
+        "pieces": 8,
+        "attention_work_vs_dense": 0.448,
+        "attention_calls": 200
+      },
+      "audio_lock": {
+        "track": "${QB_H3_HOME}/lock/teddy30_rows.pt",
+        "rows": [
+          2454,
+          32
+        ]
+      },
+      "vae": {
+        "local_stitch": true,
+        "chunks": 43,
+        "tiles_per_chunk": 6,
+        "waves": 11
+      },
+      "quant": {
+        "mode": "w8",
+        "linears": 150,
+        "layers": [
+          "to_qkv",
+          "ff1",
+          "ff2"
+        ],
+        "typecast_weights": 150
+      }
+    },
+    {
+      "case": "fx-pirates",
+      "repeat": 0,
+      "cold": true,
+      "request_seconds": 56.243414433,
+      "export_seconds": 0.5049215440003536,
+      "stages_seconds": {
+        "encode_prompt": 0.15361213799951656,
+        "_prepare_text_encoder": 2.454087316999903,
+        "_prepare_transformer": 3.261717043000317,
+        "_denoise": 41.16433059399969,
+        "_decode_video": 8.665015771000071,
+        "_prepare_audio_decoder": 0.12689352100005635,
+        "_decode_audio": 0.4021203880001849,
+        "other": 0.01563766100025532
+      },
+      "num_frames": 736,
+      "video_seconds": 30.666666666666668,
+      "width": 640,
+      "height": 384,
+      "scheduler_points": 5,
+      "forwards": 4,
+      "sigma_idx": null,
+      "seed": 81001,
+      "prompt": "A fun swashbuckling sword fight on the sunny wooden deck of a pirate ship at golden hour, billowing white sails, ropes and barrels, sparkling blue ocean behind. Two pirate captains, both faces clearly visible in a medium-wide shot that follows the action: REDBEARD, a big jolly man with a huge bushy red beard, a black tricorn hat with a feather and a red coat, swinging a cutlass; and FLINT, a quick young woman with braided dark hair, a blue bandana and a white shirt, with a slim rapier and a rolled-up treasure map tucked in her belt. Between lines they duel playfully: clanging blades, parries, ducking under swings, jumping onto a barrel, swinging on a rope. The dialogue audio is provided, two voices: the deep male voice is Redbeard and the female voice is Flint. Each line is spoken by that character with lips matching every word exactly; the other one's mouth stays closed while listening. In order: Redbeard says: \"Ahoy, Flint! That treasure map belongs to me!\" Flint says: \"Finders keepers, Redbeard. Come and take it!\" Redbeard says: \"En garde, you scurvy sea cucumber!\" Flint says: \"Sea cucumber? That's the best you've got?\" Redbeard says: \"I practiced my insults all week!\" Flint says: \"Should have practiced your sword work!\" Redbeard says: \"Ha! Missed me!\" Flint says: \"Did I? Check your hat.\" Redbeard says: \"My hat! You'll pay for that!\" Flint says: \"Put it on my tab, Captain!\" Bright cinematic adventure, sound of waves and clashing swords, no music, no subtitles, no on-screen text.",
+      "image": null,
+      "mp4": "fx-pirates-0.mp4",
+      "started": 1797786226.2325535,
+      "finished": 1797786282.9809318,
+      "links": 2,
+      "local": {
+        "mem_stride": 4,
+        "mem_ctx": 8,
+        "mem_blocks": 54,
+        "first_step_work_vs_dense": 0.476,
+        "chunk": 31,
+        "ctx": 31,
+        "anchor": 0,
+        "causal": false,
+        "dense_steps": 1,
+        "frames": 217,
+        "rows_per_frame": 240,
+        "video_start": 2827,
+        "pieces": 8,
+        "attention_work_vs_dense": 0.45,
+        "attention_calls": 200
+      },
+      "audio_lock": {
+        "track": "${QB_H3_HOME}/lock/fun30/pirates_rows.pt",
+        "rows": [
+          2454,
+          32
+        ]
+      },
+      "vae": {
+        "local_stitch": true,
+        "chunks": 43,
+        "tiles_per_chunk": 6,
+        "waves": 11
+      },
+      "quant": {
+        "mode": "w8",
+        "linears": 150,
+        "layers": [
+          "to_qkv",
+          "ff1",
+          "ff2"
+        ],
+        "typecast_weights": 150
+      }
+    },
+    {
+      "case": "fx-spacecat",
+      "repeat": 0,
+      "cold": true,
+      "request_seconds": 52.8177139039999,
+      "export_seconds": 0.40361450699947454,
+      "stages_seconds": {
+        "encode_prompt": 0.09587939199991524,
+        "_prepare_text_encoder": 2.4341612280004483,
+        "_prepare_transformer": 3.306710368000495,
+        "_denoise": 37.70166209600029,
+        "_decode_video": 8.727108147999388,
+        "_prepare_audio_decoder": 0.13396179499977734,
+        "_decode_audio": 0.4015380090004328,
+        "other": 0.01669286799915426
+      },
+      "num_frames": 736,
+      "video_seconds": 30.666666666666668,
+      "width": 640,
+      "height": 384,
+      "scheduler_points": 5,
+      "forwards": 4,
+      "sigma_idx": null,
+      "seed": 81004,
+      "prompt": "Inside a bright white space station module with blinking panels and a round window showing the blue Earth. COMMANDER WHISKERS, a fluffy orange tabby cat in a tiny white astronaut suit with a mission patch, floats weightlessly and talks to the camera, her mouth moving with every word: little cat treats and a toy mouse drift around her, she grabs a floating treat, then does a slow backflip in zero gravity and gives a sleepy wave at the end. The speech audio is provided: the cat SPEAKS the provided audio to camera in a cheerful voice, mouth matching every word exactly; nobody else speaks. The words being spoken: \"Hello, Earth! Commander Whiskers here, reporting live from the space station. Up here, everything floats. My water floats. My toy mouse floats. Even my snacks float, which is honestly the best part. Watch this. I can do a backflip without even trying. Okay, maybe I tried a little. Down there it is nap time, right? Same here. Commander Whiskers, signing off!\" Playful cinematic look, soft station hum, no music, no subtitles, no on-screen text.",
+      "image": null,
+      "mp4": "fx-spacecat-0.mp4",
+      "started": 1797786282.9817984,
+      "finished": 1797786336.2031631,
+      "links": 2,
+      "local": {
+        "mem_stride": 4,
+        "mem_ctx": 8,
+        "mem_blocks": 54,
+        "first_step_work_vs_dense": 0.473,
+        "chunk": 31,
+        "ctx": 31,
+        "anchor": 0,
+        "causal": false,
+        "dense_steps": 1,
+        "frames": 217,
+        "rows_per_frame": 240,
+        "video_start": 2689,
+        "pieces": 8,
+        "attention_work_vs_dense": 0.448,
+        "attention_calls": 200
+      },
+      "audio_lock": {
+        "track": "${QB_H3_HOME}/lock/fun30/spacecat_rows.pt",
+        "rows": [
+          2454,
+          32
+        ]
+      },
+      "vae": {
+        "local_stitch": true,
+        "chunks": 43,
+        "tiles_per_chunk": 6,
+        "waves": 11
+      },
+      "quant": {
+        "mode": "w8",
+        "linears": 150,
+        "layers": [
+          "to_qkv",
+          "ff1",
+          "ff2"
+        ],
+        "typecast_weights": 150
+      }
+    }
+  ],
+  "errors": [],
+  "construct_seconds": 3.3573632289999296
+}
