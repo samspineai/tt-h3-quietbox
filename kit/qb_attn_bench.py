@@ -2,7 +2,7 @@
 
 One Blackhole chip, the exact per-chip attention shape of a 30.7 s 640x384 H3 Turbo request under our 4x1 TP=4 layout:
 14 heads x 54,784 packed rows x 128, bf16, H3's own program config (q 256 / k 512, full grid, HiFi2, fp32 acc off),
-and our neighbour-only window (chunk 31 / context +-31 latent frames, from qb_local._plan).
+and our neighbor-only window (chunk 31 / context +-31 latent frames, from qb_local._plan).
 
 Variants, each timed per call (one layer's attention), x400 = one clip (50 layers x 8 forwards):
   patch       today's path: per piece, slice + concat K/V, stock SDPA, concat outputs (qb_local)

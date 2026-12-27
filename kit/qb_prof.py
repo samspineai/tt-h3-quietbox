@@ -8,7 +8,7 @@ when profiling is on, the device is synchronized before and after the call and t
 total, keyed by the pipeline phase (denoise / video decode / audio decode / prompt). Only the outermost op is timed, so a
 Python-level op that calls other ops is not counted twice. Syncing after every op removes the overlap the pipeline
 normally gets, so the profiled request is slower than a normal one; the useful number is each op family's SHARE.
-install() must run before qb_local.install_sdpa(), so the neighbour-only attention's inner calls hit the wrapped ops.
+install() must run before qb_local.install_sdpa(), so the neighbor-only attention's inner calls hit the wrapped ops.
 """
 import collections
 import os

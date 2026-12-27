@@ -59,8 +59,8 @@ def install_axis(log) -> None:
     log("video decoder: gathers on a size-1 mesh axis redirected to the 4-chip axis")
 
 
-# QB_VAE_LOCAL=1 (12-19, option 3 step 1): every chip decodes, stitches and colour-converts its OWN
-# time chunk. TT's on-chip stitches (gather / strips / neighbour) all want one chip per tile (written for the 32-chip
+# QB_VAE_LOCAL=1 (12-19, option 3 step 1): every chip decodes, stitches and color-converts its OWN
+# time chunk. TT's on-chip stitches (gather / strips / neighbor) all want one chip per tile (written for the 32-chip
 # Galaxy); 640x384 is 6 tiles against our 4 chips, so the box fell back to reading overlapping tiles back and
 # stitching them on the CPU (about 3 s of a 30 s clip). Here a wave is 4 chunks x 6 tiles, sharded so chip d holds
 # chunk d's 6 tiles; the SPMD stitch then builds each chip's own canvas with no chip-to-chip traffic, rgb_to_yuv runs
@@ -154,4 +154,4 @@ def install_local(log) -> None:
 
     V.MiniMaxH3Vae._decode_clips_device_stitched = local
     STATS["local_stitch"] = True
-    log("video decoder: each chip decodes, stitches and colour-converts its own time chunk (QB_VAE_LOCAL)")
+    log("video decoder: each chip decodes, stitches and color-converts its own time chunk (QB_VAE_LOCAL)")

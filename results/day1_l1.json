@@ -1,6 +1,6 @@
 {
   "group": "prof640",
-  "about": "Day-1 profile test: normal H3 Turbo, 30.7 s, 640x384, our voice locked, 8-bit + neighbour-only attention. rep 0 cold, rep 1 warm (plain timing), rep 2 profiled per op (QB_PROF_REP=2). Run once with 1 link and once with QB_LINKS=2.",
+  "about": "Day-1 profile test: normal H3 Turbo, 30.7 s, 640x384, our voice locked, 8-bit + neighbor-only attention. rep 0 cold, rep 1 warm (plain timing), rep 2 profiled per op (QB_PROF_REP=2). Run once with 1 link and once with QB_LINKS=2.",
   "weights": "~/.cache/huggingface/hub/models--MiniMaxAI--MiniMax-H3/snapshots/12253298adb81e36757eabebb81d2ba1c0cc70cc",
   "placement": "4x1 ring, TP=4 axis 0, SP=1, 1 link(s), stages evicted (coresident=False), VAE out uint8",
   "rows": [

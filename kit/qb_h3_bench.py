@@ -84,7 +84,7 @@ def main():
         import models.tt_dit.pipelines.minimax_h3.policy as h3_policy
         h3_policy.MINIMAX_H3_MAX_NUM_FRAMES = int(os.environ["QB_MAX_FRAMES"])
     from models.tt_dit.utils.video import Audio, export_video_audio, export_video_audio_yuv
-    import qb_local  # 12-17 neighbour-only attention (env QB_LOCAL_CHUNK / QB_LOCAL_CTX); no-op otherwise
+    import qb_local  # 12-17 neighbor-only attention (env QB_LOCAL_CHUNK / QB_LOCAL_CTX); no-op otherwise
     import qb_prof  # 12-18 per-op time breakdown (env QB_PROF_REP); no-op otherwise
     qb_prof.install()  # before qb_local, so the windowed attention's inner calls are timed too
     qb_local.install_sdpa()  # before the attention timer, so the timer measures the whole chunked attention

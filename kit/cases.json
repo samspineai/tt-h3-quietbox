@@ -307,7 +307,7 @@
   },
   {
    "id": "sketch_turbo",
-   "about": "Sketch small, finish big: all 8 Turbo steps at 256x256, latents enlarged 2x, re-noised, last k Turbo steps at 512x512. Same teddy, seed, own-voice lock, 8-bit and neighbour-only attention as the 107 s run. qb_sketch.py.",
+   "about": "Sketch small, finish big: all 8 Turbo steps at 256x256, latents enlarged 2x, re-noised, last k Turbo steps at 512x512. Same teddy, seed, own-voice lock, 8-bit and neighbor-only attention as the 107 s run. qb_sketch.py.",
    "turbo": {
     "lora": "${QB_H3_ASSETS}/minimax_h3_fl2v_turbo_8step_v1.0_768p_bf16.safetensors",
     "video_shift": 6.0,
@@ -350,7 +350,7 @@
   },
   {
    "id": "sketch_wide",
-   "about": "Sketch small, finish big in landscape: 640x384 (same pixels as 512x512) then 896x512. Plain Turbo vs sketch at half size + last 3 or 2 Turbo steps at full size. Same teddy, seed, own-voice lock, 8-bit, neighbour-only attention. qb_sketch.py.",
+   "about": "Sketch small, finish big in landscape: 640x384 (same pixels as 512x512) then 896x512. Plain Turbo vs sketch at half size + last 3 or 2 Turbo steps at full size. Same teddy, seed, own-voice lock, 8-bit, neighbor-only attention. qb_sketch.py.",
    "turbo": {
     "lora": "${QB_H3_ASSETS}/minimax_h3_fl2v_turbo_8step_v1.0_768p_bf16.safetensors",
     "video_shift": 6.0,
@@ -519,7 +519,7 @@
   },
   {
    "id": "prof640",
-   "about": "Day-1 profile test: normal H3 Turbo, 30.7 s, 640x384, our voice locked, 8-bit + neighbour-only attention. rep 0 cold, rep 1 warm (plain timing), rep 2 profiled per op (QB_PROF_REP=2). Run once with 1 link and once with QB_LINKS=2.",
+   "about": "Day-1 profile test: normal H3 Turbo, 30.7 s, 640x384, our voice locked, 8-bit + neighbor-only attention. rep 0 cold, rep 1 warm (plain timing), rep 2 profiled per op (QB_PROF_REP=2). Run once with 1 link and once with QB_LINKS=2.",
    "turbo": {
     "lora": "${QB_H3_ASSETS}/minimax_h3_fl2v_turbo_8step_v1.0_768p_bf16.safetensors",
     "video_shift": 6.0,
@@ -571,7 +571,7 @@
   },
   {
    "id": "anchor",
-   "about": "12-18 background drift fix, speed first: 4-step 30.7 s 640x384 teddy (same seed/voice lock), neighbour-only window + anchor frames (QB_LOCAL_ANCHOR) vs full attention (QB_LOCAL_CHUNK=0).",
+   "about": "12-18 background drift fix, speed first: 4-step 30.7 s 640x384 teddy (same seed/voice lock), neighbor-only window + anchor frames (QB_LOCAL_ANCHOR) vs full attention (QB_LOCAL_CHUNK=0).",
    "turbo": {
     "lora": "${QB_H3_ASSETS}/minimax_h3_fl2v_turbo_4step_v1.3_768p_bf16.safetensors",
     "video_shift": 6.0,

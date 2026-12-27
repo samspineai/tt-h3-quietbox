@@ -1,5 +1,5 @@
 #!/bin/bash
-# QuietBox 12-18: background-drift fix at 4 steps: anchor frames 8 / 16 on the neighbour-only
+# QuietBox 12-18: background-drift fix at 4 steps: anchor frames 8 / 16 on the neighbor-only
 # window, and full attention for reference. 30 s voice-locked teddy, 640x384, 2 links.
 # Shared chip lock; stops (no card reset) if tt-smi does not see 4 chips.
 K=${QB_H3_HOME:?set QB_H3_HOME to the kit folder}

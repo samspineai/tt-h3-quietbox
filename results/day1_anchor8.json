@@ -1,6 +1,6 @@
 {
   "group": "anchor",
-  "about": "12-18 background drift fix, speed first: 4-step 30.7 s 640x384 teddy (same seed/voice lock), neighbour-only window + anchor frames (QB_LOCAL_ANCHOR) vs full attention (QB_LOCAL_CHUNK=0).",
+  "about": "12-18 background drift fix, speed first: 4-step 30.7 s 640x384 teddy (same seed/voice lock), neighbor-only window + anchor frames (QB_LOCAL_ANCHOR) vs full attention (QB_LOCAL_CHUNK=0).",
   "weights": "~/.cache/huggingface/hub/models--MiniMaxAI--MiniMax-H3/snapshots/12253298adb81e36757eabebb81d2ba1c0cc70cc",
   "placement": "4x1 ring, TP=4 axis 0, SP=1, 2 link(s), stages evicted (coresident=False), VAE out uint8",
   "rows": [

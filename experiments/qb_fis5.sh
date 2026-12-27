@@ -12,12 +12,12 @@ cd $TT_METAL_HOME || exit 1
 source python_env/bin/activate
 export TT_METAL_HOME=$TT_METAL_HOME PYTHONPATH=$TT_METAL_HOME TT_DIT_CACHE_DIR=${TT_DIT_CACHE_DIR:-$HOME/tt_dit_cache} QB_KEEP_CANVAS=1 QB_MAX_FRAMES=736 QB_AUDIO_ROWS=2464
 export QB_QUANT=w8 QB_LOCAL_CHUNK=31 QB_LOCAL_CTX=31 TT_METAL_OPERATION_TIMEOUT_SECONDS=300
-# 12-19 DEFAULT: the decoder finishes on the chips (each chip decodes + stitches one time slice, colour on chip);
+# 12-19 DEFAULT: the decoder finishes on the chips (each chip decodes + stitches one time slice, color on chip);
 # about 4 s faster per 30 s clip, same pictures. Override with QB_VAE_LOCAL=0 QB_VAE_OUT= for the old CPU stitch.
 export QB_VAE_OUT=${QB_VAE_OUT-yuv420} QB_VAE_LOCAL=${QB_VAE_LOCAL-1}
 # 12-20 DEFAULT: the weights stay on the chips between clips (text model in 8-bit so it all
 # fits, peak 30.4 of 34.2 GB per chip) and 3 steps on the adapter's trained noise levels (1, 0.947, 0.667) replace 4:
-# 41.4 s per 30 s clip on the 6 test scenes (was 56-57 s), picture about the same. Old behaviour: QB_CORESIDENT=0 QB_TE8=0 QB_SIGMA_IDX=
+# 41.4 s per 30 s clip on the 6 test scenes (was 56-57 s), picture about the same. Old behavior: QB_CORESIDENT=0 QB_TE8=0 QB_SIGMA_IDX=
 # Clips much longer than 30 s may not fit with everything loaded (then set QB_CORESIDENT=0).
 export QB_CORESIDENT=${QB_CORESIDENT-1} QB_TE8=${QB_TE8-1} QB_SIGMA_IDX=${QB_SIGMA_IDX-0,1,3}
 chips_ok() { timeout 60 tt-smi -s --snapshot_no_tty 2>/dev/null | python3 -c 'import sys,json; r=sys.stdin.read(); d=json.loads(r[r.index("{"):]); sys.exit(0 if len(d["device_info"])==4 else 1)'; }
@@ -35,7 +35,7 @@ run() {  # run <group> <out dir> <env...>
 }
 # 12-20 frame skipping, first step only, three gentler settings on all 6 scenes (fast action smeared at every 3rd frame):
 # every 2nd frame; every 3rd frame with the last 10 layers plain; every 3rd with the last 22 plain (the layers whose
-# updates the measurement run showed cannot be rebuilt from neighbouring frames).
+# updates the measurement run showed cannot be rebuilt from neighboring frames).
 D="QB_AUDIO_LOCK=$QB_H3_HOME/lock/fun30/pirates_rows.pt QB_FIS_STEPS=0"
 run fixed6 f6b_s0n2 $D QB_FIS=2
 run fixed6 f6b_s0t10 $D QB_FIS=3 QB_FIS_TAIL=10

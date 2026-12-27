@@ -1,4 +1,4 @@
-"""Neighbour-only attention for MiniMax-H3 on TT, training-free (12-17).
+"""Neighbor-only attention for MiniMax-H3 on TT, training-free (12-17).
 
 Built from TT's regular attention op (ttnn.transformer.scaled_dot_product_attention, the path our 4x1 TP=4 SP=1
 layout uses), so it needs no sparse kernel and no layout change. Nothing in tt-metal is edited.
@@ -22,7 +22,7 @@ CTX = int(os.environ.get("QB_LOCAL_CTX", "0"))
 # room as a fixed reference. 0 = off (exactly the old plan).
 ANCHOR = int(os.environ.get("QB_LOCAL_ANCHOR", "0"))
 # 12-18: the first QB_LOCAL_DENSE_STEPS denoising forwards use full attention (the room's layout is set at high noise),
-# the rest the neighbour-only window. Steps are counted from the windowed-attention calls: one per transformer layer.
+# the rest the neighbor-only window. Steps are counted from the windowed-attention calls: one per transformer layer.
 DENSE_STEPS = int(os.environ.get("QB_LOCAL_DENSE_STEPS", "1"))  # DEFAULT 1 since 12-18
 # 12-19 QB_LOCAL_CAUSAL=1 (option 3 toward the streaming engine): look back only, exactly what a conveyor can see.
 # Text + soundtrack rows attend only each other (never video), so their keys do not depend on any video and every chip

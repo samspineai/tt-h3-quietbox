@@ -12,17 +12,17 @@ cd $TT_METAL_HOME || exit 1
 source python_env/bin/activate
 export TT_METAL_HOME=$TT_METAL_HOME PYTHONPATH=$TT_METAL_HOME TT_DIT_CACHE_DIR=${TT_DIT_CACHE_DIR:-$HOME/tt_dit_cache} QB_KEEP_CANVAS=1 QB_MAX_FRAMES=736 QB_AUDIO_ROWS=2464
 export QB_QUANT=w8 QB_LOCAL_CHUNK=31 QB_LOCAL_CTX=31 TT_METAL_OPERATION_TIMEOUT_SECONDS=300
-# 12-19 DEFAULT: the decoder finishes on the chips (each chip decodes + stitches one time slice, colour on chip);
+# 12-19 DEFAULT: the decoder finishes on the chips (each chip decodes + stitches one time slice, color on chip);
 # about 4 s faster per 30 s clip, same pictures. Override with QB_VAE_LOCAL=0 QB_VAE_OUT=uint8 for the old CPU stitch.
 export QB_VAE_OUT=${QB_VAE_OUT-yuv420} QB_VAE_LOCAL=${QB_VAE_LOCAL-1}
 # 12-20 DEFAULT: the weights stay on the chips between clips (text model in 8-bit so it all
 # fits, peak 30.4 of 34.2 GB per chip) and 3 steps on the adapter's trained noise levels (1, 0.947, 0.667) replace 4:
-# 41.4 s per 30 s clip on the 6 test scenes (was 56-57 s), picture about the same. Old behaviour: QB_CORESIDENT=0 QB_TE8=0 QB_SIGMA_IDX=
+# 41.4 s per 30 s clip on the 6 test scenes (was 56-57 s), picture about the same. Old behavior: QB_CORESIDENT=0 QB_TE8=0 QB_SIGMA_IDX=
 # Clips much longer than 30 s may not fit with everything loaded (then set QB_CORESIDENT=0).
 export QB_CORESIDENT=${QB_CORESIDENT-1} QB_TE8=${QB_TE8-1} QB_SIGMA_IDX=${QB_SIGMA_IDX-0,1,3}
 # 12-20 DEFAULT: the same model first
 # makes a sounds-only track for the scene (tiny throwaway picture, no voice lock), mixed 20.5 dB under the voice. Needs a "bed"
-# prompt in the case (an EMPTY scene + its sounds); cases without one stay voice only. Old behaviour: QB_BED=0
+# prompt in the case (an EMPTY scene + its sounds); cases without one stay voice only. Old behavior: QB_BED=0
 export QB_BED=${QB_BED-1}
 chips_ok() { timeout 60 tt-smi -s --snapshot_no_tty 2>/dev/null | python3 -c 'import sys,json; r=sys.stdin.read(); d=json.loads(r[r.index("{"):]); sys.exit(0 if len(d["device_info"])==4 else 1)'; }
 python3 $K/qb_power.py $K/runs/fast30_power.jsonl 9>&- &

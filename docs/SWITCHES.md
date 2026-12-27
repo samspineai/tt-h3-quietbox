@@ -12,11 +12,11 @@ All settings are environment variables. `kit/qb_fast30.sh` sets the defaults lis
 | `QB_CHIP_LOCK` | /tmp/tt_chips.lock | Lock file so two runs never use the chips at once. |
 | `QB_LINKS` | 2 | Links used between each pair of chips. 1 is tt-metal's preset value. |
 | `QB_QUANT` | w8 in qb_fast30.sh | 8-bit weights for the large linear layers. |
-| `QB_LOCAL_CHUNK / QB_LOCAL_CTX` | 31 / 31 in qb_fast30.sh | Neighbour-only attention: part size and how far each part sees. QB_LOCAL_CHUNK=0 is full attention. |
+| `QB_LOCAL_CHUNK / QB_LOCAL_CTX` | 31 / 31 in qb_fast30.sh | Neighbor-only attention: part size and how far each part sees. QB_LOCAL_CHUNK=0 is full attention. |
 | `QB_LOCAL_DENSE_STEPS` | 1 | How many first steps use full attention. 99 = every step. |
 | `QB_CORESIDENT / QB_TE8` | 1 / 1 in qb_fast30.sh | Keep all stages on the chips between clips, text model in 8-bit so it fits. Set both to 0 for chained clips with a start picture. |
 | `QB_SIGMA_IDX` | 0,1,3 in qb_fast30.sh | Which of the adapter's trained noise levels to run. Empty = all of them. |
-| `QB_VAE_LOCAL / QB_VAE_OUT` | 1 / yuv420 in qb_fast30.sh | Decode, stitch and convert colour on the chips. Old path: 0 / uint8. |
+| `QB_VAE_LOCAL / QB_VAE_OUT` | 1 / yuv420 in qb_fast30.sh | Decode, stitch and convert color on the chips. Old path: 0 / uint8. |
 | `QB_BED / QB_BED_DB` | 1 / 20.5 | Sound bed pre-pass and how far under the voice it is mixed (dB). Needs a "bed" prompt in the case. |
 | `QB_FIS / QB_FIS_STEPS / QB_FIS_TAIL` | off | Frame skipping. Best found: QB_FIS=3 QB_FIS_STEPS=0 QB_FIS_TAIL=10 (34.1 s). |
 | `QB_CASES / QB_REPS` | all / 99 | Limit a run to some case ids, or to fewer repeats per case. |

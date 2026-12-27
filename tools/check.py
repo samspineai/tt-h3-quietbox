@@ -4,7 +4,7 @@ usage: check.py <run on the box, e.g. sc_pir_t8d> <prefix pir|chef> [N=6]
   pulls results.json + the clips into out/<run>/<prefix>N.mp4
   words    speech-to-text on each clip against the script lines for that clip (share of script words heard, in order)
   joins    last frame of clip n next to the first frame of clip n+1, with their mean difference (0-255)
-  colour   mean brightness / saturation of each clip's first and last frame (drift down the chain shows here)
+  color   mean brightness / saturation of each clip's first and last frame (drift down the chain shows here)
   writes out/<run>/joins.jpg, out/<run>/contact.jpg (a frame every 5 s), out/<run>/check.json"""
 import difflib
 import json

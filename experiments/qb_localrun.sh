@@ -1,5 +1,5 @@
 #!/bin/bash
-# QuietBox: neighbour-only attention. qb_local.py on TT's regular attention op.
+# QuietBox: neighbor-only attention. qb_local.py on TT's regular attention op.
 # 1) exactness: window covers everything -> must match dense; 2) speed at 30 s (5 passes); 3) 30 s own-voice
 # teddy Turbo clips; 4) the full 49-step 30 s own-voice teddy. Shared chip lock; stops (no reset) if tt-smi
 # does not see 4 chips, or if the exactness check fails.

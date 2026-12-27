@@ -4,7 +4,7 @@ Clip n+1 starts ON the last frame of clip n, so its first frame (and the matchin
 join. The sound gets a 0.12 s fade out / fade in at each join (only the sound bed is there: the voice starts 0.5 s in and
 ends about 0.9 s before the end of every clip). One re-encode at high quality.
 usage: join.py <folder with <prefix>1..N .mp4> <prefix> <out.mp4> [N=6]
-MATCH=1 in the environment: colour match down the chain. The model redraws its start picture a touch more saturated than
+MATCH=1 in the environment: color match down the chain. The model redraws its start picture a touch more saturated than
 it was given (about +4% per join, measured 12-21), which builds up over 5 joins. Each clip's first frame is the SAME
 picture as the previous clip's last frame, so a per-channel gain + offset that maps one onto the other (mean and spread)
 is measured at every join and applied, accumulated, to the later clip."""

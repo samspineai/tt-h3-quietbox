@@ -1,5 +1,5 @@
 #!/bin/bash
-# QuietBox: neighbour-only attention (4.4 s window) + 8-bit weights together. 30 s: 5-pass speed check, then the own-voice teddy Turbo and full 49 steps. Shared chip lock; stops
+# QuietBox: neighbor-only attention (4.4 s window) + 8-bit weights together. 30 s: 5-pass speed check, then the own-voice teddy Turbo and full 49 steps. Shared chip lock; stops
 # (no card reset) if tt-smi does not see 4 chips.
 K=${QB_H3_HOME:?set QB_H3_HOME to the kit folder}
 LOG=$K/queue.log

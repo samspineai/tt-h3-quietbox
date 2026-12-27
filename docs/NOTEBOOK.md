@@ -13,7 +13,7 @@ The goal was speed: the shortest time from prompt to a finished 30 second clip w
 | Few-step adapter (8 steps, then 4, then 3 of the 4) | 94.6 s to 54.6 s, then about 9 s more |
 | Second link between chips | 3 percent |
 | Full attention on step 1 only, window after | Steady room for 30 s at a cost of 4 s |
-| Decoder, stitch and colour conversion on the chips | About 4 s |
+| Decoder, stitch and color conversion on the chips | About 4 s |
 | All weights stay on the chips, text model in 8-bit | About 7 s |
 | Sound bed from a second, tiny pass | Ambient sound for 7 s |
 | Frame skipping in step 1 | 41.1 s to 34.1 s |
@@ -27,7 +27,7 @@ The goal was speed: the shortest time from prompt to a finished 30 second clip w
 | The stock attention mask path for a window | Slower than dense attention on this release |
 | 2 steps | Picture smears or breaks into blocks |
 | 49 steps with full attention | 732 s and not better than 8 steps |
-| Frame skipping on more than the first step | Flicker, colour fringes, less movement |
+| Frame skipping on more than the first step | Flicker, color fringes, less movement |
 | Splitting a 30 s clip into two 15 s clips | No gain on one machine (113 s against 110 s) |
 | Locking a mixed voice plus sound track | Picture smears, and the encode takes 41 s |
 
@@ -43,7 +43,7 @@ The goal was speed: the shortest time from prompt to a finished 30 second clip w
 ## 12-17: clips past 15 seconds
 
 - H3 is built for clips up to 15 s. A 30.7 s clip with full attention is slow, so `qb_local.py` cuts the clip into
-  parts and lets each part see only its neighbours (about 4.4 s either side).
+  parts and lets each part see only its neighbors (about 4.4 s either side).
 - 8-bit weights for the big linear layers (`QB_QUANT=w8`).
 - Voice lock (`qb_lock.py`): a voice track is encoded with H3's own sound encoder and held fixed at every step.
   The model draws lips and action to match. Scores of the voice envelope against the track: 0.93 to 0.95.
@@ -85,7 +85,7 @@ Low-fidelity maths in attention hung chip 0 ("device timeout"). A chip reset cle
 The first run after a new adapter merges it into the weights (about 3 minutes, once).
 
 **Background drift.** With the window on every step, the room changed every 5 seconds or so, because no part of the
-clip ever saw the whole clip. Tests (`results/day1_anchor8.json` and neighbours), drift score lower is steadier:
+clip ever saw the whole clip. Tests (`results/day1_anchor8.json` and neighbors), drift score lower is steadier:
 
 | Setting | Seconds | Drift |
 |---|---|---|
@@ -105,7 +105,7 @@ encode cost 31 s at 640x384, so nothing was saved. A small trained enlarger woul
 
 ## 12-19: decoder on the chips
 
-`qb_vae.py`: each chip decodes one time slice, stitches the tiles and converts colour on the chip. 54.3 to 56.8 s
+`qb_vae.py`: each chip decodes one time slice, stitches the tiles and converts color on the chip. 54.3 to 56.8 s
 per clip, about 4 s less than stitching on the host, same pictures.
 
 ## 12-20: weights stay loaded, three steps, sound
@@ -136,11 +136,11 @@ is set by the power limit. Read the clock during the load, not between operation
 | Same with only the last 3 layers plain | 32.2 | Fast action smears |
 | Every 5th frame | 31.5 | Softer |
 | Middle step only | 37.0 | Hazy, flicker |
-| First and middle step | 27.1 | Faster than playback, but flicker and colour fringes |
+| First and middle step | 27.1 | Faster than playback, but flicker and color fringes |
 | Every 2nd frame | | Out of chip memory with weights resident |
 
 A probe run showed why later steps cannot take it: a layer's update at one frame cannot be rebuilt from its
-neighbours (error 35 to 45 percent in early layers, near 100 percent from layer 29 on). Step 1 tolerates it because
+neighbors (error 35 to 45 percent in early layers, near 100 percent from layer 29 on). Step 1 tolerates it because
 two full steps follow.
 
 **Sound.** The voice lock freezes the whole soundtrack, so between lines the clip was silent. What worked: the same
@@ -164,7 +164,7 @@ speech-to-text. Pictures are bit-identical to the voice-only run.
 
 Two scenes of 6 chained clips each (each clip starts on the last frame of the one before, `image_from` in the case
 plus `QB_SAVE_LAST=1`): 183.8 s of video in about 15.4 minutes of chip time, with sound. Characters, set and props
-held across all joins. Colours grow richer down the chain; `tools/join.py` can correct each join.
+held across all joins. Colors grow richer down the chain; `tools/join.py` can correct each join.
 
 ## 12-22: the better look for less
 
