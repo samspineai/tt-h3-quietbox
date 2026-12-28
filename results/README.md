@@ -23,6 +23,7 @@ Times are seconds per 30.7 s clip at 640x384.
 | `f6b_s1` | 6 | 37.0 | 36.3 | 39.3 | 3 | Frame skipping in the middle step only. |
 | `fis_probe` | 1 | 98.9 | 98.9 | 98.9 | 3 | Probe run that measures the frame skipping error per layer. |
 | `mem_s4c8` | 3 | 54.9 | 52.8 | 56.2 | 4 | Cheaper step 1 alone, 4 steps. |
+| `people30` | 8 | 48.4 | 46.4 | 52.8 | 3 | People talking to camera, the default with the sound bed. 4 scenes x 2 seeds. |
 | `res_te8` | 3 | 51.7 | 50.7 | 53.4 | 4 | Weights resident + 8-bit text model, 4 steps. |
 | `sd_s4` | 6 | 51.6 | 50.9 | 53.7 | 4 | Two-person scenes on new seeds, 4 of 8 steps. |
 | `sd_st8` | 6 | 94.9 | 94.2 | 97.0 | 8 | Two-person scenes on new seeds, all 8 steps. |
@@ -34,3 +35,14 @@ Times are seconds per 30.7 s clip at 640x384.
 | `steps2` | 6 | 37.7 | 36.9 | 38.0 | 2 | Plain shorter step grid, 2 steps. |
 | `steps3` | 6 | 45.9 | 44.6 | 46.7 | 3 | Plain shorter step grid, 3 steps. |
 | `stfull` | 2 | 732.3 | 723.6 | 741.1 | 49 | Full model, 49 steps, full attention, 2 scenes. |
+
+Shorter clips, sound by the model (no voice track). Times are seconds per 15.1 s clip at 640x384, second clip at
+this length.
+
+| Run | Clips | Mean s | Min | Max | Steps | What it is |
+|---|---|---|---|---|---|---|
+| `native15_full` | 2 | 18.0 | 17.9 | 18.1 | 3 | Full attention on every step. What `qb_make.sh` uses up to 15 s. |
+| `native15_win` | 2 | 17.6 | 17.6 | 17.7 | 3 | The 30 s neighbor window. |
+| `native15_full4` | 2 | 23.3 | 23.3 | 23.4 | 4 | Full attention, all 4 steps. |
+
+`make_check_1228.json` lists the 17 clips made when every `qb_make.sh` option was run from a clean copy of `kit/`.

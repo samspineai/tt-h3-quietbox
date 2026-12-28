@@ -1,0 +1,698 @@
+{
+  "group": "people30",
+  "about": "12-27: people talking to camera in close-up, the default 30 s recipe unchanged (same settings as fixed6, with sound bed); 4 scenes x 2 starting noises, Kokoro voice locked per scene. kit/cases.json keeps two of the eight cases (pp-host-b, pp-grandpa).",
+  "weights": "~/.cache/huggingface/hub/models--MiniMaxAI--MiniMax-H3/snapshots/12253298adb81e36757eabebb81d2ba1c0cc70cc",
+  "placement": "4x1 ring, TP=4 axis 0, SP=1, 2 link(s), stages evicted (coresident=False), VAE out yuv420",
+  "rows": [
+    {
+      "case": "pp-host",
+      "repeat": 0,
+      "cold": true,
+      "request_seconds": 50.558917492000035,
+      "export_seconds": 0.4958486719999655,
+      "stages_seconds": {
+        "encode_prompt": 2.6760780339999997,
+        "_prepare_text_encoder": 0.0011560410000015509,
+        "_prepare_transformer": 0.0010537819999854037,
+        "_denoise": 37.40161492499999,
+        "_prepare_audio_decoder": 0.0006715829999563994,
+        "_decode_audio": 1.1530765769999505,
+        "_decode_video": 9.298219989999978,
+        "other": 0.027046560000172803
+      },
+      "num_frames": 736,
+      "video_seconds": 30.666666666666668,
+      "width": 640,
+      "height": 384,
+      "scheduler_points": 5,
+      "forwards": 3,
+      "sigma_idx": [
+        0,
+        1,
+        3
+      ],
+      "seed": 82001,
+      "prompt": "A realistic live-action close-up, head and shoulders, of a friendly woman in her early thirties with shoulder-length dark curly hair and a mustard yellow sweater, sitting on a sofa in a cozy living room with green plants and a warm lamp softly out of focus behind her. Her whole face is clearly visible and sharp. She looks straight into the camera like a video blogger, smiles, raises her eyebrows and makes small hand gestures while she talks. Steady camera, shallow depth of field, soft natural light. The speech audio is provided: the woman SPEAKS the provided audio straight to camera, lips matching every word and breath exactly, with natural blinks and small head movements; nobody else speaks. The words being spoken: \"Hi there. Quick thing before you scroll past. I am not a real person. Every frame of this video was drawn by an open video model, running on four Tenstorrent chips inside one desktop computer. Thirty seconds of video, lips matched to this voice, made in under a minute. No giant graphics card. No cloud. Pretty wild, right? Okay. You can keep scrolling now.\" Realistic live-action footage, natural skin texture with fine lines and pores, real hair, subtle facial motion, one continuous shot, quiet room sound, no music, no subtitles, no on-screen text.",
+      "image": null,
+      "mp4": "pp-host-0.mp4",
+      "started": 1798470899.1011238,
+      "finished": 1798470950.1559432,
+      "links": 2,
+      "local": {
+        "chunk": 31,
+        "ctx": 31,
+        "anchor": 0,
+        "causal": false,
+        "dense_steps": 1,
+        "frames": 217,
+        "rows_per_frame": 240,
+        "video_start": 2723,
+        "pieces": 8,
+        "attention_work_vs_dense": 0.448,
+        "attention_calls": 150
+      },
+      "audio_lock": {
+        "track": "${QB_H3_HOME}/lock/people30/host_rows.pt",
+        "rows": [
+          2454,
+          32
+        ]
+      },
+      "vae": {
+        "local_stitch": true,
+        "chunks": 43,
+        "tiles_per_chunk": 6,
+        "waves": 11
+      },
+      "bed": {
+        "seconds": 10.48567788599999,
+        "seed": 92001,
+        "size": 256,
+        "db": 20.5,
+        "gain": 3.0,
+        "speech_rms": 0.07934898138046265,
+        "bed_rms": 0.0005786377587355673,
+        "peak": 0.6276071071624756
+      },
+      "resident": {
+        "dit_cast": 150,
+        "te_cast": 250,
+        "coresident": true,
+        "te8": true
+      },
+      "quant": {
+        "mode": "w8",
+        "linears": 150,
+        "layers": [
+          "to_qkv",
+          "ff1",
+          "ff2"
+        ]
+      }
+    },
+    {
+      "case": "pp-barista",
+      "repeat": 0,
+      "cold": true,
+      "request_seconds": 52.76701599499995,
+      "export_seconds": 0.4254735829999845,
+      "stages_seconds": {
+        "encode_prompt": 1.6215850199999409,
+        "_prepare_text_encoder": 0.001152825000019675,
+        "_prepare_transformer": 0.001250047999974413,
+        "_denoise": 41.84440291400006,
+        "_prepare_audio_decoder": 0.0006927839999661956,
+        "_decode_audio": 0.9948110610000072,
+        "_decode_video": 8.277795939000043,
+        "other": 0.02532540399994332
+      },
+      "num_frames": 736,
+      "video_seconds": 30.666666666666668,
+      "width": 640,
+      "height": 384,
+      "scheduler_points": 5,
+      "forwards": 3,
+      "sigma_idx": [
+        0,
+        1,
+        3
+      ],
+      "seed": 82002,
+      "prompt": "A realistic live-action close-up, head and shoulders, of a barista in his late twenties with short brown hair, light stubble and a dark green apron over a gray t-shirt, leaning on the counter of a small coffee shop in warm morning light, an espresso machine and shelves of cups softly out of focus behind him. His whole face is clearly visible and sharp. He looks straight into the camera and talks in a dry, friendly way, raising one eyebrow, shaking his head a little and ending with a smile. Steady camera, shallow depth of field. The speech audio is provided: the barista SPEAKS the provided audio straight to camera, lips matching every word and breath exactly, with natural blinks and small head movements; nobody else speaks. The words being spoken: \"Okay, real talk. If you order a large oat milk, half caff, extra hot, no foam latte, I will make it. I will even smile. But inside, a small part of me is filing a complaint. You know what never causes trouble? A plain black coffee. It is honest. It is fast. It has never once asked for cinnamon on one side only. Anyway. What can I get you?\" Realistic live-action footage, natural skin texture with fine lines and pores, real hair, subtle facial motion, one continuous shot, coffee shop sounds, no music, no subtitles, no on-screen text.",
+      "image": null,
+      "mp4": "pp-barista-0.mp4",
+      "started": 1798470973.4794068,
+      "finished": 1798471026.6719506,
+      "links": 2,
+      "local": {
+        "chunk": 31,
+        "ctx": 31,
+        "anchor": 0,
+        "causal": false,
+        "dense_steps": 1,
+        "frames": 217,
+        "rows_per_frame": 240,
+        "video_start": 2744,
+        "pieces": 8,
+        "attention_work_vs_dense": 0.448,
+        "attention_calls": 150
+      },
+      "audio_lock": {
+        "track": "${QB_H3_HOME}/lock/people30/barista_rows.pt",
+        "rows": [
+          2454,
+          32
+        ]
+      },
+      "vae": {
+        "local_stitch": true,
+        "chunks": 43,
+        "tiles_per_chunk": 6,
+        "waves": 11
+      },
+      "bed": {
+        "seconds": 9.242115721999994,
+        "seed": 92002,
+        "size": 256,
+        "db": 20.5,
+        "gain": 0.44135553742510164,
+        "speech_rms": 0.07146768271923065,
+        "bed_rms": 0.015286959707736969,
+        "peak": 0.632502555847168
+      },
+      "resident": {
+        "dit_cast": 150,
+        "te_cast": 250,
+        "coresident": true,
+        "te8": true
+      },
+      "quant": {
+        "mode": "w8",
+        "linears": 150,
+        "layers": [
+          "to_qkv",
+          "ff1",
+          "ff2"
+        ]
+      }
+    },
+    {
+      "case": "pp-grandpa",
+      "repeat": 0,
+      "cold": true,
+      "request_seconds": 46.36951694800001,
+      "export_seconds": 0.4152034859999958,
+      "stages_seconds": {
+        "encode_prompt": 0.13940121399997452,
+        "_prepare_text_encoder": 0.0011436170000251877,
+        "_prepare_transformer": 0.001164894000055483,
+        "_denoise": 37.90695388300003,
+        "_prepare_audio_decoder": 0.0006444180000357846,
+        "_decode_audio": 0.8058440949999408,
+        "_decode_video": 7.491207545999998,
+        "other": 0.0231572809999534
+      },
+      "num_frames": 736,
+      "video_seconds": 30.666666666666668,
+      "width": 640,
+      "height": 384,
+      "scheduler_points": 5,
+      "forwards": 3,
+      "sigma_idx": [
+        0,
+        1,
+        3
+      ],
+      "seed": 82003,
+      "prompt": "A realistic live-action close-up, head and shoulders, of a kind grandfather in his seventies with white hair, a short white beard, round glasses and a brown knitted cardigan, sitting in an armchair in a warm study, a bookshelf and a glowing lamp softly out of focus behind him. His whole face is clearly visible and sharp. He looks straight into the camera and tells a story with a twinkle in his eye, chuckling, lifting a finger to make a point and smiling warmly at the end. Steady camera, shallow depth of field, warm evening light. The speech audio is provided: the grandfather SPEAKS the provided audio straight to camera, lips matching every word and breath exactly, with natural blinks and small head movements; nobody else speaks. The words being spoken: \"When I was your age, we waited a whole week to see our photographs. A week! You posted the film off, and then you waited. And half of them came back with a thumb over the lens. Now my granddaughter takes forty pictures of her lunch before she eats it. And do you know what? The lunch looks lovely. Cold. But lovely.\" Realistic live-action footage, natural skin texture with fine lines and pores, real hair, subtle facial motion, one continuous shot, quiet fireside sound, no music, no subtitles, no on-screen text.",
+      "image": null,
+      "mp4": "pp-grandpa-0.mp4",
+      "started": 1798471026.6728349,
+      "finished": 1798471073.4576156,
+      "links": 2,
+      "local": {
+        "chunk": 31,
+        "ctx": 31,
+        "anchor": 0,
+        "causal": false,
+        "dense_steps": 1,
+        "frames": 217,
+        "rows_per_frame": 240,
+        "video_start": 2733,
+        "pieces": 8,
+        "attention_work_vs_dense": 0.448,
+        "attention_calls": 150
+      },
+      "audio_lock": {
+        "track": "${QB_H3_HOME}/lock/people30/grandpa_rows.pt",
+        "rows": [
+          2454,
+          32
+        ]
+      },
+      "vae": {
+        "local_stitch": true,
+        "chunks": 43,
+        "tiles_per_chunk": 6,
+        "waves": 11
+      },
+      "bed": {
+        "seconds": 7.479330297000047,
+        "seed": 92003,
+        "size": 256,
+        "db": 20.5,
+        "gain": 3.0,
+        "speech_rms": 0.12898953258991241,
+        "bed_rms": 0.0031631868332624435,
+        "peak": 0.6881211400032043
+      },
+      "resident": {
+        "dit_cast": 150,
+        "te_cast": 250,
+        "coresident": true,
+        "te8": true
+      },
+      "quant": {
+        "mode": "w8",
+        "linears": 150,
+        "layers": [
+          "to_qkv",
+          "ff1",
+          "ff2"
+        ]
+      }
+    },
+    {
+      "case": "pp-news",
+      "repeat": 0,
+      "cold": true,
+      "request_seconds": 46.921964523999975,
+      "export_seconds": 0.40998778599998786,
+      "stages_seconds": {
+        "encode_prompt": 0.12719612299997607,
+        "_prepare_text_encoder": 0.001155028000027869,
+        "_prepare_transformer": 0.001112715000033404,
+        "_denoise": 38.46659814700001,
+        "_prepare_audio_decoder": 0.0006814150000309382,
+        "_decode_audio": 0.8119471230000386,
+        "_decode_video": 7.490492633999963,
+        "other": 0.022781338999891432
+      },
+      "num_frames": 736,
+      "video_seconds": 30.666666666666668,
+      "width": 640,
+      "height": 384,
+      "scheduler_points": 5,
+      "forwards": 3,
+      "sigma_idx": [
+        0,
+        1,
+        3
+      ],
+      "seed": 82004,
+      "prompt": "A realistic live-action close-up, head and shoulders, of a television news presenter in her forties with a neat blonde bob and a navy blazer, sitting at a news desk in a modern studio, soft blue studio lights and a blurred city skyline at night behind her, with no logos and no captions anywhere. Her whole face is clearly visible and sharp. She looks straight into the camera and reads the news in a calm, completely serious way, with small nods and a tiny polite smile at the end. Steady camera, broadcast lighting. The speech audio is provided: the presenter SPEAKS the provided audio straight to camera, lips matching every word and breath exactly, with natural blinks and small head movements; nobody else speaks. The words being spoken: \"Good evening. Our top story tonight. A local man has found the end of the sticky tape on his very first try. Witnesses describe the scene as calm, then emotional. In other news, a cat has sat in a box. Experts confirm the box was too small, and that the cat does not care. And finally, the weather. There will be some. Good night.\" Realistic live-action footage, natural skin texture with fine lines and pores, real hair, subtle facial motion, one continuous shot, quiet studio sound, no music, no subtitles, no on-screen text.",
+      "image": null,
+      "mp4": "pp-news-0.mp4",
+      "started": 1798471073.458535,
+      "finished": 1798471120.7905457,
+      "links": 2,
+      "local": {
+        "chunk": 31,
+        "ctx": 31,
+        "anchor": 0,
+        "causal": false,
+        "dense_steps": 1,
+        "frames": 217,
+        "rows_per_frame": 240,
+        "video_start": 2726,
+        "pieces": 8,
+        "attention_work_vs_dense": 0.448,
+        "attention_calls": 150
+      },
+      "audio_lock": {
+        "track": "${QB_H3_HOME}/lock/people30/news_rows.pt",
+        "rows": [
+          2454,
+          32
+        ]
+      },
+      "vae": {
+        "local_stitch": true,
+        "chunks": 43,
+        "tiles_per_chunk": 6,
+        "waves": 11
+      },
+      "bed": {
+        "seconds": 7.5426799220000476,
+        "seed": 92004,
+        "size": 256,
+        "db": 20.5,
+        "gain": 3.0,
+        "speech_rms": 0.08804754167795181,
+        "bed_rms": 0.0008925714064389467,
+        "peak": 0.5870300531387329
+      },
+      "resident": {
+        "dit_cast": 150,
+        "te_cast": 250,
+        "coresident": true,
+        "te8": true
+      },
+      "quant": {
+        "mode": "w8",
+        "linears": 150,
+        "layers": [
+          "to_qkv",
+          "ff1",
+          "ff2"
+        ]
+      }
+    },
+    {
+      "case": "pp-host-b",
+      "repeat": 0,
+      "cold": true,
+      "request_seconds": 47.22041478400001,
+      "export_seconds": 0.43240886699999237,
+      "stages_seconds": {
+        "encode_prompt": 0.12729546999997865,
+        "_prepare_text_encoder": 0.0011432670000317557,
+        "_prepare_transformer": 0.0010802959999978157,
+        "_denoise": 38.724380137000026,
+        "_prepare_audio_decoder": 0.0006728000000180145,
+        "_decode_audio": 0.8146058149999931,
+        "_decode_video": 7.530276647999983,
+        "other": 0.020960350999985167
+      },
+      "num_frames": 736,
+      "video_seconds": 30.666666666666668,
+      "width": 640,
+      "height": 384,
+      "scheduler_points": 5,
+      "forwards": 3,
+      "sigma_idx": [
+        0,
+        1,
+        3
+      ],
+      "seed": 82101,
+      "prompt": "A realistic live-action close-up, head and shoulders, of a friendly woman in her early thirties with shoulder-length dark curly hair and a mustard yellow sweater, sitting on a sofa in a cozy living room with green plants and a warm lamp softly out of focus behind her. Her whole face is clearly visible and sharp. She looks straight into the camera like a video blogger, smiles, raises her eyebrows and makes small hand gestures while she talks. Steady camera, shallow depth of field, soft natural light. The speech audio is provided: the woman SPEAKS the provided audio straight to camera, lips matching every word and breath exactly, with natural blinks and small head movements; nobody else speaks. The words being spoken: \"Hi there. Quick thing before you scroll past. I am not a real person. Every frame of this video was drawn by an open video model, running on four Tenstorrent chips inside one desktop computer. Thirty seconds of video, lips matched to this voice, made in under a minute. No giant graphics card. No cloud. Pretty wild, right? Okay. You can keep scrolling now.\" Realistic live-action footage, natural skin texture with fine lines and pores, real hair, subtle facial motion, one continuous shot, quiet room sound, no music, no subtitles, no on-screen text.",
+      "image": null,
+      "mp4": "pp-host-b-0.mp4",
+      "started": 1798471120.791503,
+      "finished": 1798471168.4443774,
+      "links": 2,
+      "local": {
+        "chunk": 31,
+        "ctx": 31,
+        "anchor": 0,
+        "causal": false,
+        "dense_steps": 1,
+        "frames": 217,
+        "rows_per_frame": 240,
+        "video_start": 2723,
+        "pieces": 8,
+        "attention_work_vs_dense": 0.448,
+        "attention_calls": 150
+      },
+      "audio_lock": {
+        "track": "${QB_H3_HOME}/lock/people30/host_rows.pt",
+        "rows": [
+          2454,
+          32
+        ]
+      },
+      "vae": {
+        "local_stitch": true,
+        "chunks": 43,
+        "tiles_per_chunk": 6,
+        "waves": 11
+      },
+      "bed": {
+        "seconds": 7.573223671000051,
+        "seed": 92001,
+        "size": 256,
+        "db": 20.5,
+        "gain": 3.0,
+        "speech_rms": 0.07934898138046265,
+        "bed_rms": 0.0005786377587355673,
+        "peak": 0.6276071071624756
+      },
+      "resident": {
+        "dit_cast": 150,
+        "te_cast": 250,
+        "coresident": true,
+        "te8": true
+      },
+      "quant": {
+        "mode": "w8",
+        "linears": 150,
+        "layers": [
+          "to_qkv",
+          "ff1",
+          "ff2"
+        ]
+      }
+    },
+    {
+      "case": "pp-barista-b",
+      "repeat": 0,
+      "cold": true,
+      "request_seconds": 47.48893961400006,
+      "export_seconds": 0.4011100660000011,
+      "stages_seconds": {
+        "encode_prompt": 0.12958190399996283,
+        "_prepare_text_encoder": 0.001234042000021418,
+        "_prepare_transformer": 0.0010754060000408572,
+        "_denoise": 38.92103348400002,
+        "_prepare_audio_decoder": 0.0006668460000582854,
+        "_decode_audio": 0.8040202390000104,
+        "_decode_video": 7.609636116000047,
+        "other": 0.021691576999899098
+      },
+      "num_frames": 736,
+      "video_seconds": 30.666666666666668,
+      "width": 640,
+      "height": 384,
+      "scheduler_points": 5,
+      "forwards": 3,
+      "sigma_idx": [
+        0,
+        1,
+        3
+      ],
+      "seed": 82102,
+      "prompt": "A realistic live-action close-up, head and shoulders, of a barista in his late twenties with short brown hair, light stubble and a dark green apron over a gray t-shirt, leaning on the counter of a small coffee shop in warm morning light, an espresso machine and shelves of cups softly out of focus behind him. His whole face is clearly visible and sharp. He looks straight into the camera and talks in a dry, friendly way, raising one eyebrow, shaking his head a little and ending with a smile. Steady camera, shallow depth of field. The speech audio is provided: the barista SPEAKS the provided audio straight to camera, lips matching every word and breath exactly, with natural blinks and small head movements; nobody else speaks. The words being spoken: \"Okay, real talk. If you order a large oat milk, half caff, extra hot, no foam latte, I will make it. I will even smile. But inside, a small part of me is filing a complaint. You know what never causes trouble? A plain black coffee. It is honest. It is fast. It has never once asked for cinnamon on one side only. Anyway. What can I get you?\" Realistic live-action footage, natural skin texture with fine lines and pores, real hair, subtle facial motion, one continuous shot, coffee shop sounds, no music, no subtitles, no on-screen text.",
+      "image": null,
+      "mp4": "pp-barista-b-0.mp4",
+      "started": 1798471168.4453793,
+      "finished": 1798471216.3354785,
+      "links": 2,
+      "local": {
+        "chunk": 31,
+        "ctx": 31,
+        "anchor": 0,
+        "causal": false,
+        "dense_steps": 1,
+        "frames": 217,
+        "rows_per_frame": 240,
+        "video_start": 2744,
+        "pieces": 8,
+        "attention_work_vs_dense": 0.448,
+        "attention_calls": 150
+      },
+      "audio_lock": {
+        "track": "${QB_H3_HOME}/lock/people30/barista_rows.pt",
+        "rows": [
+          2454,
+          32
+        ]
+      },
+      "vae": {
+        "local_stitch": true,
+        "chunks": 43,
+        "tiles_per_chunk": 6,
+        "waves": 11
+      },
+      "bed": {
+        "seconds": 7.5965172619999635,
+        "seed": 92002,
+        "size": 256,
+        "db": 20.5,
+        "gain": 0.44135553742510164,
+        "speech_rms": 0.07146768271923065,
+        "bed_rms": 0.015286959707736969,
+        "peak": 0.632502555847168
+      },
+      "resident": {
+        "dit_cast": 150,
+        "te_cast": 250,
+        "coresident": true,
+        "te8": true
+      },
+      "quant": {
+        "mode": "w8",
+        "linears": 150,
+        "layers": [
+          "to_qkv",
+          "ff1",
+          "ff2"
+        ]
+      }
+    },
+    {
+      "case": "pp-grandpa-b",
+      "repeat": 0,
+      "cold": true,
+      "request_seconds": 47.88781002500002,
+      "export_seconds": 0.41869631400004437,
+      "stages_seconds": {
+        "encode_prompt": 0.12777285399999982,
+        "_prepare_text_encoder": 0.0011587799999688286,
+        "_prepare_transformer": 0.001071722000006048,
+        "_denoise": 39.23934348700004,
+        "_prepare_audio_decoder": 0.0006524399998397712,
+        "_decode_audio": 0.8073460269999941,
+        "_decode_video": 7.6893457139999555,
+        "other": 0.021119001000215576
+      },
+      "num_frames": 736,
+      "video_seconds": 30.666666666666668,
+      "width": 640,
+      "height": 384,
+      "scheduler_points": 5,
+      "forwards": 3,
+      "sigma_idx": [
+        0,
+        1,
+        3
+      ],
+      "seed": 82103,
+      "prompt": "A realistic live-action close-up, head and shoulders, of a kind grandfather in his seventies with white hair, a short white beard, round glasses and a brown knitted cardigan, sitting in an armchair in a warm study, a bookshelf and a glowing lamp softly out of focus behind him. His whole face is clearly visible and sharp. He looks straight into the camera and tells a story with a twinkle in his eye, chuckling, lifting a finger to make a point and smiling warmly at the end. Steady camera, shallow depth of field, warm evening light. The speech audio is provided: the grandfather SPEAKS the provided audio straight to camera, lips matching every word and breath exactly, with natural blinks and small head movements; nobody else speaks. The words being spoken: \"When I was your age, we waited a whole week to see our photographs. A week! You posted the film off, and then you waited. And half of them came back with a thumb over the lens. Now my granddaughter takes forty pictures of her lunch before she eats it. And do you know what? The lunch looks lovely. Cold. But lovely.\" Realistic live-action footage, natural skin texture with fine lines and pores, real hair, subtle facial motion, one continuous shot, quiet fireside sound, no music, no subtitles, no on-screen text.",
+      "image": null,
+      "mp4": "pp-grandpa-b-0.mp4",
+      "started": 1798471216.3365002,
+      "finished": 1798471264.6430578,
+      "links": 2,
+      "local": {
+        "chunk": 31,
+        "ctx": 31,
+        "anchor": 0,
+        "causal": false,
+        "dense_steps": 1,
+        "frames": 217,
+        "rows_per_frame": 240,
+        "video_start": 2733,
+        "pieces": 8,
+        "attention_work_vs_dense": 0.448,
+        "attention_calls": 150
+      },
+      "audio_lock": {
+        "track": "${QB_H3_HOME}/lock/people30/grandpa_rows.pt",
+        "rows": [
+          2454,
+          32
+        ]
+      },
+      "vae": {
+        "local_stitch": true,
+        "chunks": 43,
+        "tiles_per_chunk": 6,
+        "waves": 11
+      },
+      "bed": {
+        "seconds": 7.660186091000014,
+        "seed": 92003,
+        "size": 256,
+        "db": 20.5,
+        "gain": 3.0,
+        "speech_rms": 0.12898953258991241,
+        "bed_rms": 0.0031631868332624435,
+        "peak": 0.6881211400032043
+      },
+      "resident": {
+        "dit_cast": 150,
+        "te_cast": 250,
+        "coresident": true,
+        "te8": true
+      },
+      "quant": {
+        "mode": "w8",
+        "linears": 150,
+        "layers": [
+          "to_qkv",
+          "ff1",
+          "ff2"
+        ]
+      }
+    },
+    {
+      "case": "pp-news-b",
+      "repeat": 0,
+      "cold": true,
+      "request_seconds": 48.10047436399998,
+      "export_seconds": 0.43080747799990604,
+      "stages_seconds": {
+        "encode_prompt": 0.12556613000003836,
+        "_prepare_text_encoder": 0.0011335079999525988,
+        "_prepare_transformer": 0.0010934279999901264,
+        "_denoise": 39.49143493400004,
+        "_prepare_audio_decoder": 0.0006038349998789272,
+        "_decode_audio": 0.8060119939999595,
+        "_decode_video": 7.653111173999946,
+        "other": 0.021519361000173376
+      },
+      "num_frames": 736,
+      "video_seconds": 30.666666666666668,
+      "width": 640,
+      "height": 384,
+      "scheduler_points": 5,
+      "forwards": 3,
+      "sigma_idx": [
+        0,
+        1,
+        3
+      ],
+      "seed": 82104,
+      "prompt": "A realistic live-action close-up, head and shoulders, of a television news presenter in her forties with a neat blonde bob and a navy blazer, sitting at a news desk in a modern studio, soft blue studio lights and a blurred city skyline at night behind her, with no logos and no captions anywhere. Her whole face is clearly visible and sharp. She looks straight into the camera and reads the news in a calm, completely serious way, with small nods and a tiny polite smile at the end. Steady camera, broadcast lighting. The speech audio is provided: the presenter SPEAKS the provided audio straight to camera, lips matching every word and breath exactly, with natural blinks and small head movements; nobody else speaks. The words being spoken: \"Good evening. Our top story tonight. A local man has found the end of the sticky tape on his very first try. Witnesses describe the scene as calm, then emotional. In other news, a cat has sat in a box. Experts confirm the box was too small, and that the cat does not care. And finally, the weather. There will be some. Good night.\" Realistic live-action footage, natural skin texture with fine lines and pores, real hair, subtle facial motion, one continuous shot, quiet studio sound, no music, no subtitles, no on-screen text.",
+      "image": null,
+      "mp4": "pp-news-b-0.mp4",
+      "started": 1798471264.6441028,
+      "finished": 1798471313.1754403,
+      "links": 2,
+      "local": {
+        "chunk": 31,
+        "ctx": 31,
+        "anchor": 0,
+        "causal": false,
+        "dense_steps": 1,
+        "frames": 217,
+        "rows_per_frame": 240,
+        "video_start": 2726,
+        "pieces": 8,
+        "attention_work_vs_dense": 0.448,
+        "attention_calls": 150
+      },
+      "audio_lock": {
+        "track": "${QB_H3_HOME}/lock/people30/news_rows.pt",
+        "rows": [
+          2454,
+          32
+        ]
+      },
+      "vae": {
+        "local_stitch": true,
+        "chunks": 43,
+        "tiles_per_chunk": 6,
+        "waves": 11
+      },
+      "bed": {
+        "seconds": 7.7099290209999936,
+        "seed": 92004,
+        "size": 256,
+        "db": 20.5,
+        "gain": 3.0,
+        "speech_rms": 0.08804754167795181,
+        "bed_rms": 0.0008925714064389467,
+        "peak": 0.5870300531387329
+      },
+      "resident": {
+        "dit_cast": 150,
+        "te_cast": 250,
+        "coresident": true,
+        "te8": true
+      },
+      "quant": {
+        "mode": "w8",
+        "linears": 150,
+        "layers": [
+          "to_qkv",
+          "ff1",
+          "ff2"
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "construct_seconds": 6.5426108340000155
+}

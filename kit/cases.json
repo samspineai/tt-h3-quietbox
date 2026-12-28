@@ -1703,6 +1703,74 @@
      "scene": "rooftop"
     }
    ]
+  },
+  {
+   "id": "people30",
+   "about": "12-27: people talking to camera in close-up, the default 30 s recipe unchanged (same settings as fixed6, with sound bed). Two of the scenes that were run; their clips are media/people_host_30s.mp4 and media/people_grandpa_30s.mp4. Kokoro voice locked per scene.",
+   "turbo": {
+    "lora": "${QB_H3_ASSETS}/minimax_h3_fl2v_turbo_4step_v1.3_768p_bf16.safetensors",
+    "video_shift": 6.0,
+    "audio_shift": 3.0
+   },
+   "cases": [
+    {
+     "id": "pp-host-b",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 5,
+     "seed": 82101,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/people30/host_rows.pt",
+     "prompt": "A realistic live-action close-up, head and shoulders, of a friendly woman in her early thirties with shoulder-length dark curly hair and a mustard yellow sweater, sitting on a sofa in a cozy living room with green plants and a warm lamp softly out of focus behind her. Her whole face is clearly visible and sharp. She looks straight into the camera like a video blogger, smiles, raises her eyebrows and makes small hand gestures while she talks. Steady camera, shallow depth of field, soft natural light. The speech audio is provided: the woman SPEAKS the provided audio straight to camera, lips matching every word and breath exactly, with natural blinks and small head movements; nobody else speaks. The words being spoken: \"Hi there. Quick thing before you scroll past. I am not a real person. Every frame of this video was drawn by an open video model, running on four Tenstorrent chips inside one desktop computer. Thirty seconds of video, lips matched to this voice, made in under a minute. No giant graphics card. No cloud. Pretty wild, right? Okay. You can keep scrolling now.\" Realistic live-action footage, natural skin texture with fine lines and pores, real hair, subtle facial motion, one continuous shot, quiet room sound, no music, no subtitles, no on-screen text.",
+     "bed": "A cozy empty living room in the afternoon: a sofa, green plants, a warm lamp, a window. Nobody is in the room. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: quiet room tone, a wall clock ticking softly, distant street traffic through the window, a bird outside now and then.",
+     "bed_seed": 92001
+    },
+    {
+     "id": "pp-grandpa",
+     "width": 640,
+     "height": 384,
+     "num_frames": 736,
+     "steps": 5,
+     "seed": 82003,
+     "repeats": 0,
+     "lock": "${QB_H3_HOME}/lock/people30/grandpa_rows.pt",
+     "prompt": "A realistic live-action close-up, head and shoulders, of a kind grandfather in his seventies with white hair, a short white beard, round glasses and a brown knitted cardigan, sitting in an armchair in a warm study, a bookshelf and a glowing lamp softly out of focus behind him. His whole face is clearly visible and sharp. He looks straight into the camera and tells a story with a twinkle in his eye, chuckling, lifting a finger to make a point and smiling warmly at the end. Steady camera, shallow depth of field, warm evening light. The speech audio is provided: the grandfather SPEAKS the provided audio straight to camera, lips matching every word and breath exactly, with natural blinks and small head movements; nobody else speaks. The words being spoken: \"When I was your age, we waited a whole week to see our photographs. A week! You posted the film off, and then you waited. And half of them came back with a thumb over the lens. Now my granddaughter takes forty pictures of her lunch before she eats it. And do you know what? The lunch looks lovely. Cold. But lovely.\" Realistic live-action footage, natural skin texture with fine lines and pores, real hair, subtle facial motion, one continuous shot, quiet fireside sound, no music, no subtitles, no on-screen text.",
+     "bed": "A warm empty study in the evening: an armchair, a bookshelf, a glowing lamp, a fireplace. Nobody is in the room. Nobody speaks at any point: no dialogue, no voices, no narration, no shouting, no singing, no music. Natural sound only: a fire crackling softly in the fireplace, a grandfather clock ticking slowly, light rain tapping on the window.",
+     "bed_seed": 92003
+    }
+   ]
+  },
+  {
+   "id": "native15",
+   "about": "12-28: 15.1 s people close-ups with NO voice lock and NO sound bed: H3 makes the voice and the room sound itself. Same 4-step v1.3 adapter, 640x384. The run script sets the variants (full attention or the neighbor window, 3 or 4 steps). Repeat 0 is the first clip at this length, repeat 1 is warm.",
+   "turbo": {
+    "lora": "${QB_H3_ASSETS}/minimax_h3_fl2v_turbo_4step_v1.3_768p_bf16.safetensors",
+    "video_shift": 6.0,
+    "audio_shift": 3.0
+   },
+   "cases": [
+    {
+     "id": "n15-host",
+     "width": 640,
+     "height": 384,
+     "num_frames": 362,
+     "steps": 5,
+     "seed": 83001,
+     "repeats": 1,
+     "prompt": "A realistic live-action close-up, head and shoulders, of a friendly woman in her early thirties with shoulder-length dark curly hair and a mustard yellow sweater, sitting on a sofa in a cozy living room with green plants and a warm lamp softly out of focus behind her. Her whole face is clearly visible and sharp. She looks straight into the camera like a video blogger, smiles, raises her eyebrows and says clearly in a warm, friendly voice, \"Hi there. Quick thing before you scroll past. I am not a real person. This video and my voice were both made by an open video model, on four Tenstorrent chips. Pretty wild, right?\" Natural synchronized mouth movement, natural blinks and small head movements; nobody else speaks. Steady camera, shallow depth of field, soft natural light. Realistic live-action footage, natural skin texture with fine lines and pores, real hair, subtle facial motion, one continuous shot, quiet room sound, no music, no subtitles, no on-screen text."
+    },
+    {
+     "id": "n15-grandpa",
+     "width": 640,
+     "height": 384,
+     "num_frames": 362,
+     "steps": 5,
+     "seed": 83003,
+     "repeats": 1,
+     "prompt": "A realistic live-action close-up, head and shoulders, of a kind grandfather in his seventies with white hair, a short white beard, round glasses and a brown knitted cardigan, sitting in an armchair in a warm study, a bookshelf and a glowing lamp softly out of focus behind him. His whole face is clearly visible and sharp. He looks straight into the camera with a twinkle in his eye and says slowly in a warm, gravelly voice, \"When I was your age, we waited a whole week to see our photographs. A week! Now my granddaughter takes forty pictures of her lunch before she eats it.\" He chuckles and smiles warmly at the end. Natural synchronized mouth movement, natural blinks and small head movements; nobody else speaks. Steady camera, shallow depth of field, warm evening light. Realistic live-action footage, natural skin texture with fine lines and pores, real hair, subtle facial motion, one continuous shot, quiet fireside sound, no music, no subtitles, no on-screen text."
+    }
+   ]
   }
  ]
 }

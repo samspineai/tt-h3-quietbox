@@ -1,0 +1,218 @@
+{
+  "group": "native15",
+  "about": "12-28: 15.1 s people close-ups with NO voice lock and NO sound bed: H3 makes the voice and the room sound itself. Same 4-step v1.3 adapter, 640x384. The run script sets the variants (full attention or the neighbor window, 3 or 4 steps). Repeat 0 is the first clip at this length, repeat 1 is warm.",
+  "weights": "~/.cache/huggingface/hub/models--MiniMaxAI--MiniMax-H3/snapshots/12253298adb81e36757eabebb81d2ba1c0cc70cc",
+  "placement": "4x1 ring, TP=4 axis 0, SP=1, 2 link(s), stages evicted (coresident=False), VAE out yuv420",
+  "rows": [
+    {
+      "case": "n15-host",
+      "repeat": 0,
+      "cold": true,
+      "request_seconds": 25.99723923600004,
+      "export_seconds": 0.24884722300021167,
+      "stages_seconds": {
+        "encode_prompt": 1.5762950099997397,
+        "_prepare_text_encoder": 0.0006254840000110562,
+        "_prepare_transformer": 0.0005428079998637259,
+        "_denoise": 18.91664711300018,
+        "_decode_video": 5.0432104000001345,
+        "_prepare_audio_decoder": 0.0003017369999724906,
+        "_decode_audio": 0.45094826300010027,
+        "other": 0.008668421000038506
+      },
+      "num_frames": 362,
+      "video_seconds": 15.083333333333334,
+      "width": 640,
+      "height": 384,
+      "scheduler_points": 5,
+      "forwards": 4,
+      "sigma_idx": null,
+      "seed": 83001,
+      "prompt": "A realistic live-action close-up, head and shoulders, of a friendly woman in her early thirties with shoulder-length dark curly hair and a mustard yellow sweater, sitting on a sofa in a cozy living room with green plants and a warm lamp softly out of focus behind her. Her whole face is clearly visible and sharp. She looks straight into the camera like a video blogger, smiles, raises her eyebrows and says clearly in a warm, friendly voice, \"Hi there. Quick thing before you scroll past. I am not a real person. This video and my voice were both made by an open video model, on four Tenstorrent chips. Pretty wild, right?\" Natural synchronized mouth movement, natural blinks and small head movements; nobody else speaks. Steady camera, shallow depth of field, soft natural light. Realistic live-action footage, natural skin texture with fine lines and pores, real hair, subtle facial motion, one continuous shot, quiet room sound, no music, no subtitles, no on-screen text.",
+      "image": null,
+      "mp4": "n15-host-0.mp4",
+      "started": 1798473519.0621834,
+      "finished": 1798473545.3083143,
+      "links": 2,
+      "vae": {
+        "local_stitch": true,
+        "chunks": 21,
+        "tiles_per_chunk": 6,
+        "waves": 6
+      },
+      "resident": {
+        "dit_cast": 150,
+        "te_cast": 250,
+        "coresident": true,
+        "te8": true
+      },
+      "quant": {
+        "mode": "w8",
+        "linears": 150,
+        "layers": [
+          "to_qkv",
+          "ff1",
+          "ff2"
+        ]
+      }
+    },
+    {
+      "case": "n15-host",
+      "repeat": 1,
+      "cold": false,
+      "request_seconds": 23.291059772000153,
+      "export_seconds": 0.2245816439999544,
+      "stages_seconds": {
+        "encode_prompt": 0.08150264500000048,
+        "_prepare_text_encoder": 0.0005631929998344276,
+        "_prepare_transformer": 0.0005265609997877618,
+        "_denoise": 18.864359133000107,
+        "_decode_video": 4.11743472299986,
+        "_prepare_audio_decoder": 0.0003078929998991953,
+        "_decode_audio": 0.21752021300017077,
+        "other": 0.008845411000493186
+      },
+      "num_frames": 362,
+      "video_seconds": 15.083333333333334,
+      "width": 640,
+      "height": 384,
+      "scheduler_points": 5,
+      "forwards": 4,
+      "sigma_idx": null,
+      "seed": 83001,
+      "prompt": "A realistic live-action close-up, head and shoulders, of a friendly woman in her early thirties with shoulder-length dark curly hair and a mustard yellow sweater, sitting on a sofa in a cozy living room with green plants and a warm lamp softly out of focus behind her. Her whole face is clearly visible and sharp. She looks straight into the camera like a video blogger, smiles, raises her eyebrows and says clearly in a warm, friendly voice, \"Hi there. Quick thing before you scroll past. I am not a real person. This video and my voice were both made by an open video model, on four Tenstorrent chips. Pretty wild, right?\" Natural synchronized mouth movement, natural blinks and small head movements; nobody else speaks. Steady camera, shallow depth of field, soft natural light. Realistic live-action footage, natural skin texture with fine lines and pores, real hair, subtle facial motion, one continuous shot, quiet room sound, no music, no subtitles, no on-screen text.",
+      "image": null,
+      "mp4": "n15-host-1.mp4",
+      "started": 1798473545.3087087,
+      "finished": 1798473568.8243942,
+      "links": 2,
+      "vae": {
+        "local_stitch": true,
+        "chunks": 21,
+        "tiles_per_chunk": 6,
+        "waves": 6
+      },
+      "resident": {
+        "dit_cast": 150,
+        "te_cast": 250,
+        "coresident": true,
+        "te8": true
+      },
+      "quant": {
+        "mode": "w8",
+        "linears": 150,
+        "layers": [
+          "to_qkv",
+          "ff1",
+          "ff2"
+        ]
+      }
+    },
+    {
+      "case": "n15-grandpa",
+      "repeat": 0,
+      "cold": true,
+      "request_seconds": 23.301540900999953,
+      "export_seconds": 0.20849863800003732,
+      "stages_seconds": {
+        "encode_prompt": 0.08071900400000231,
+        "_prepare_text_encoder": 0.0005703070000890875,
+        "_prepare_transformer": 0.0005336049998732051,
+        "_denoise": 18.878836863999823,
+        "_decode_video": 4.1127869470001315,
+        "_prepare_audio_decoder": 0.0002922889998444589,
+        "_decode_audio": 0.21866841200017006,
+        "other": 0.009133473000019876
+      },
+      "num_frames": 362,
+      "video_seconds": 15.083333333333334,
+      "width": 640,
+      "height": 384,
+      "scheduler_points": 5,
+      "forwards": 4,
+      "sigma_idx": null,
+      "seed": 83003,
+      "prompt": "A realistic live-action close-up, head and shoulders, of a kind grandfather in his seventies with white hair, a short white beard, round glasses and a brown knitted cardigan, sitting in an armchair in a warm study, a bookshelf and a glowing lamp softly out of focus behind him. His whole face is clearly visible and sharp. He looks straight into the camera with a twinkle in his eye and says slowly in a warm, gravelly voice, \"When I was your age, we waited a whole week to see our photographs. A week! Now my granddaughter takes forty pictures of her lunch before she eats it.\" He chuckles and smiles warmly at the end. Natural synchronized mouth movement, natural blinks and small head movements; nobody else speaks. Steady camera, shallow depth of field, warm evening light. Realistic live-action footage, natural skin texture with fine lines and pores, real hair, subtle facial motion, one continuous shot, quiet fireside sound, no music, no subtitles, no on-screen text.",
+      "image": null,
+      "mp4": "n15-grandpa-0.mp4",
+      "started": 1798473568.8248336,
+      "finished": 1798473592.3349183,
+      "links": 2,
+      "vae": {
+        "local_stitch": true,
+        "chunks": 21,
+        "tiles_per_chunk": 6,
+        "waves": 6
+      },
+      "resident": {
+        "dit_cast": 150,
+        "te_cast": 250,
+        "coresident": true,
+        "te8": true
+      },
+      "quant": {
+        "mode": "w8",
+        "linears": 150,
+        "layers": [
+          "to_qkv",
+          "ff1",
+          "ff2"
+        ]
+      }
+    },
+    {
+      "case": "n15-grandpa",
+      "repeat": 1,
+      "cold": false,
+      "request_seconds": 23.405487873999846,
+      "export_seconds": 0.2092718359999708,
+      "stages_seconds": {
+        "encode_prompt": 0.078923949,
+        "_prepare_text_encoder": 0.0005669930001204193,
+        "_prepare_transformer": 0.0005366850000427803,
+        "_denoise": 18.992944836000333,
+        "_decode_video": 4.104811224000059,
+        "_prepare_audio_decoder": 0.00030716500032212934,
+        "_decode_audio": 0.21891980400005195,
+        "other": 0.008477217998915876
+      },
+      "num_frames": 362,
+      "video_seconds": 15.083333333333334,
+      "width": 640,
+      "height": 384,
+      "scheduler_points": 5,
+      "forwards": 4,
+      "sigma_idx": null,
+      "seed": 83003,
+      "prompt": "A realistic live-action close-up, head and shoulders, of a kind grandfather in his seventies with white hair, a short white beard, round glasses and a brown knitted cardigan, sitting in an armchair in a warm study, a bookshelf and a glowing lamp softly out of focus behind him. His whole face is clearly visible and sharp. He looks straight into the camera with a twinkle in his eye and says slowly in a warm, gravelly voice, \"When I was your age, we waited a whole week to see our photographs. A week! Now my granddaughter takes forty pictures of her lunch before she eats it.\" He chuckles and smiles warmly at the end. Natural synchronized mouth movement, natural blinks and small head movements; nobody else speaks. Steady camera, shallow depth of field, warm evening light. Realistic live-action footage, natural skin texture with fine lines and pores, real hair, subtle facial motion, one continuous shot, quiet fireside sound, no music, no subtitles, no on-screen text.",
+      "image": null,
+      "mp4": "n15-grandpa-1.mp4",
+      "started": 1798473592.335358,
+      "finished": 1798473615.9501595,
+      "links": 2,
+      "vae": {
+        "local_stitch": true,
+        "chunks": 21,
+        "tiles_per_chunk": 6,
+        "waves": 6
+      },
+      "resident": {
+        "dit_cast": 150,
+        "te_cast": 250,
+        "coresident": true,
+        "te8": true
+      },
+      "quant": {
+        "mode": "w8",
+        "linears": 150,
+        "layers": [
+          "to_qkv",
+          "ff1",
+          "ff2"
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "construct_seconds": 6.587972611000168
+}

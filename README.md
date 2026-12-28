@@ -1,6 +1,8 @@
 # tt-h3-quietbox
 
 **A 30 second video with voice, made in 41 seconds on a four-chip Tenstorrent QuietBox.**
+Shorter clips, where the model makes the voice itself, run at about real time: 15 seconds of video in 18 seconds,
+5 seconds in 5.
 
 This is an add-on kit and a lab notebook for running [MiniMax H3](https://huggingface.co/MiniMaxAI/MiniMax-H3), an
 open-weight video model that also makes sound, on a QuietBox (4 Blackhole chips). It sits on top of the H3 pipeline
@@ -17,6 +19,17 @@ This is an independent project. It is not affiliated with or endorsed by Tenstor
 Sample clips (AI-generated with MiniMax H3, 640x384, 30.7 s, voice plus sound bed, 48 s each to make):
 [teddy](media/teddy.mp4), [pirates](media/pirates.mp4), [robot chef](media/robotchef.mp4),
 [penguin](media/penguin.mp4), [space cat](media/spacecat.mp4), [rooftop](media/rooftop.mp4).
+
+![People talking to camera, one frame from each of four clips](media/people.png)
+
+People talking to camera (AI-generated with MiniMax H3, 640x384, none of these people exist):
+
+| Clip | Length | Sound | Seconds to make |
+|---|---|---|---|
+| [host](media/people_host_30s.mp4) | 30.7 s | Our voice track plus sound bed | 47.2 |
+| [grandfather](media/people_grandpa_30s.mp4) | 30.7 s | Our voice track plus sound bed | 46.4 |
+| [host, short](media/people_host_15s.mp4) | 15.1 s | Voice and room sound by the model itself | 17.9 |
+| [grandfather, short](media/people_grandpa_15s.mp4) | 15.1 s | Voice and room sound by the model itself | 18.1 |
 
 ## Results
 
@@ -45,6 +58,21 @@ How the default got there, one change at a time (same clip length and size):
 
 The full 49-step model was not better to look at than the 8-step adapter, and it was 8 times slower.
 
+Shorter clips, with no voice track from us: the model makes the voice and the room sound itself, from the words in
+the prompt. Same adapter and 3 steps, full attention on every step, 640x384, weights already loaded.
+
+| Clip length | Seconds per clip | Result file |
+|---|---|---|
+| 5.2 s | **4.9** | `results/make_check_1228.json` |
+| 10.1 s | **10.7** | `results/make_check_1228.json` |
+| 15.1 s | **18.0** (17.9 to 18.1; 18.6 to 18.8 on a later rerun with warmer chips) | `results/native15_full.results.json` |
+| 15.1 s, all 4 steps | 23.3 | `results/native15_full4.results.json` |
+| 15.1 s, better look (8-step adapter, 4 of 8) | 26.0 (first clip) | `results/make_check_1228.json` |
+
+Speech-to-text heard the scripted lines in full in the 5, 10 and 15 s clips (its only misses were spellings, such as
+"40" for "forty"). At 30.7 s the model's own voice repeats and garbles words (H3 was built for clips up to 15 s), so
+30 s clips use a voice track you supply.
+
 ## What the kit does
 
 1. **A 4-chip setup for H3.** A small patch adds a 4x1 ring preset to tt-metal's H3 pipeline (the model is split
@@ -54,25 +82,27 @@ The full 49-step model was not better to look at than the 8-step adapter, and it
 3. **Fewer steps.** A public few-step adapter, run on 3 of its 4 trained noise levels.
 4. **Nothing reloaded between clips** (`qb_resident.py`): all stages stay on the chips, text model in 8-bit so it fits.
 5. **Decoder on the chips** (`qb_vae.py`): each chip decodes and stitches one time slice.
-6. **Your own voice track** (`qb_lock.py`): a voice recording is held fixed as the soundtrack and the picture is drawn
-   to match it.
+6. **Sound two ways.** Up to 15 s the model makes the voice and the room sound itself. For 30 s clips your own
+   voice recording is held fixed as the soundtrack and the picture is drawn to match it (`qb_lock.py`).
 7. **Sound bed** (`qb_bed.py`): the same model first makes a sounds-only track for the scene, mixed quietly under
    the voice.
 8. **Frame skipping** (`qb_fis.py`): in step 1, most layers work on every third frame. Optional.
-9. **Tools**: a per-operation profiler (`qb_prof.py`), a per-second power and clock logger (`qb_power.py`), scoring
+9. **One command per clip** (`qb_make.sh`): prompt, length, look, seed, start picture and voice track as plain
+   options. It only sets the settings the tests below set by hand.
+10. **Tools**: a per-operation profiler (`qb_prof.py`), a per-second power and clock logger (`qb_power.py`), scoring
    scripts in `tools/`.
 
 ## Layout
 
 | Folder | What is in it |
 |---|---|
-| `kit/` | The add-on modules, the default run script `qb_fast30.sh`, scene definitions `cases.json`, six voice tracks in `lock/` |
+| `kit/` | The add-on modules, the one-clip command `qb_make.sh`, the benchmark script `qb_fast30.sh`, scene definitions `cases.json`, eight voice tracks in `lock/` |
 | `patches/` | Our 63-line change to two tt-metal files (the 4-chip preset and two small fixes) |
 | `experiments/` | The script behind each test in the notebook, as it was run |
 | `tools/` | Scoring, sound checks, frame sheets, joining clips into a long scene |
 | `results/` | Raw result files (timings, settings, per-operation profiles) for the runs quoted here |
 | `docs/` | [NOTEBOOK.md](docs/NOTEBOOK.md) (what worked, what did not), [SWITCHES.md](docs/SWITCHES.md) (every setting) |
-| `media/` | Six sample clips and a frame sheet |
+| `media/` | Ten sample clips and two frame sheets |
 
 ## Running it
 
@@ -94,15 +124,56 @@ Then:
 export TT_METAL_HOME=/path/to/tt-metal QB_H3_HOME=/path/to/tt-h3-quietbox/kit QB_H3_ASSETS=/path/to/adapters
 ```
 
+### Make one clip
+
+Up to 15 seconds, the model makes the voice and the room sound itself. Put the spoken words in the prompt, in quotes:
+
+```bash
+$QB_H3_HOME/qb_make.sh --seconds 15 --prompt 'A close-up of a woman on a sofa. She looks into the camera and says clearly, "Hello from four small chips."'
+```
+
+For 30 seconds, give it your own voice recording (any wav or flac). `--bed` adds a quiet sounds-only track under it:
+
+```bash
+$QB_H3_HOME/qb_make.sh --seconds 30 --prompt-file scene.txt --voice voice.wav --bed "An empty kitchen. A fridge hums. Nobody speaks."
+```
+
+For a 30 s clip the prompt should say that the speech audio is provided and repeat the words being spoken (see the
+`people30` prompts in `kit/cases.json`). Clips land in `$QB_H3_HOME/runs/<name>/`.
+
+| Option | Default | What it does |
+|---|---|---|
+| `--prompt` or `--prompt-file` | (required) | The scene. |
+| `--seconds` | 15 | 5, 10, 15 or 30. |
+| `--voice` | none | Your own soundtrack. The picture is drawn to match it. Needed for clear speech at 30 s. |
+| `--bed` | none | With `--voice`: a sounds-only prompt (an empty scene, its sounds, nobody speaks). |
+| `--look` | fast | `fast` = 4-step adapter, 3 steps. `better` = 8-step adapter, 4 of its 8 steps: sharper, more movement, slower. |
+| `--attention` | auto | `full`, `window`, or `auto` (full up to 15 s, neighbor window at 30 s). |
+| `--seed` | 1 | Starting noise. The same seed and settings give the same clip. |
+| `--takes` | 1 | How many clips to make, seeds counting up. The second take on is the fast, warm case. |
+| `--image` | none | A start picture; the clip begins on it. Slower, weights are swapped per stage. |
+| `--size` | 640x384 | Other sizes use the older decode path. Only 512x512 was checked. |
+| `--name` | clip | Output folder under `runs/`. |
+| `--dry-run` | | Print the settings and write the case file without touching the chips. |
+
+`--look better` needs `minimax_h3_fl2v_turbo_8step_v1.0_768p_bf16.safetensors` from the same adapter repository.
+Any other setting in [SWITCHES.md](docs/SWITCHES.md) can be exported first and is passed through.
+
+### Run the benchmark scenes
+
 ```bash
 $QB_H3_HOME/qb_fast30.sh fixed6 myrun
 ```
 
-Clips and `results.json` land in `$QB_H3_HOME/runs/myrun`. To use your own voice, make a 30.7 s track and encode it
-with `kit/qb_lock_encode.py`, then point a case's `"lock"` field at the result.
+Clips and `results.json` land in `$QB_H3_HOME/runs/myrun`. `fixed6` is the six scenes behind the results table;
+`people30` is the two people clips above. The 15 s test is `experiments/qb_native15.sh`.
 
 **Status of this copy:** the code is what produced the numbers above, with folder paths turned into the three
-settings shown and two unrelated experiment hooks removed. It has not been run again since that cleanup.
+settings shown and two unrelated experiment hooks removed. On 2026-12-28 the `kit/` folder as it is here was copied
+to a clean folder on the QuietBox and every `qb_make.sh` option was run: 17 clips, no errors
+(`results/make_check_1228.json`). `qb_fast30.sh people30` and `experiments/qb_native15.sh full` were run from the
+same copy, and their clips are byte-for-byte the same files as the originals. The older scripts in `experiments/`
+have not been run again since the cleanup.
 
 ## Status against tt-metal today
 
@@ -118,7 +189,10 @@ Checked against tt-metal main on 2026-12-27.
 ## Limits
 
 - Draft quality: 640x384, and the 3-step look is softer than the 8-step adapter's.
-- The voice track is supplied by you. The sound bed fits the scene but is not timed to the picture.
+- At 30 s the voice track is supplied by you, because the model's own voice repeats and garbles words past 15 s.
+  The sound bed fits the scene but is not timed to the picture.
+- The model picks its own voice, and nothing here keeps it the same from clip to clip. To keep one voice, supply
+  the track.
 - With few steps, scenes with two people sometimes draw one person twice (1 of 8 clips in our test at 4 steps).
 - Long chained scenes hold characters and set, but colors drift richer clip by clip.
 - All numbers are from one machine and one tt-metal release.
@@ -142,4 +216,7 @@ Pull requests and forks are welcome. Things we did not get to:
 - MiniMax H3 weights are under the MiniMax H3 community license. They are not included. Read that license before you
   use the model. The sample clips and the voice tracks' encoded form are outputs of that model and are AI-generated.
 - The few-step adapters are by lightx2v, under the same model license. Not included.
-- The sample voices were made with Kokoro, an open text-to-speech model.
+- The voices in the 30 s samples were made with Kokoro, an open text-to-speech model. The voices in the 15 s samples
+  were made by H3 itself.
+- H3's license asks that what you publish is marked as machine-made. The people clips carry a small label in the
+  picture.

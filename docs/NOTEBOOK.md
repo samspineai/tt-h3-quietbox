@@ -18,6 +18,7 @@ The goal was speed: the shortest time from prompt to a finished 30 second clip w
 | Sound bed from a second, tiny pass | Ambient sound for 7 s |
 | Frame skipping in step 1 | 41.1 s to 34.1 s |
 | 8-step adapter run on 4 of its 8 steps | The better look for 51.5 s instead of 92.8 s |
+| Leaving the sound to the model for clips up to 15 s | A 15.1 s clip with voice in 18.0 s, words intact, no voice track needed |
 
 | Did not work | Why |
 |---|---|
@@ -179,6 +180,54 @@ The better look comes from the 8-step adapter itself, not from running all 8 ste
 | 4 of 8 plus frame skipping in step 1 | 42.4 | 526 | 7.8 |
 
 At 4 steps, 1 of 8 two-person clips drew one person twice. None did at 8 steps.
+
+## 12-28: short clips with the model's own sound, and one command per clip
+
+The 30 s clips need our own voice track because the model's own speech garbles at that length (12-20). Does the same
+fast recipe work at the lengths H3 was built for, with no voice track at all?
+
+Two people close-ups, 15.1 s (362 frames), 640x384. The spoken line is in the prompt in quotes. No voice lock, no
+sound bed, 4-step adapter. Seconds are for the second clip at this length (weights loaded, programs compiled).
+Script: `experiments/qb_native15.sh`.
+
+| Setting | Seconds per 15.1 s clip | Scripted words heard by speech-to-text |
+|---|---|---|
+| 3 steps, full attention on every step | 17.9 and 18.1 | 97 and 97 percent |
+| 3 steps, the 30 s neighbor window | 17.6 and 17.7 | 100 and 97 percent |
+| All 4 steps, full attention | 23.3 and 23.4 | 97 and 97 percent |
+
+- The misses are spellings by the speech-to-text ("40" for "forty", and its spelling of "Tenstorrent"). Every line was
+  spoken in full. Nobody has listened to these clips yet; the check is speech-to-text plus frame sheets.
+- On frame sheets the three settings look alike: same face, same room, mouth moving with the line.
+- The window saves 0.4 s at this length, so short clips keep full attention, which is how the model was trained.
+- The fourth step costs 5.3 s and bought nothing we could see.
+
+`kit/qb_make.sh` wraps this up: one command per clip, with the 15 s settings up to 15 s and the 30 s settings (window,
+bigger sound buffer, your voice track) above that. Every option was run once from a clean copy of this repository's
+`kit/` folder (`results/make_check_1228.json`, 17 clips, no errors):
+
+| Request | Seconds |
+|---|---|
+| 5.2 s clip, third take | 4.9 |
+| 10.1 s clip, third take | 10.7 |
+| 15.1 s clip, second take | 18.8 |
+| 15.1 s, better look (8-step adapter, 4 of 8), first clip | 26.0 |
+| 15.1 s from a start picture, first clip | 29.7 |
+| 10.1 s at 512x512, first clip | 24.9 |
+| 30.7 s, voice track plus sound bed, first clip | 50.2 |
+| 30.7 s, voice track plus sound bed, better look, first clip | 60.8 |
+| 30.7 s, no voice track, first clip | 42.9 |
+
+- A 5 second clip with voice now takes less time to make than to watch.
+- The first clip in a new process costs about 3 s more (prompt encoding), and the very first clip at a new length
+  compiles programs: 11.7 s for 5.2 s, 18.2 s for 10.1 s. Loading the weights takes a new process about 13 s.
+- Runs repeat exactly. The clean copy's 15 s clips and its two 30 s people clips are byte-for-byte the same files
+  as the working copy's (same seed and settings). Times do move a little: the 15 s rerun took 18.6 and 18.8 s on
+  chips that had been busy for 25 minutes.
+- At 30.7 s with no voice track the 34-word line came out with one sentence said twice and a stray word. The rule
+  stands: model sound up to 15 s, your own voice track for 30 s.
+- With the better look at 30 s, speech-to-text kept 92 percent of the words against 98 percent with the fast look.
+  The voice track is the same file, so the different sound bed is the suspect. Not looked into.
 
 ## Traps
 

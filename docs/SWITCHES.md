@@ -1,6 +1,27 @@
 # Settings
 
 All settings are environment variables. `kit/qb_fast30.sh` sets the defaults listed under "Main settings".
+`kit/qb_make.sh` sets the same variables from plain options, one clip at a time.
+
+## qb_make.sh options
+
+| Option | Settings it sets |
+|---|---|
+| `--seconds 5, 10, 15` | 124, 243 or 362 frames. `QB_MAX_FRAMES` and `QB_AUDIO_ROWS` left at tt-metal's values. |
+| `--seconds 30` | 736 frames, `QB_MAX_FRAMES=736 QB_AUDIO_ROWS=2464`. |
+| `--attention auto` | Up to 15 s: `QB_LOCAL_CHUNK=0` (full attention). 30 s: `QB_LOCAL_CHUNK=31 QB_LOCAL_CTX=31`, full attention on step 1. |
+| `--look fast` | 4-step adapter, `QB_SIGMA_IDX=0,1,3` (3 steps). |
+| `--look better` | 8-step adapter, `QB_SIGMA_IDX=0,2,5,7` (4 steps). |
+| no `--voice` | No `"lock"` in the case and `QB_AUDIO_LOCK` unset: the model makes the sound. |
+| `--voice file` | The file is resampled to 32 kHz stereo, cut or padded to the clip length, encoded with `qb_lock_encode.py` (CPU, under a minute) and used as the case's `"lock"`. |
+| `--bed "..."` | `QB_BED=1` and the text as the case's `"bed"` prompt. |
+| `--image file` | The case's `"image"`, with `QB_CORESIDENT=0 QB_TE8=0` so the start picture fits. |
+| `--size WxH` other than 640x384 | `QB_VAE_LOCAL=0 QB_VAE_OUT=uint8 QB_CORESIDENT=0 QB_TE8=0` (the older decode path). |
+| `--seed`, `--takes` | The case's `"seed"`; one case per take, seeds counting up. |
+
+Always set: `QB_QUANT=w8` (unless you export another value), `QB_KEEP_CANVAS=1`, and at 640x384 without a start
+picture `QB_VAE_LOCAL=1 QB_VAE_OUT=yuv420 QB_CORESIDENT=1 QB_TE8=1`. Anything else you export (`QB_LINKS`, `QB_FIS`,
+`QB_CRF`, `QB_PROF_REP`, `QB_BED_DB`) is passed through.
 
 ## Main settings
 
