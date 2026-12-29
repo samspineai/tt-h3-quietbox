@@ -106,7 +106,11 @@ Speech-to-text heard the scripted lines in full in the 5, 10 and 15 s clips (its
 
 ## Running it
 
-You need a QuietBox with 4 Blackhole chips and a source build of tt-metal **v0.84.0** (main of 2026-12-02).
+You need a QuietBox with 4 Blackhole chips and a source build of tt-metal **v0.84.0** (main of 2026-12-02). The
+kit also runs unchanged on the nightly `v0.86.0-dev20261219`, with the same patch and at the same speed.
+
+Do tt-metal's own H3 setup first (`models/tt_dit/models/MiniMaxH3.md` in their tree), including the `diffusers`
+commit it pins: `--voice` needs it.
 
 ```bash
 cd $TT_METAL_HOME && git apply /path/to/tt-h3-quietbox/patches/tt-metal-v0.84.0-h3-4chip.patch
@@ -184,7 +188,7 @@ Checked against tt-metal main on 2026-12-27.
 | H3 chip counts | 32 and 128 chips | 4 chips |
 | Longest clip | 15 s | 30.7 s per clip, chained to 3 minutes |
 | Attention for long clips | Block-sparse attention added in mid December, for 32 chips | A simpler neighbor window, on the 12-02 release |
-| Code base | Moving fast, internal interfaces changed on 12-17 | Pinned to v0.84.0, needs porting to newer releases |
+| Code base | Moving fast, internal interfaces changed on 12-17 | Built on v0.84.0; runs unchanged on the 12-19 nightly, same patch, same speed |
 
 ## Limits
 

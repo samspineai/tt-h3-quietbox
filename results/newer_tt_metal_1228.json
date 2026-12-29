@@ -1,0 +1,149 @@
+{
+ "what": "The kit on tt-metal v0.86.0-dev20261219 against the same kit on v0.84.0, same box, same day (2026-12-28).",
+ "patch": "patches/tt-metal-v0.84.0-h3-4chip.patch applies unchanged to v0.86.0-dev20261219 (git apply --check clean). No kit file was changed.",
+ "clip_30s_default": {
+  "clips": 8,
+  "errors_nightly": 0,
+  "mean_s_v084": 48.44,
+  "mean_s_nightly": 48.5,
+  "per_clip": [
+   {
+    "case": "pp-host",
+    "v084_s": 50.2,
+    "nightly_s": 49.41,
+    "nightly_first_try_s": 49.41,
+    "ssim": 0.919,
+    "psnr_db": 29.48,
+    "sound_correlation": 0.9998
+   },
+   {
+    "case": "pp-barista",
+    "v084_s": 47.32,
+    "nightly_s": 48.64,
+    "nightly_first_try_s": 55.35,
+    "ssim": 0.858,
+    "psnr_db": 24.06,
+    "sound_correlation": 0.9974
+   },
+   {
+    "case": "pp-grandpa",
+    "v084_s": 47.59,
+    "nightly_s": 47.55,
+    "nightly_first_try_s": 47.55,
+    "ssim": 0.837,
+    "psnr_db": 25.11,
+    "sound_correlation": 0.9996
+   },
+   {
+    "case": "pp-news",
+    "v084_s": 47.94,
+    "nightly_s": 47.99,
+    "nightly_first_try_s": 47.99,
+    "ssim": 0.909,
+    "psnr_db": 27.34,
+    "sound_correlation": 0.9995
+   },
+   {
+    "case": "pp-host-b",
+    "v084_s": 48.33,
+    "nightly_s": 48.32,
+    "nightly_first_try_s": 48.32,
+    "ssim": 0.899,
+    "psnr_db": 27.14,
+    "sound_correlation": 0.9998
+   },
+   {
+    "case": "pp-barista-b",
+    "v084_s": 48.6,
+    "nightly_s": 48.51,
+    "nightly_first_try_s": 48.51,
+    "ssim": 0.869,
+    "psnr_db": 25.18,
+    "sound_correlation": 0.9974
+   },
+   {
+    "case": "pp-grandpa-b",
+    "v084_s": 48.71,
+    "nightly_s": 48.69,
+    "nightly_first_try_s": 48.69,
+    "ssim": 0.917,
+    "psnr_db": 28.54,
+    "sound_correlation": 0.9996
+   },
+   {
+    "case": "pp-news-b",
+    "v084_s": 48.85,
+    "nightly_s": 48.86,
+    "nightly_first_try_s": 48.86,
+    "ssim": 0.915,
+    "psnr_db": 27.85,
+    "sound_correlation": 0.9995
+   }
+  ]
+ },
+ "clip_15s_model_sound_back_to_back": {
+  "order": [
+   "v0.84.0",
+   "v0.86.0-dev20261219",
+   "v0.84.0"
+  ],
+  "mean_s": [
+   19.17,
+   19.12,
+   19.45
+  ],
+  "scripted_words_heard_percent": {
+   "nightly": [
+    97,
+    97
+   ],
+   "v084": [
+    97,
+    97
+   ]
+  }
+ },
+ "qb_make_requests": {
+  "t5w": {
+   "what": "5 s, model's own sound, 3 takes",
+   "v084_last_take_s": 4.9,
+   "nightly_last_take_s": 5.1,
+   "nightly_first_take_s": 55.8
+  },
+  "t10w": {
+   "what": "10 s, model's own sound, 3 takes",
+   "v084_last_take_s": 10.7,
+   "nightly_last_take_s": 10.9,
+   "nightly_first_take_s": 60.3
+  },
+  "t15takes": {
+   "what": "15 s, model's own sound, 2 takes",
+   "v084_last_take_s": 18.8,
+   "nightly_last_take_s": 19.1,
+   "nightly_first_take_s": 23.0
+  },
+  "t30": {
+   "what": "30 s, own voice track and sound bed",
+   "v084_last_take_s": 50.2,
+   "nightly_last_take_s": 51.0,
+   "nightly_first_take_s": 51.0
+  },
+  "t15better": {
+   "what": "15 s, better look (8-step adapter)",
+   "v084_last_take_s": 26.0,
+   "nightly_last_take_s": 27.9,
+   "nightly_first_take_s": 27.9
+  },
+  "t15image": {
+   "what": "15 s from a start picture",
+   "v084_last_take_s": 29.7,
+   "nightly_last_take_s": 26.7,
+   "nightly_first_take_s": 94.2
+  }
+ },
+ "notes": [
+  "Clips are not byte-identical across the two tt-metal versions; same person, room, movement and words.",
+  "The first clip at a new length on a new tt-metal build compiles its programs once (5.2 s clip: about 56 s the first time).",
+  "--voice needs the diffusers commit that tt-metal's MiniMaxH3.md pins (it encodes the voice track with the reference audio VAE); the other options do not."
+ ]
+}

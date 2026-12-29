@@ -28,7 +28,7 @@ picture `QB_VAE_LOCAL=1 QB_VAE_OUT=yuv420 QB_CORESIDENT=1 QB_TE8=1`. Anything el
 | Setting | Default | What it does |
 |---|---|---|
 | `QB_H3_HOME` | (required) | Folder that holds the kit (modules, cases.json, lock/, runs/). |
-| `TT_METAL_HOME` | (required) | Your tt-metal v0.84.0 source build, with the patch applied. |
+| `TT_METAL_HOME` | (required) | Your tt-metal source build (v0.84.0 or `v0.86.0-dev20261219`), with the patch applied. |
 | `QB_H3_ASSETS` | (required) | Folder that holds the few-step adapter files. |
 | `QB_CHIP_LOCK` | /tmp/tt_chips.lock | Lock file so two runs never use the chips at once. |
 | `QB_LINKS` | 2 | Links used between each pair of chips. 1 is tt-metal's preset value. |

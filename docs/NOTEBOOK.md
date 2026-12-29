@@ -229,6 +229,37 @@ bigger sound buffer, your voice track) above that. Every option was run once fro
 - With the better look at 30 s, speech-to-text kept 92 percent of the words against 98 percent with the fast look.
   The voice track is the same file, so the different sound bed is the suspect. Not looked into.
 
+## 12-28: the kit on a newer tt-metal
+
+tt-metal's H3 code changed a lot in December (98 Python files under `models/tt_dit` between v0.84.0 and the
+nightly `v0.86.0-dev20261219`). Does the kit still run there, and is it faster?
+
+Same box, same day. The patch in `patches/` applies to the nightly unchanged, and no kit file was changed.
+
+| Clip | v0.84.0 | v0.86.0-dev20261219 |
+|---|---|---|
+| 30.7 s, voice track plus sound bed, mean of 8 people clips | 48.4 s | 48.5 s |
+| 15.1 s, sound by the model (runs back to back: old, new, old) | 19.2 and 19.5 s | 19.1 s |
+| 10.1 s, sound by the model, `qb_make.sh`, last take | 10.7 s | 10.9 s |
+| 5.2 s, sound by the model, `qb_make.sh`, last take | 4.9 s | 5.1 s |
+
+- **It runs, at the same speed.** All 8 of the 30 s clips and every `qb_make.sh` request finished with 0 errors,
+  once the setup below was complete.
+- **The clips are not byte-identical across the two versions** (within one version they are). Frame match (SSIM)
+  is 0.84 to 0.92 over the 8 clips: same person, room, movement and words, small differences in
+  background detail. Speech-to-text heard the same share of the scripted words on both.
+- **tt-metal's sparse attention does not apply to this layout.** It spreads the clip's timeline over a ring of
+  chips; here all 4 chips hold the model, so there is no ring. The first kind stopped with an error here on 12-17;
+  the kind added since is built on the same ring operation and was not run. The kit's neighbor window stays.
+- **Setup note.** `--voice` encodes your recording with the reference audio VAE from the `diffusers` commit that
+  tt-metal's `models/tt_dit/models/MiniMaxH3.md` pins. On an environment without that commit it stops with an
+  import error. Clips with the model's own sound, the better look and a start picture do not need it.
+- The first clip at a new length on a new build compiles its programs once: 55.8 s for the first 5.2 s clip.
+- Compare versions back to back. On warm chips the 15.1 s clip takes about 19 s on both versions, against 18 s
+  on cool chips earlier the same day.
+
+Raw numbers: `results/newer_tt_metal_1228.json`.
+
 ## Traps
 
 1. **Low-fidelity attention hangs a chip.** It needed a chip reset.

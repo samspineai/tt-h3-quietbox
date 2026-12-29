@@ -45,4 +45,7 @@ this length.
 | `native15_win` | 2 | 17.6 | 17.6 | 17.7 | 3 | The 30 s neighbor window. |
 | `native15_full4` | 2 | 23.3 | 23.3 | 23.4 | 4 | Full attention, all 4 steps. |
 
+`newer_tt_metal_1228.json` compares the kit on tt-metal v0.84.0 and on the nightly `v0.86.0-dev20261219` (same box,
+same day).
+
 `make_check_1228.json` lists the 17 clips made when every `qb_make.sh` option was run from a clean copy of `kit/`.
