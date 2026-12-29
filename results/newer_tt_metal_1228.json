@@ -124,9 +124,10 @@
   },
   "t30": {
    "what": "30 s, own voice track and sound bed",
-   "v084_last_take_s": 50.2,
-   "nightly_last_take_s": 51.0,
-   "nightly_first_take_s": 51.0
+   "v084_last_take_s": 51.6,
+   "nightly_last_take_s": 51.3,
+   "nightly_first_take_s": 51.9,
+   "note": "measured again after the --voice fix: v0.84.0 50.5 and 51.6 s, nightly 51.9 and 51.3 s. The first figures (50.2 and 51.0 s) were runs where the voice track was not applied."
   },
   "t15better": {
    "what": "15 s, better look (8-step adapter)",

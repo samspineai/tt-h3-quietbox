@@ -21,15 +21,16 @@
       "run": "t30",
       "take": "take1",
       "clip_seconds": 30.67,
-      "request_seconds": 50.15,
-      "denoise_seconds": 39.01,
-      "decode_seconds": 8.51,
+      "request_seconds": 50.46,
+      "denoise_seconds": 38.92,
+      "decode_seconds": 8.67,
       "width": 640,
       "height": 384,
       "forwards": 3,
       "seed": 82001,
       "errors": 0,
-      "options": "--seconds 30 --voice host.wav --bed \"...\""
+      "options": "--seconds 30 --voice host.wav --bed \"...\"",
+      "note": "measured again on 12-28 after the --voice fix; the first run (50.15 s) did not apply the voice track"
     },
     {
       "run": "t10",
@@ -133,15 +134,16 @@
       "run": "t30better",
       "take": "take1",
       "clip_seconds": 30.67,
-      "request_seconds": 60.81,
-      "denoise_seconds": 49.7,
-      "decode_seconds": 8.45,
+      "request_seconds": 64.78,
+      "denoise_seconds": 50.74,
+      "decode_seconds": 9.6,
       "width": 640,
       "height": 384,
       "forwards": 4,
       "seed": 82101,
       "errors": 0,
-      "options": "--seconds 30 --voice host.wav --bed \"...\" --look better"
+      "options": "--seconds 30 --voice host.wav --bed \"...\" --look better",
+      "note": "measured again on 12-28 after the --voice fix; the first run (60.81 s) did not apply the voice track"
     },
     {
       "run": "tsize",

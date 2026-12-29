@@ -136,13 +136,11 @@ def main():
         if a.bed:
             c["bed"] = a.bed
         cases.append(c)
-    if a.voice and not a.dry_run:
-        rows = prepare_voice(Path(a.voice), frames, out, kit)
+    if a.voice:
+        rows = out / "voice_rows.pt" if a.dry_run else prepare_voice(Path(a.voice), frames, out, kit)
         for c in cases:
             c["lock"] = str(rows)
-    elif a.voice:
-        for c in cases:
-            c["lock"] = str(out / "voice_rows.pt")
+        env["QB_AUDIO_LOCK"] = str(rows)  # qb_lock.py installs the lock only when this is set; the case's "lock" alone does nothing
     group = {"id": "make", "about": f"qb_make.py: {a.seconds} s, look {a.look}, {'own voice' if a.voice else 'model sound'}",
              "turbo": {"lora": str(Path(assets) / adapter), "video_shift": 6.0, "audio_shift": 3.0}, "cases": cases}
     case_file = out / "make_cases.json"
@@ -163,8 +161,12 @@ def main():
         results.rename(out / f"results_{int(results.stat().st_mtime)}.json")
     rc = subprocess.run([sys.executable, str(kit / "qb_h3_bench.py"), str(case_file), "make", str(out)], env=env).returncode
     done = json.loads(results.read_text()) if results.exists() else {"rows": [], "errors": []}
+    unlocked = [r["mp4"] for r in done["rows"] if a.voice and not r.get("audio_lock")]
     for r in done["rows"]:
         print(f"[make] {out / r['mp4']}: {r['video_seconds']:.1f} s clip made in {r['request_seconds']:.1f} s")
+    if unlocked:
+        print(f"[make] FAILED: --voice was given but these clips did not use it (the model made its own sound): {', '.join(unlocked)}")
+        sys.exit(1)
     for e in done.get("errors", []):
         print(f"[make] {e['case']} FAILED: {e['error'][:300]}")
     sys.exit(rc or (1 if done.get("errors") or not done["rows"] else 0))

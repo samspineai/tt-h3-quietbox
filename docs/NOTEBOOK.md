@@ -214,8 +214,8 @@ bigger sound buffer, your voice track) above that. Every option was run once fro
 | 15.1 s, better look (8-step adapter, 4 of 8), first clip | 26.0 |
 | 15.1 s from a start picture, first clip | 29.7 |
 | 10.1 s at 512x512, first clip | 24.9 |
-| 30.7 s, voice track plus sound bed, first clip | 50.2 |
-| 30.7 s, voice track plus sound bed, better look, first clip | 60.8 |
+| 30.7 s, voice track plus sound bed, first clip | 50.5 |
+| 30.7 s, voice track plus sound bed, better look, first clip | 64.8 |
 | 30.7 s, no voice track, first clip | 42.9 |
 
 - A 5 second clip with voice now takes less time to make than to watch.
@@ -226,8 +226,15 @@ bigger sound buffer, your voice track) above that. Every option was run once fro
   chips that had been busy for 25 minutes.
 - At 30.7 s with no voice track the 34-word line came out with one sentence said twice and a stray word. The rule
   stands: model sound up to 15 s, your own voice track for 30 s.
-- With the better look at 30 s, speech-to-text kept 92 percent of the words against 98 percent with the fast look.
-  The voice track is the same file, so the different sound bed is the suspect. Not looked into.
+- **Corrected later on 12-28: `--voice` was ignored.** As first published, `qb_make.py` prepared the voice track
+  and put it in the case, but never set `QB_AUDIO_LOCK`, and `qb_lock.py` only installs the lock when that is set.
+  The clip came out with the model's own speech and no error. It showed up when two requests with different voice
+  files produced the same file, byte for byte. `qb_make.py` now sets it, and stops with an error if a clip that was
+  given a voice comes out without one. The two 30 s rows above were measured again after the fix (50.2 and 60.8 s
+  were the runs without the lock), and so was the 30 s request on the newer tt-metal below (51.9 and 51.3 s, against
+  50.5 and 51.6 s on v0.84.0). With the lock, speech-to-text hears 97 percent of the words with the fast look
+  and 98 percent with the better look. The people clips in `media/` and every `qb_fast30.sh` result were never
+  affected: that route always locked the voice.
 
 ## 12-28: the kit on a newer tt-metal
 

@@ -13,7 +13,7 @@ All settings are environment variables. `kit/qb_fast30.sh` sets the defaults lis
 | `--look fast` | 4-step adapter, `QB_SIGMA_IDX=0,1,3` (3 steps). |
 | `--look better` | 8-step adapter, `QB_SIGMA_IDX=0,2,5,7` (4 steps). |
 | no `--voice` | No `"lock"` in the case and `QB_AUDIO_LOCK` unset: the model makes the sound. |
-| `--voice file` | The file is resampled to 32 kHz stereo, cut or padded to the clip length, encoded with `qb_lock_encode.py` (CPU, under a minute) and used as the case's `"lock"`. |
+| `--voice file` | The file is resampled to 32 kHz stereo, cut or padded to the clip length, encoded with `qb_lock_encode.py` (CPU, under a minute) and used as the case's `"lock"`, with `QB_AUDIO_LOCK` set to it so the lock is installed. |
 | `--bed "..."` | `QB_BED=1` and the text as the case's `"bed"` prompt. |
 | `--image file` | The case's `"image"`, with `QB_CORESIDENT=0 QB_TE8=0` so the start picture fits. |
 | `--size WxH` other than 640x384 | `QB_VAE_LOCAL=0 QB_VAE_OUT=uint8 QB_CORESIDENT=0 QB_TE8=0` (the older decode path). |
