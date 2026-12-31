@@ -1,5 +1,7 @@
 # tt-h3-quietbox
 
+[![checks](https://github.com/samspineai/tt-h3-quietbox/actions/workflows/ci.yml/badge.svg)](https://github.com/samspineai/tt-h3-quietbox/actions/workflows/ci.yml)
+
 **A 30 second video with voice, made in 41 seconds on a four-chip Tenstorrent QuietBox.**
 Shorter clips, where the model makes the voice itself, run at about real time: 15 seconds of video in 18 seconds,
 5 seconds in 5.
@@ -13,6 +15,10 @@ Everything here is training-free on our side: no model was trained or fine-tuned
 is run. The notebook also lists what did not work, with numbers, so nobody has to repeat it.
 
 This is an independent project. It is not affiliated with or endorsed by Tenstorrent or MiniMax.
+
+**Where to start.** To make a clip you need only [`kit/`](kit) and the one file in [`patches/`](patches): see
+[Running it](#running-it). Everything else is the record: [`docs/NOTEBOOK.md`](docs/NOTEBOOK.md) says what was tried,
+[`experiments/`](experiments) holds the dated scripts behind it, and [`results/`](results) the raw timings.
 
 ![Six sample scenes, one frame each](media/scenes.png)
 
@@ -224,3 +230,12 @@ Pull requests and forks are welcome. Things we did not get to:
   were made by H3 itself.
 - H3's license asks that what you publish is marked as machine-made. The people clips carry a small label in the
   picture.
+
+## Checks without hardware
+
+```bash
+pip install pytest && python -m pytest tests -q
+```
+
+Every test should pass in a few seconds. They cover file syntax, links and stray machine paths, not behavior on a
+chip. [AGENTS.md](AGENTS.md) is a short guide for coding agents: what to run first and what needs hardware.
