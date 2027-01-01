@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MiniMax-H3 on QuietBox: 4 Blackhole chips as a 4x1 ring, TP=4, stages evicted between uses.
+"""MiniMax-H3 on QuietBox: 4 Blackhole chips as a 4x1 ring, TP=4, stages evicted between uses unless QB_CORESIDENT=1.
 
 One process per group: open the mesh, build the pipeline once, then for every case run one cold
 request and `repeats` warm requests. Each request is timed end to end (wall clock, device synced),
@@ -111,7 +111,10 @@ def main():
     if not snaps:
         raise SystemExit("no MiniMax-H3 snapshot in the HF cache")
     weights = Path(snaps[-1])
-    results = {"group": GROUP, "about": SPEC.get("about"), "weights": str(weights), "placement": f"4x1 ring, TP=4 axis 0, SP=1, {os.environ.get('QB_LINKS', '2')} link(s), stages evicted (coresident=False), VAE out {vae_out}", "rows": [], "errors": []}
+    # the real setting, not a fixed string: files written before 2027-01-01 say "stages evicted" whatever was set
+    coresident = bool(qb_resident.pipeline_kwargs().get("coresident", False))
+    stage_note = f"stages {'kept on the chips' if coresident else 'evicted'} (coresident={coresident})"
+    results = {"group": GROUP, "about": SPEC.get("about"), "weights": str(weights), "placement": f"4x1 ring, TP=4 axis 0, SP=1, {os.environ.get('QB_LINKS', '2')} link(s), {stage_note}, VAE out {vae_out}", "rows": [], "errors": []}
     if RESULTS.exists():  # a rerun keeps earlier rows
         results = json.loads(RESULTS.read_text())
         results.setdefault("errors", [])
@@ -190,6 +193,7 @@ def main():
             pipe._denoise = denoise_attn
 
         done = {(r["case"], r["repeat"]) for r in results["rows"]}
+        seen_shapes = set()  # "cold" = first request at this clip length and size in this process (not just repeat 0)
         for case in SPEC["cases"]:
             if only_cases and case["id"] not in only_cases:
                 continue
@@ -239,10 +243,12 @@ def main():
                             av.VideoFrame.from_ndarray(np.ascontiguousarray(np.asarray(out.video[-1])), format="yuv420p").to_image().save(OUT / f"{case['id']}-last.png")
                         except Exception as exc:  # the clip itself is written; the next clip of the chain will stop on the missing picture
                             log(f"{case['id']}: last frame NOT saved: {exc!r}")
+                    cold = (nf, case["height"], case["width"]) not in seen_shapes
+                    seen_shapes.add((nf, case["height"], case["width"]))
                     stages = timing.disjoint()
                     stages["other"] = request - sum(stages.values())
                     row = {
-                        "case": case["id"], "repeat": rep, "cold": rep == 0, "request_seconds": request, "export_seconds": export_s,
+                        "case": case["id"], "repeat": rep, "cold": cold, "request_seconds": request, "export_seconds": export_s,
                         "stages_seconds": stages, "num_frames": nf, "video_seconds": nf / out.fps, "width": case["width"], "height": case["height"],
                         "scheduler_points": steps, "forwards": len(sigma_idx) or steps - 1, "sigma_idx": sigma_idx or None, "seed": case["seed"], "prompt": case["prompt"],
                         "image": case.get("image") or case.get("image_from"), "mp4": mp4.name, "started": started, "finished": time.time(),

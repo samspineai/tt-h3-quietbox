@@ -11,7 +11,7 @@ The goal was speed: the shortest time from prompt to a finished 30 second clip w
 | Worked | Gain |
 |---|---|
 | Few-step adapter (8 steps, then 4, then 3 of the 4) | 94.6 s to 54.6 s, then about 9 s more |
-| Second link between chips | 3 percent |
+| Second link between chips | 3 percent (one warm run each; not repeated) |
 | Full attention on step 1 only, window after | Steady room for 30 s at a cost of 4 s |
 | Decoder, stitch and color conversion on the chips | About 4 s |
 | All weights stay on the chips, text model in 8-bit | About 7 s |

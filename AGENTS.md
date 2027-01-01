@@ -13,7 +13,7 @@ pip install pytest && python -m pytest tests -q
 ```
 
 Expected: every test passes in a few seconds, on any machine, with no Tenstorrent hardware. These tests prove that
-every file parses, every link in the docs resolves, the README timings equal `results/` and no machine-specific path slipped in. They do **not**
+every file parses, every link in the docs resolves, the five main README timings equal `results/` and no machine-specific path slipped in. They do **not**
 prove the code is right on a chip. Run `tests` exactly as written: a bare `pytest` also collects files that need a
 chip.
 

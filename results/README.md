@@ -4,6 +4,11 @@ One `<run>.results.json` per run: settings, per-clip timings (`request_seconds`)
 `<run>.scores.jsonl` holds picture and sound scores where they were computed. `day1_*.json` are the 12-18 profile, attention and drift tests.
 Times are seconds per 30.7 s clip at 640x384.
 
+Two fields in files written before 2027-01-01 are stale. `placement` always says "stages evicted (coresident=False)",
+also for runs that kept the weights on the chips: read the `resident` field of each row instead. `cold` is true on
+every repeat 0, also when the process had already run that clip length. `kit/qb_h3_bench.py` now writes both from the
+real settings (`cold` means the first request at that clip length and size in the process). No result file was changed.
+
 | Run | Clips | Mean s | Min | Max | Steps | What it is |
 |---|---|---|---|---|---|---|
 | `c8_s3` | 6 | 40.4 | 39.7 | 41.8 | 3 | 8-step adapter, 3 of 8 steps. |

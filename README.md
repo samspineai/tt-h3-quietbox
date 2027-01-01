@@ -6,6 +6,11 @@
 Shorter clips, where the model makes the voice itself, run at about real time: 15 seconds of video in 18 seconds,
 5 seconds in 5.
 
+What the 41 seconds covers: one clip in a running process, weights loaded, voice track already encoded (mean of 6
+scenes). A single `qb_make.sh` request for a 30 s clip with a voice track and a sound bed took 50.5 s, and a new
+process needs about 13 s more to load the weights. Encoding the voice track runs on the host before that; its time
+was not recorded.
+
 This is an add-on kit and a lab notebook for running [MiniMax H3](https://huggingface.co/MiniMaxAI/MiniMax-H3), an
 open-weight video model that also makes sound, on a QuietBox (4 Blackhole chips). It sits on top of the H3 pipeline
 that ships in [tt-metal](https://github.com/tenstorrent/tt-metal) (`models/tt_dit`). tt-metal's own H3 setups target
@@ -41,6 +46,7 @@ People talking to camera (AI-generated with MiniMax H3, 640x384, none of these p
 
 All times are wall-clock seconds for one finished 30.7 s clip (736 frames, 24 fps, 640x384, our own voice track),
 weights already loaded, mean over the same 6 scenes unless noted. One QuietBox, chips at their stock 125 W limit.
+The time stops before the mp4 file is written, which takes about 0.5 s more (`export_seconds` in the result files).
 
 | Setting | Seconds per 30.7 s clip | Result file |
 |---|---|---|
@@ -51,15 +57,17 @@ weights already loaded, mean over the same 6 scenes unless noted. One QuietBox, 
 | 8-step adapter, all 8 steps | 92.8 | `results/st8.results.json` |
 | Full model, 49 steps, full attention | 732 (2 scenes) | `results/stfull.results.json` |
 
-How the default got there, one change at a time (same clip length and size):
+How the default got there, one change at a time (same clip length and size). The first four rows are one scene
+(teddy) and one warm run each, from `results/day1_l1.json`, `results/day1_l2.json`, `results/day1_fourstep.json` and
+`results/day1_dense1.json`. The last row is the 6-scene mean.
 
 | Change | Seconds per clip |
 |---|---|
 | 8-step adapter, 8-bit weights, neighbor-only attention, 1 link between chips | 94.6 |
-| 2 links between chips | 91.8 |
+| 2 links between chips | 91.8 (one warm run; the other runs in the same two files spread wider than this step) |
 | 4-step adapter | 54.6 |
 | Full attention on step 1 only (keeps the room from drifting) | 58.4 |
-| Decoder, stitching and color conversion on the chips | 54.3 to 56.8 |
+| Decoder, stitching and color conversion on the chips | 54.3 to 56.8 (notebook figure; these runs are not in `results/`) |
 | Weights stay on the chips between clips, and 3 of the adapter's 4 trained noise levels | 41.1 |
 
 The full 49-step model was not better to look at than the 8-step adapter, and it was 8 times slower.
@@ -75,8 +83,9 @@ the prompt. Same adapter and 3 steps, full attention on every step, 640x384, wei
 | 15.1 s, all 4 steps | 23.3 | `results/native15_full4.results.json` |
 | 15.1 s, better look (8-step adapter, 4 of 8) | 26.0 (first clip) | `results/make_check_1228.json` |
 
-Speech-to-text heard the scripted lines in full in the 5, 10 and 15 s clips (its only misses were spellings, such as
-"40" for "forty"). At 30.7 s the model's own voice repeats and garbles words (H3 was built for clips up to 15 s), so
+Speech-to-text (Whisper large-v3-turbo, `tools/check.py`) heard 97 percent of the scripted words in each of the two
+15 s clips. Its misses were spellings, such as "40" for "forty". No word score was recorded for the 5 and 10 s clips.
+Nobody has listened to these clips yet: the check is speech-to-text plus frame sheets. At 30.7 s the model's own voice repeats and garbles words (H3 was built for clips up to 15 s), so
 30 s clips use a voice track you supply.
 
 ## What the kit does
@@ -182,7 +191,8 @@ Clips and `results.json` land in `$QB_H3_HOME/runs/myrun`. `fixed6` is the six s
 settings shown and two unrelated experiment hooks removed. On 2026-12-28 the `kit/` folder as it is here was copied
 to a clean folder on the QuietBox and every `qb_make.sh` option was run: 17 clips, no errors
 (`results/make_check_1228.json`). `qb_fast30.sh people30` and `experiments/qb_native15.sh full` were run from the
-same copy, and their clips are byte-for-byte the same files as the originals. The older scripts in `experiments/`
+same copy, and their clips are byte-for-byte the same files as the originals (no file hashes are kept in this
+repository). The older scripts in `experiments/`
 have not been run again since the cleanup.
 
 ## Status against tt-metal today
@@ -213,11 +223,13 @@ Pull requests and forks are welcome. Things we did not get to:
 
 1. Port the kit to current tt-metal and compare our window with the new block-sparse attention on 4 chips.
 2. A small trained latent enlarger, so most steps can run at half size (the untrained version failed, see notebook).
-3. One fused program for the windowed attention (ours is built from slices; 8 percent of the time goes there).
+3. One fused program for the windowed attention (ours is built from slices; in the 12-18 profile, with the 8-step adapter and
+   the window on every step, that took 8 percent of the denoise time).
 4. Give each chip its own time slice of the clip instead of splitting the model across chips.
 5. Pad prompts to one fixed length so every clip runs warm.
 6. Sound effects timed to the picture.
-7. Higher resolutions with all weights resident (896x512 works but more slowly: 123 s with the 4-step adapter).
+7. Higher resolutions with all weights resident (896x512 works but more slowly: 123 s with the 4-step adapter, one scene,
+   measured with weights reloaded per clip and the decoder stitch on the host).
 
 ## Licenses and credits
 
